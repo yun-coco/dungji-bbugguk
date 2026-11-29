@@ -1,0 +1,33 @@
+# 의존성
+node_modules
+
+# 빌드 결과물
+dist
+dist-ssr
+*.tsbuildinfo
+
+# 테스트 결과물
+coverage
+playwright-report
+test-results
+blob-report
+playwright/.cache
+
+# 로그
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# 환경변수: 실제 값이 든 파일은 모두 커밋 금지, 이름만 적은 예시 파일만 허용
+.env*
+!.env.example
+*.local
+
+# 에디터·OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?

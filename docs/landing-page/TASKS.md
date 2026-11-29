@@ -6,10 +6,10 @@
 
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| D01 | TODO | 없음 | 기존 코드 조사 및 계획 | NFR07 | T14 | 기존 구조·충돌·변경 계획 기록 및 승인 |
-| D02 | TODO | D01 | 스택/디렉터리/스크립트 | NFR07 | T14 | lockfile 및 README 명령 일치, dev/build 성공 |
-| D03 | TODO | D02 | lint/TS/테스트 설정 | NFR07 | T14 | strict, lint, format, unit/E2E 기본 실행 성공 |
-| D04 | TODO | D03 | CI/env/preview | NFR05 NFR07 | T10 T14 | CI 전 검사, branch protection 확인, 테스트 환경 분리 |
+| D01 | DONE | 없음 | 기존 코드 조사 및 계획 | NFR07 | T14 | 기존 구조·충돌·변경 계획 기록 및 승인 |
+| D02 | DONE | D01 | 스택/디렉터리/스크립트 | NFR07 | T14 | lockfile 및 README 명령 일치, dev/build 성공 |
+| D03 | DONE | D02 | lint/TS/테스트 설정 | NFR07 | T14 | strict, lint, format, unit/E2E 기본 실행 성공 |
+| D04 | IN PROGRESS | D03 | CI/env/preview | NFR05 NFR07 | T10 T14 | CI 전 검사, branch protection 확인, 테스트 환경 분리 |
 
 ## Phase 2. Technical PoC
 

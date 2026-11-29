@@ -1,0 +1,9 @@
+dist
+coverage
+playwright-report
+test-results
+blob-report
+pnpm-lock.yaml
+
+# 문서는 사람이 작성한 서식을 유지한다(Prettier가 표·목록 들여쓰기를 바꾸지 않도록 제외).
+*.md
