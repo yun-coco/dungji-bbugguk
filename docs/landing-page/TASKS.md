@@ -1,0 +1,104 @@
+# 개발 태스크 v1.2
+
+모두 TODO. [PRD](PRD.md) 요구사항 및 [TEST_PLAN](TEST_PLAN.md) 검증 ID 참조. 각 Phase는 이전 Phase 승인 후 시작한다. 작업 범위와 AC 외 공통 완료 기준은 TEST_PLAN, 작업 규칙은 [AGENTS](../../AGENTS.md)를 따른다.
+
+## Phase 1. Foundation
+
+| ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
+| --- | --- | --- | --- | --- | --- | --- |
+| D01 | TODO | 없음 | 기존 코드 조사 및 계획 | NFR07 | T14 | 기존 구조·충돌·변경 계획 기록 및 승인 |
+| D02 | TODO | D01 | 스택/디렉터리/스크립트 | NFR07 | T14 | lockfile 및 README 명령 일치, dev/build 성공 |
+| D03 | TODO | D02 | lint/TS/테스트 설정 | NFR07 | T14 | strict, lint, format, unit/E2E 기본 실행 성공 |
+| D04 | TODO | D03 | CI/env/preview | NFR05 NFR07 | T10 T14 | CI 전 검사, branch protection 확인, 테스트 환경 분리 |
+
+## Phase 2. Technical PoC
+
+| ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
+| --- | --- | --- | --- | --- | --- | --- |
+| D05 | TODO | D04 | Tally PoC | FR04 FR05 FR06 FR09 NFR04 NFR05 | T04 T05 T05.a T06 T08 T13 | 실제 무료 폼 재신청/hidden/콜백/텍스트 저장/직접 링크 차단 증거 및 대안 기록 |
+| D06 | TODO | D05 | Analytics API PoC | FR07 FR11 FR12 NFR08 | T07 T07.a T09 T09.a T09.b T14 | 무료 API 및 GA4 대안, 기간 고유/group by/cutoff, SDK buffering 및 실제 UI/API 비교 증거 |
+| D07 | TODO | D06 | 개인정보 조기 검토 | FR08 NFR05 | T10 | 처리자·국외 이전·동의·삭제 검토 및 미해결 차단 조건 기록 |
+
+## Phase 3. Design Exploration
+
+| ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
+| --- | --- | --- | --- | --- | --- | --- |
+| D08 | TODO | D07 | A/B/C 시안 | FR01 | T01 | Brief 기반 방향 정리, 스킬별 설치·실행 가능 여부와 버전 기록, 별도 worktree·세션에서 동일 카피/레이아웃 Hero+Problem 3개 시안 비교 |
+| D09 | TODO | D08 | 디자인 선택 | FR01 | T01 | 사용자 선택 및 자산/제안 카피 승인 기록 |
+
+## Phase 4. Design System
+
+| ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
+| --- | --- | --- | --- | --- | --- | --- |
+| D10 | TODO | D09 | 디자인 토큰 | FR01 NFR02 | T01 T12 | 선택한 시안을 만든 스킬을 적용해 토큰/상태/대비/폰트 라이선스 기록 |
+| D11 | TODO | D10 | 공통 UI | FR02 NFR01 NFR02 | T02 T12 | 공통 컴포넌트 및 breakpoint/키보드 확인 |
+
+## Phase 5. Landing Page
+
+| ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
+| --- | --- | --- | --- | --- | --- | --- |
+| D12 | TODO | D11 | TopBar/Hero | FR01 FR02 | T01 T02 | 승인 카피/목업/출시 안내 및 레이아웃 일치 |
+| D13 | TODO | D12 | Problem/Solution | FR01 FR02 | T01 T02 | 승인 카피와 모바일/desktop 배치 일치 |
+| D14 | TODO | D13 | Features/How | FR01 FR02 | T01 T02 | 정적 목업 및 가격/가상 예시 정책 일치 |
+| D15 | TODO | D14 | Coverage/CTA/Footer | FR01 FR02 | T01 T02 | 10개 대학 순서 및 카피/링크 일치, 선택 스킬을 적용한 전체 페이지 검토·사용자 승인 기록 |
+
+## Phase 6. Signup Integration
+
+| ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
+| --- | --- | --- | --- | --- | --- | --- |
+| D16 | TODO | D15 | Sticky CTA | FR03 | T03 | 가시성/open/close 조건 자동 검증 |
+| D17 | TODO | D16 | Tally 신청 | FR04 FR05 FR09 | T04 T05 | 질문 유형·순서/제출 카피/필수값/완료/재신청/reload/실제 저장 확인 |
+| D18 | TODO | D17 | Fallback | NFR04 | T13 | 실패 격리 및 직접 링크 정책/누락 표시 확인 |
+
+## Phase 7. Analytics & Data
+
+| ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
+| --- | --- | --- | --- | --- | --- | --- |
+| D19 | TODO | D18 | UTM/dual analytics | FR06 FR07 NFR05 | T06 T06.a T07 T07.a T07.b | first touch, 설정 분리, 초기화 지연, 안전한 속성, 정상 제출별 이벤트 및 중복 콜백 검증 |
+| D20 | TODO | D19 | Sheets 정제 | FR09 FR10 NFR05 | T05 T08 T10.a | fixture 전체 통과, 기간 외 분리 및 안전한 텍스트 저장 |
+| D21 | TODO | D20 | API/dashboard | FR11 FR12 | T09 T09.a T09.b T09.c | 동일 cutoff, 고유 집계, 오류 보존, 종료 후 분리 검증 |
+
+## Phase 8. Privacy & SEO
+
+| ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
+| --- | --- | --- | --- | --- | --- | --- |
+| D22 | TODO | D21 | Privacy | FR08 NFR05 | T10 T10.a | 승인된 동의/처리방침/레코드별 삭제 절차 적용 |
+| D23 | TODO | D22 | SEO | FR13 | T11 | 초기 HTML OG 및 실제 공유 preview 확인 |
+
+## Phase 9. QA & Deployment
+
+| ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
+| --- | --- | --- | --- | --- | --- | --- |
+| D24 | TODO | D23 | E2E/기기 | FR02 FR03 FR04 FR05 NFR01 NFR06 | T02 T03 T04 T05 T12 | 지정 viewport 및 실제 기기 검증 결과 기록 |
+| D25 | TODO | D24 | 접근성/성능 | NFR02 NFR03 | T12 | Emil Design으로 개선한 모션·인터랙션 확인, Web Design Guidelines 접근성·UX 검토, 실제 브라우저 및 Lighthouse 결과 기록 |
+| D26 | TODO | D25 | 데이터 통합 QA | FR07 FR08 FR09 FR10 FR11 FR12 NFR05 NFR08 | T07 T07.a T07.b T08 T09 T09.c T10 T10.a T14 | 실제 연동/PII/무료 권한/정합성 및 삭제 검증 |
+| D27 | TODO | D26 | 배포/smoke | NFR04 NFR05 NFR06 NFR07 NFR08 | T10 T12 T13 T14 T14.a | HTTPS/운영 상태/직접 링크/수집 비활성 배포 승인 및 smoke |
+
+Phase 2 실패 시 영향/대안 승인 전 관련 구현 금지. 개인정보 검토는 Phase 2부터 병행. Phase 3 선택 전 Phase 4 금지. Phase 4–5는 선택한 스킬을 적용하며 Phase 5 전체 페이지를 승인받은 후 Emil Design으로 필요한 디테일을 개선한다. Phase 9에서 Web Design Guidelines 최종 검토 결과를 기록한다. Phase 9 완료 후 STEP5 홍보는 별도 확정. 공식 집계 도구와 KST 기간은 실험 시작 전 고정. STEP5 운영 UTM 승인 및 실제 수집 활성화는 별도 게이트이며 D27에서 활성화하지 않는다.
+
+## AC 검증 증거 및 추적성
+각 행의 AC를 연결된 테스트의 구체적인 기대 결과와 대조한다. D01/D08/D09는 조사·시안·승인 기록, D02–04는 실행 로그/CI 설정, D10–15는 승인 시안·선택 스킬 적용·전체 페이지 승인 및 UI 검증, D25는 Emil Design 개선 내역과 Web Design Guidelines 검토 기록, D05–07은 실제 PoC/법적 검토 증거가 필요하다. D19는 T06.a/T07.a/b, D20은 T08/T10.a, D21은 T09.a/b/c, D22는 T10.a, D26은 실제 통합 결과, D27은 T14.a 및 배포 증거를 기록한다. 각 AC별 증거 경로·결과·미검증 사유를 PR에 남기고 TASKS 상태를 갱신한다. ID 존재만으로 통과 처리하지 않는다. 요구사항별 역방향 추적은 아래 표를 참조한다.
+
+| 요구사항 | 관련 Task | 직접 검증 ID |
+| --- | --- | --- |
+| FR01 | D08, D09, D10, D12, D13, D14, D15 | T01 |
+| FR02 | D11, D12, D13, D14, D15, D24 | T01, T02 |
+| FR03 | D16, D24 | T03 |
+| FR04 | D05, D17, D24 | T04, T05, T05.a |
+| FR05 | D05, D17, D24 | T04, T05.a |
+| FR06 | D05, D19 | T06, T06.a, T09.b |
+| FR07 | D06, D19, D26 | T07, T07.a, T07.b |
+| FR08 | D07, D22, D26 | T10, T10.a |
+| FR09 | D05, D17, D20, D26 | T05, T05.a |
+| FR10 | D20, D26 | T08, T10.a |
+| FR11 | D06, D21, D26 | T09, T09.a, T09.b, T09.c |
+| FR12 | D06, D21, D26 | T09, T09.a, T09.b, T09.c |
+| FR13 | D23 | T11 |
+| NFR01 | D11, D24 | T02 |
+| NFR02 | D10, D11, D25 | T12 |
+| NFR03 | D25 | T12 |
+| NFR04 | D05, D18, D27 | T05.a, T07.a, T13 |
+| NFR05 | D04, D05, D07, D19, D20, D22, D26, D27 | T05.a, T06.a, T07.b, T10, T10.a |
+| NFR06 | D24, D27 | T12 |
+| NFR07 | D01, D02, D03, D04, D27 | T14, T14.a |
+| NFR08 | D06, D26, D27 | T09.a, T09.b, T14, T14.a |
