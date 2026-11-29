@@ -28,7 +28,7 @@ React/TS/Vite, Tailwind/shadcn/ui, Lucide React, pnpm, Node LTS, Cloudflare Page
     package.json
     pnpm-lock.yaml
 
-main production, feat/\* fix/\* chore/\*, develop 없음. CF Git integration PR preview, branch protection, CI typecheck/lint/format:check/test/test:e2e/build. 공개 수집은 최종 승인까지 비활성화 또는 production 배포 보류. local/preview 별도 테스트 폼/Sheets, 분석 기본 비활성화. production HTTPS, 무료 pages.dev. 환경변수 VITE_GA_MEASUREMENT_ID, VITE_TALLY_FORM_ID, VITE_AMPLITUDE_API_KEY(이름 제안), 공개용 ID만. Secret은 Apps Script Properties. 실제 개인정보 저장소는 비공개.
+main production, dev 통합(작업 브랜치 기준 및 PR 대상), feat/\* fix/\* chore/\*. CF Git integration PR preview, branch protection, CI typecheck/lint/format:check/test/test:e2e/build. 공개 수집은 최종 승인까지 비활성화 또는 production 배포 보류. local/preview 별도 테스트 폼/Sheets, 분석 기본 비활성화. production HTTPS, 무료 pages.dev. 환경변수 VITE_GA_MEASUREMENT_ID, VITE_TALLY_FORM_ID, VITE_AMPLITUDE_API_KEY(이름 제안), 공개용 ID만. Secret은 Apps Script Properties. 실제 개인정보 저장소는 비공개.
 
 ## 신청 연동 FR03--06/09
 
