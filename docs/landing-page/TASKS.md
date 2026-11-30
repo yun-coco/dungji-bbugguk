@@ -9,13 +9,13 @@
 | D01 | DONE | 없음 | 기존 코드 조사 및 계획 | NFR07 | T14 | 기존 구조·충돌·변경 계획 기록 및 승인 |
 | D02 | DONE | D01 | 스택/디렉터리/스크립트 | NFR07 | T14 | lockfile 및 README 명령 일치, dev/build 성공 |
 | D03 | DONE | D02 | lint/TS/테스트 설정 | NFR07 | T14 | strict, lint, format, unit/E2E 기본 실행 성공 |
-| D04 | IN PROGRESS | D03 | CI/env/preview | NFR05 NFR07 | T10 T14 | CI 전 검사, branch protection 확인, 테스트 환경 분리 |
+| D04 | DONE | D03 | CI/env/preview | NFR05 NFR07 | T10 T14 | CI 전 검사, branch protection 확인, 테스트 환경 분리 |
 
 ## Phase 2. Technical PoC
 
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| D05 | TODO | D04 | Tally PoC | FR04 FR05 FR06 FR09 NFR04 NFR05 | T04 T05 T05.a T06 T08 T13 | 실제 무료 폼 재신청/hidden/콜백/텍스트 저장/직접 링크 차단 증거 및 대안 기록 |
+| D05 | IN PROGRESS | D04 | Tally PoC | FR04 FR05 FR06 FR09 NFR04 NFR05 | T04 T05 T05.a T06 T08 T13 | 실제 무료 폼 재신청/hidden/콜백/텍스트 저장/직접 링크 차단 증거 및 대안 기록 |
 | D06 | TODO | D05 | Analytics API PoC | FR07 FR11 FR12 NFR08 | T07 T07.a T09 T09.a T09.b T14 | 무료 API 및 GA4 대안, 기간 고유/group by/cutoff, SDK buffering 및 실제 UI/API 비교 증거 |
 | D07 | TODO | D06 | 개인정보 조기 검토 | FR08 NFR05 | T10 | 처리자·국외 이전·동의·삭제 검토 및 미해결 차단 조건 기록 |
 

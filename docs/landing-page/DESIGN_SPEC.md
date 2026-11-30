@@ -134,8 +134,8 @@ CTA Hero/Sticky/하단만. Sticky는 Hero CTA 또는 하단 CTA가 보이거나 
 Tally 질문 순서 및 유형:
 
 1. 대학교 — Dropdown, 필수. PRD의 10개 대학과 기타 대학.
-2. 기타 대학교 이름 — Short Answer. 기타 선택 시 표시하고 필수 입력.
-3. 현재 어떤 상황인가요? — Multiple Choice, 필수. 재학 중/입학 예정/복학 예정/편입 예정/졸업 유예/졸업.
+2. 대학교 이름 — Short Answer. 기타 선택 시 표시하고 필수 입력.
+3. 현재 어떤 상황인가요? — Multiple Choice, 필수. 재학중/입학예정/복학예정/편입예정/졸업유예/졸업.
 4. 전화번호 — Phone Number, 필수. 010+8자리. 무료 플랜의 실제 입력 검증은 PoC에서 확인한다.
 5. 개인정보 수집 및 이용 동의 — 필수 Checkbox 1개.
 
