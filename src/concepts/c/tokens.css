@@ -1,0 +1,97 @@
+/* Hum 테마 토큰(hallmark scaffold)에서 글꼴·간격·컨테이너를 둥지뻐꾹 시안에 맞게 바꾼 것. 확정 토큰 아님. */
+@theme static {
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-notice: 1.1875rem;
+  --text-question: clamp(1.25rem, 0.8vw + 0.8rem, 1.5rem);
+  --text-lead: clamp(1rem, 0.4vw + 0.875rem, 1.1875rem);
+  --text-display: clamp(1.625rem, 8vw, 2.75rem);
+  --text-section: clamp(1.75rem, 6.4vw, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --color-paper: oklch(97% 0.012 95);
+  --color-paper-2: oklch(94.5% 0.018 95);
+  --color-paper-3: oklch(91% 0.022 95);
+  --color-ink: oklch(20% 0.014 255);
+  --color-ink-2: oklch(29% 0.014 255);
+  --color-muted: oklch(47% 0.014 255);
+  --color-rule: oklch(87% 0.016 95);
+  --color-accent: oklch(87% 0.175 96);
+  --color-accent-deep: oklch(72% 0.16 92);
+  --color-accent-ink: oklch(20% 0.014 255);
+  --color-accent-2: oklch(50% 0.17 250);
+  --color-accent-3: oklch(70% 0.2 22);
+  --color-focus: oklch(50% 0.17 250);
+  --color-card: oklch(98.8% 0.007 95);
+  --color-edge: oklch(83% 0.04 88);
+  --color-fringe: oklch(99.2% 0.006 95);
+  --color-kraft: oklch(63% 0.085 62);
+  --color-sand: oklch(77% 0.1 76);
+  --color-sugar: oklch(89% 0.035 236);
+  --color-hill: oklch(91.5% 0.045 135);
+
+  --font-display: 'Jua', 'Pretendard', ui-rounded, 'Apple SD Gothic Neo', sans-serif;
+  --font-body: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+  --radius-stock: 16px;
+  --radius-pill: 999px;
+  --shadow-paper: drop-shadow(0 0 0.6px oklch(20% 0.014 255 / 0.32))
+    drop-shadow(1.5px 2.5px 1.5px oklch(20% 0.014 255 / 0.1))
+    drop-shadow(6px 14px 16px oklch(20% 0.014 255 / 0.13));
+  --tracking-display: -0.01em;
+}
+
+:root {
+  color-scheme: light;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  /* docs/landing-page/DESIGN_SPEC.md 레이아웃 수치: 모바일 → 768px → 1024px */
+  --content-max: 1120px;
+  --gutter: 20px;
+  --section-pad: 64px;
+  --card-pad: 16px;
+  --card-gap: 12px;
+  --column-gap: 32px;
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --display-weight: 400;
+
+  /* 종이 결: 색 없는 잡음 무늬 두 겹 */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .09' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --section-pad: 80px;
+    --card-pad: 20px;
+    --card-gap: 16px;
+    --text-display: clamp(2rem, 4.4vw, 2.75rem);
+    --text-section: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 40px;
+    --section-pad: 96px;
+    --card-pad: 24px;
+    --card-gap: 24px;
+    --column-gap: 48px;
+    --text-display: clamp(2.875rem, 4.5vw, 4rem);
+    --text-section: 3rem;
+    --text-notice: clamp(1.25rem, 0.8vw + 0.9375rem, 1.625rem);
+  }
+}
