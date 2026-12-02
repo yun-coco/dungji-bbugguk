@@ -56,6 +56,14 @@
 | B | 흰색·하늘색, 파란 버튼, 둥지 그림, 카드형 Problem | Wanted Sans | Problem에 더한 글자 없는 그림 3개의 허용 여부, 모바일 길이가 가장 김 |
 | C | 찢은 색종이 질감, 노란 버튼, 남색 Problem | Jua, Pretendard | 질감과 어두운 Problem 구간의 인상 |
 
+모바일(390px) 비교. 왼쪽부터 A, B, C.
+
+![D08 시안 A, B, C의 모바일 390px 화면](images/d08-compare-mobile.png)
+
+데스크톱(1440px) 비교. 왼쪽부터 A, B, C.
+
+![D08 시안 A, B, C의 데스크톱 1440px 화면](images/d08-compare-desktop.png)
+
 통합 후 확인(Chromium·WebKit, 320/390/767/768/1023/1024/1440px, 세 시안 모두)
 
 - 가로 overflow 없음, `landingCopy.ts` 문구의 누락·추가 없음, 이미지 파일 0개, 콘솔 오류 없음, 모바일 CTA 48px.
