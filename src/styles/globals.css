@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* 디자인 시안의 class가 실제 랜딩 CSS에 섞이지 않게 한다. 시안 폴더를 삭제할 때 함께 지운다. */
+@source not '../concepts';
+
 /*
  * Phase 1(Foundation)에서는 Tailwind만 연결한다.
  * 브랜드 색·폰트·shadcn 테마 변수는 Phase 4(D10) 디자인 토큰 확정 후 추가한다.

@@ -37,15 +37,32 @@
 
 | 항목 | 값 |
 | --- | --- |
-| 에이전트 | Claude Code 2.1.334, 세 시안 동일 모델 |
+| 에이전트 | Claude Code 2.1.334, 세 시안 동일 모델 `claude-sonnet-5-5` |
 | Node / pnpm | 26.13.1 / 12.23.0 |
 
 | 시안 | 스킬 | 버전 | 커밋 | 설치 방식 | 실행 결과 |
 | --- | --- | --- | --- | --- | --- |
-| A | Frontend Design (anthropics/skills) | plugin 1.1.1 (SKILL.md가 저장소 `6e83444`와 동일) | `6e83444` | 사용자 전역 plugin | 미실행 |
-| B | Taste Skill (Leonxlnx/taste-skill) | v2.5.1 | `952435f` | 시안 워크트리 `.claude/skills`, 커밋 안 함 | 미실행 |
-| C | Hallmark (nutlope/hallmark) | 2.0.0 | `04977e1` | 시안 워크트리 `.claude/skills`, 커밋 안 함 | 미실행 |
+| A | Frontend Design (anthropics/skills) | plugin 1.1.1 (SKILL.md가 저장소 `6e83444`와 동일) | `6e83444` | 사용자 전역 plugin | 불러오기 성공. 별도 도구 없음. [기록](../../src/concepts/a/NOTES.md) |
+| B | Taste Skill (Leonxlnx/taste-skill) | v2.5.1 | `952435f` | 시안 워크트리 `.claude/skills`, 커밋 안 함 | 불러오기·도구 실행 성공. 마감 검사 `gate.mjs`는 **FAIL 6**(미통과). [기록](../../src/concepts/b/NOTES.md) |
+| C | Hallmark (nutlope/hallmark) | 2.0.0 | `04977e1` | 시안 워크트리 `.claude/skills`, 커밋 안 함 | 불러오기·도구 실행 성공. `sloplint` 0 FAIL(1 DISMISSED, 1 NOTE), 최종 검토는 같은 세션의 자체 검토. [기록](../../src/concepts/c/NOTES.md) |
 
 ## 비교 결과
 
-세 시안 완성 후 기록한다. 선택과 승인은 D09에서 한다.
+2026-12-02 기준. 선택과 승인은 D09에서 한다. 주소는 `/concepts/a/`, `/concepts/b/`, `/concepts/c/`이며 `main` 브랜치 production 빌드에는 포함하지 않는다.
+
+| 시안 | 특징 | 글꼴 | D09에서 판단할 점 |
+| --- | --- | --- | --- |
+| A | 초록 바탕, 뻐꾸기시계 집 목업, 노란 버튼, 말풍선 | Jua, SUIT | 화면을 열 때 새가 한 번 나오는 움직임("목업은 정적"의 해석) |
+| B | 흰색·하늘색, 파란 버튼, 둥지 그림, 카드형 Problem | Wanted Sans | Problem에 더한 글자 없는 그림 3개의 허용 여부, 모바일 길이가 가장 김 |
+| C | 찢은 색종이 질감, 노란 버튼, 남색 Problem | Jua, Pretendard | 질감과 어두운 Problem 구간의 인상 |
+
+통합 후 확인(Chromium·WebKit, 320/390/767/768/1023/1024/1440px, 세 시안 모두)
+
+- 가로 overflow 없음, `landingCopy.ts` 문구의 누락·추가 없음, 이미지 파일 0개, 콘솔 오류 없음, 모바일 CTA 48px.
+- typecheck, lint, format:check, unit, E2E(기존 smoke), build 통과. E2E smoke는 시안 페이지를 검사하지 않는다.
+- 독립 제작: 시안별 워크트리·세션. 대화 기록에서 다른 시안의 코드를 읽은 흔적은 발견하지 못했다(빈 자리 파일 이름 목록만 노출).
+- 통합 중 발견·수정: Tailwind가 시안 class를 실제 랜딩 CSS에도 넣어 `globals.css`에서 `src/concepts`를 제외했다.
+
+미확인: 실제 휴대폰·실제 Safari·Firefox, 화면 읽기 프로그램, 200% 확대, 성능 측정, CDN 글꼴 실패 시 모습(A만 가로 넘침 확인).
+
+선택 후 검토: 세 시안 모두 외부 CDN 글꼴을 써서 방문자 접속 정보가 CDN 제공자에게 전달된다. 개인정보 검토에서 확인한다. 라이선스는 Jua·SUIT(A 확인), Wanted Sans(B 확인), Pretendard(통합 시 원문 확인) 모두 SIL OFL 1.1이다.
