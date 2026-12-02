@@ -1,1 +1,60 @@
 @import 'tailwindcss';
+
+/* 시안 A 전용 값. D09에서 선택·승인하기 전까지 공통 토큰이 아니다. */
+@theme {
+  --color-forest: #155d45;
+  --color-nest: #0b3427;
+  --color-yolk: #ffd447;
+  --color-roof: #ff7c5c;
+  --color-egg: #bce3f3;
+  --color-mist: #edf6f0;
+  --color-ink: #10261f;
+  --color-moss: #3d5a4f;
+  --color-dew: #d3ebdd;
+
+  --font-display: 'Jua', 'SUIT Variable', system-ui, sans-serif;
+  --font-body: 'SUIT Variable', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-mist);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+
+/* 화면에서 한 번만 움직이는 장면: 뻐꾸기가 문밖으로 나와 운다. 알림 카드는 정적이다. */
+@media (prefers-reduced-motion: no-preference) {
+  .cuckooBird {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: cuckooPop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.4s both;
+  }
+
+  .cuckooCall {
+    animation: cuckooCall 0.3s ease-out 0.9s both;
+  }
+}
+
+@keyframes cuckooPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cuckooCall {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
