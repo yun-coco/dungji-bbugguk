@@ -30,7 +30,7 @@ function Lines({ lines }: { lines: readonly string[] }) {
 /** 정적 알림 카드 목업 2개 */
 function NotificationCards() {
   return (
-    <ul className="relative -mt-2 flex flex-col gap-3 lg:-mt-3">
+    <ul className="relative flex flex-col gap-3">
       {heroCopy.mockupCards.map((card, index) => {
         const Icon = notificationIcons[index] ?? House
         return (
@@ -83,7 +83,7 @@ function Hero() {
         </div>
 
         <div className="mx-auto w-full max-w-[420px] min-w-0 md:max-w-[460px]">
-          <div className="mx-auto w-[92%] lg:w-[88%]">
+          <div className="mx-auto w-[86%] lg:w-[84%]">
             <NestStage />
           </div>
           <NotificationCards />
