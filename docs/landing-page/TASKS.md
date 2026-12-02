@@ -16,7 +16,7 @@
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
 | D05 | DONE | D04 | Tally PoC | FR04 FR05 FR06 FR09 NFR04 NFR05 | T04 T05 T05.a T06 T08 T13 | 실제 무료 폼 재신청/hidden/콜백/텍스트 저장/직접 링크 차단 증거 및 대안 기록 |
-| D06 | TODO | D05 | Analytics API PoC | FR07 FR11 FR12 NFR08 | T07 T07.a T09 T09.a T09.b T14 | 무료 API 및 GA4 대안, 기간 고유/group by/cutoff, SDK buffering 및 실제 UI/API 비교 증거 |
+| D06 | IN PROGRESS | D05 | Analytics API PoC | FR07 FR11 FR12 NFR08 | T07 T07.a T09 T09.a T09.b T14 | 무료 API 및 GA4 대안, 기간 고유/group by/cutoff, SDK buffering 및 실제 UI/API 비교 증거 |
 | D07 | IN PROGRESS | D06 | 개인정보 조기 검토 | FR08 NFR05 | T10 | 처리자·국외 이전·동의·삭제 검토 및 미해결 차단 조건 기록 |
 
 ## Phase 3. Design Exploration

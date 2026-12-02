@@ -17,6 +17,7 @@ export default defineConfig({
     main: path.resolve(import.meta.dirname, 'index.html'),
     ...(includePocPages && {
       pocTally: path.resolve(import.meta.dirname, 'poc/tally/index.html'),
+      pocAnalytics: path.resolve(import.meta.dirname, 'poc/analytics/index.html'),
     }),
   },
   resolve: {
