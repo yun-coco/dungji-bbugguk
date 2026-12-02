@@ -1,5 +1,7 @@
 # 디자인 탐색 기록 (D08)
 
+> 2026-12-02 사용자 결정으로 아래 시안 3개는 쓰지 않는다. 시안 코드와 시안별 기록은 삭제했고, 이 문서와 비교 그림은 과정 기록으로 남긴다. 다시 만드는 과정은 [디자인 탐색 기록 2](DESIGN_EXPLORATION_2.md)를 본다.
+
 원본: 방향은 [디자인 브리프](../design/DESIGN_BRIEF.md), 카피와 레이아웃은 [디자인 명세](DESIGN_SPEC.md). 이 문서는 D08에서 정리한 방향, 공통 제작 조건, 실행 기록만 담는다. 시각 토큰은 확정하지 않는다.
 
 ## 방향: 분위기와 원칙
@@ -42,13 +44,13 @@
 
 | 시안 | 스킬 | 버전 | 커밋 | 설치 방식 | 실행 결과 |
 | --- | --- | --- | --- | --- | --- |
-| A | Frontend Design (anthropics/skills) | plugin 1.1.1 (SKILL.md가 저장소 `6e83444`와 동일) | `6e83444` | 사용자 전역 plugin | 불러오기 성공. 별도 도구 없음. [기록](../../src/concepts/a/NOTES.md) |
-| B | Taste Skill (Leonxlnx/taste-skill) | v2.5.1 | `952435f` | 시안 워크트리 `.claude/skills`, 커밋 안 함 | 불러오기·도구 실행 성공. 마감 검사 `gate.mjs`는 **FAIL 6**(미통과). [기록](../../src/concepts/b/NOTES.md) |
-| C | Hallmark (nutlope/hallmark) | 2.0.0 | `04977e1` | 시안 워크트리 `.claude/skills`, 커밋 안 함 | 불러오기·도구 실행 성공. `sloplint` 0 FAIL(1 DISMISSED, 1 NOTE), 최종 검토는 같은 세션의 자체 검토. [기록](../../src/concepts/c/NOTES.md) |
+| A | Frontend Design (anthropics/skills) | plugin 1.1.1 (SKILL.md가 저장소 `6e83444`와 동일) | `6e83444` | 사용자 전역 plugin | 불러오기 성공. 별도 도구 없음. 상세 기록은 코드와 함께 삭제 |
+| B | Taste Skill (Leonxlnx/taste-skill) | v2.5.1 | `952435f` | 시안 워크트리 `.claude/skills`, 커밋 안 함 | 불러오기·도구 실행 성공. 마감 검사 `gate.mjs`는 **FAIL 6**(미통과). 상세 기록은 코드와 함께 삭제 |
+| C | Hallmark (nutlope/hallmark) | 2.0.0 | `04977e1` | 시안 워크트리 `.claude/skills`, 커밋 안 함 | 불러오기·도구 실행 성공. `sloplint` 0 FAIL(1 DISMISSED, 1 NOTE), 최종 검토는 같은 세션의 자체 검토. 상세 기록은 코드와 함께 삭제 |
 
 ## 비교 결과
 
-2026-12-02 기준. 선택과 승인은 D09에서 한다. 주소는 `/concepts/a/`, `/concepts/b/`, `/concepts/c/`이며 `main` 브랜치 production 빌드에는 포함하지 않는다.
+2026-12-02 기준. 당시 주소는 `/concepts/a/`, `/concepts/b/`, `/concepts/c/`였다.
 
 | 시안 | 특징 | 글꼴 | D09에서 판단할 점 |
 | --- | --- | --- | --- |
