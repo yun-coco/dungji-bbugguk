@@ -11,7 +11,7 @@
 | 개인정보 수집 및 이용 동의 | 응답자 체크 | Tally → Sheets | 동의 기록 |
 | first_utm_source/medium/campaign/content, cta_source | 랜딩 hidden field | Tally → Sheets | 유입 분석 |
 | Submission ID, Respondent ID, 제출 시각(UTC) | Tally 자동 | Tally → Sheets | 제출 식별, 중복 판정 |
-| 익명 SDK ID, 이벤트 | GA4/Amplitude | 각 서비스 | 방문·퍼널 분석(D06 미검증) |
+| 익명 SDK ID, 이벤트, 페이지 주소(허용된 UTM만), referrer 출처 | GA4/Amplitude | 각 서비스 | 방문·퍼널 분석 |
 
 - 전화번호는 국제 형식으로 받아 시트에 `821012345678`처럼 숫자로 저장된다. 정규화는 TECH_SPEC의 Sheets 방어적 정규화를 따른다.
 - Respondent ID는 같은 브라우저의 제출에 같은 값이 붙는다(PoC에서 같은 브라우저 9건이 동일 값). 가명 식별자로 취급한다.
@@ -53,6 +53,14 @@
 - 랜딩: First Touch UTM만 Local Storage에 저장한다(TECH_SPEC). 전화번호·폼 응답은 저장하지 않는다.
 - Tally "Save answers for later"는 기본으로 켜져 있고, 켜져 있으면 제출 전 답(전화번호 포함)이 응답자 브라우저의 tally.so 저장소(`FORM_DATA_<formId>`)에 남는다. 운영 폼에서도 끈다(사용자 결정). 테스트 폼에서 끈 뒤 전화번호를 입력해 보니 `FORM_DATA_*` 키가 생기지 않고 세션 ID(`FORM_SESSION_*`, 36자)만 남았다(2026-11-30 확인).
 
+## 분석 도구 (D06, 2026-12-02 beta 프로젝트·가상 데이터)
+
+- 브라우저 저장: 쿠키 `AMP_*`(365일), `_ga`, `_ga_*`(400일), localStorage `AMP_unsent_*`(전송 대기 이벤트). 랜딩에서 분석을 켜면 First Touch UTM 외에 이 식별자들이 저장되므로 처리방침에 적어야 한다.
+- GA4는 기본 상태에서 페이지 주소와 referrer 원문을 보낸다. `gtag('config', ...)`에 넣은 `page_location`·`send_page_view`는 적용되지 않아, 주소에 넣은 가짜 전화번호가 beta 속성으로 전송됐고 page_view가 중복됐다. `config`보다 먼저 `gtag('set', ...)`으로 지정하니 허용된 UTM만 전송됐다. D19에서 이 순서를 지키고 네트워크로 다시 확인한다.
+- Amplitude는 자동 수집·원격 설정·IP 추적을 끈 상태에서 페이지 주소 필드 없이 전송했다.
+- GA4 향상된 측정은 끈다. 끈 상태에서 스크롤·바깥 링크·파일·폼·주소 변경이 추가 전송되지 않았다.
+- 미확인: 분석 쿠키 동의 필요 여부, GA4·Amplitude의 보유기간 설정, 삭제 요청 절차.
+
 ## 운영 상태 관련 확인
 
 - Tally "Close form"을 켜면 직접 링크와 팝업 모두 "This form is now closed"가 표시되고 제출할 수 없다(2026-11-30 확인). 운영 폼은 승인 전 이 상태로 둔다.
@@ -71,4 +79,4 @@
 | 5 | 삭제 절차 실제 시험(Tally, Sheets, 버전 기록) | 에이전트(테스트 데이터) | D22, D26 |
 | 6 | 운영 폼 설정: Save answers for later 끔, 언어 Korean, 승인 전 Close form | 에이전트 | D17, D27 |
 | 7 | 운영 시트·Tally 접근 권한 확인 | 에이전트 | D26 |
-| 8 | 분석 도구 식별자·쿠키 검토 | 에이전트 | D06 이후 이 문서 갱신 |
+| 8 | 분석 쿠키 동의 여부, 보유기간·삭제 설정 확정 | 에이전트 초안, 사용자 승인 | D22 |
