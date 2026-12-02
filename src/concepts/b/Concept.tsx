@@ -1,8 +1,16 @@
+import Hero from './Hero'
+import Problem from './Problem'
+
 /**
- * 시안 B의 Hero·Problem. 시안 작업에서 채운다.
+ * 시안 B의 Hero·Problem. 디자인 방향과 기록은 NOTES.md에 있다.
  */
 function Concept() {
-  return <main className="min-h-dvh" />
+  return (
+    <>
+      <Hero />
+      <Problem />
+    </>
+  )
 }
 
 export default Concept
