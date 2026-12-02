@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import calendar from '../shared/fluent/calendar.png'
 import house from '../shared/fluent/house.png'
 import worldMap from '../shared/fluent/world_map.png'
+import logo from '../shared/logo-3d.png'
 import NestStage from './NestStage'
 
 /** 좌우 padding 20/32/40, 내용 최대 폭 1120, 섹션 padding 64/80/96 */
@@ -25,6 +26,18 @@ function Lines({ lines }: { lines: readonly string[] }) {
       {line}{' '}
     </span>
   ))
+}
+
+/** 상단 바: 작은 로고와 서비스 이름. 높이 56/64/64, 좌우 정렬은 본문과 같다 */
+function TopBar() {
+  return (
+    <header className="h-14 border-b border-line bg-page font-sans md:h-16">
+      <div className="mx-auto flex h-full w-full max-w-[1200px] items-center gap-2 px-5 md:px-8 lg:px-10">
+        <img src={logo} alt="" width={640} height={640} className="size-10" />
+        <span className="text-lg font-extrabold tracking-[-0.02em]">둥지뻐꾹</span>
+      </div>
+    </header>
+  )
 }
 
 /** 정적 알림 카드 목업 2개 */
@@ -132,12 +145,15 @@ function Problem() {
   )
 }
 
-/** D08 시안 버전1: Hero와 Problem */
+/** D08 시안 버전1: 상단 바, Hero, Problem */
 export default function Concept() {
   return (
-    <main className="font-sans">
-      <Hero />
-      <Problem />
-    </main>
+    <>
+      <TopBar />
+      <main className="font-sans">
+        <Hero />
+        <Problem />
+      </main>
+    </>
   )
 }
