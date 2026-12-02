@@ -18,9 +18,8 @@ export default defineConfig({
     ...(includePreviewOnlyPages && {
       pocTally: path.resolve(import.meta.dirname, 'poc/tally/index.html'),
       pocAnalytics: path.resolve(import.meta.dirname, 'poc/analytics/index.html'),
-      conceptA: path.resolve(import.meta.dirname, 'concepts/a/index.html'),
-      conceptB: path.resolve(import.meta.dirname, 'concepts/b/index.html'),
-      conceptC: path.resolve(import.meta.dirname, 'concepts/c/index.html'),
+      conceptV1: path.resolve(import.meta.dirname, 'concepts/v1/index.html'),
+      conceptV2: path.resolve(import.meta.dirname, 'concepts/v2/index.html'),
     }),
   },
   resolve: {
