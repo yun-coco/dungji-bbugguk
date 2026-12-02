@@ -1,7 +1,7 @@
 /**
  * 랜딩 페이지 카피. 원본은 docs/landing-page/DESIGN_SPEC.md이며 문구를 바꾸려면 원본을 먼저 승인받는다.
  * 배열의 각 항목은 원본의 줄바꿈 한 줄이다.
- * launchNotice는 제안값, mockupCards는 D08에서 승인한 시안용 문구다. 둘 다 D09에서 확정한다.
+ * launchNotice와 mockupCards는 D09(2026-12-03)에서 확정했다.
  */
 export const heroCopy = {
   eyebrow: '대학생을 위한 주거 정보 서비스',
