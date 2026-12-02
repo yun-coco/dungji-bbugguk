@@ -21,7 +21,7 @@
 
 - `../shared/logo-3d.png` (투명 배경 640px, 읽기만 함)
 - `../shared/fluent/`: `calendar`(모집 공고), `house`(빈방), `world_map`(주변 시설). MIT, Copyright (c) Microsoft Corporation
-- lucide-react: `Building2`, `House` (알림 카드 아이콘)
+- lucide-react: `Building2`, `House` (알림 카드 아이콘, 2026-12-03 사용자 요청으로 흰색 선과 로고 갈색 `#462811` 바탕. 초록은 쓰지 않는다)
 - 참고 화면에서는 구성과 모양의 느낌만 가져왔고 그림·문구·색은 쓰지 않았다.
 
 ## 스스로 정한 것

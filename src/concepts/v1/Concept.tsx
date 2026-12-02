@@ -42,7 +42,7 @@ function NotificationCards() {
               index === 0 ? 'mr-3 lg:mr-10' : 'ml-3 lg:ml-10',
             )}
           >
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-leaf">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-nest text-white">
               <Icon className="size-5.5" strokeWidth={2.2} aria-hidden="true" />
             </span>
             <span className="min-w-0">
