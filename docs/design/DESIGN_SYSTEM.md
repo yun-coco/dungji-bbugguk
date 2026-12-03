@@ -4,7 +4,7 @@
 
 2026-12-03에 사용자가 고른 시안 버전1([선택 기록](../landing-page/DESIGN_EXPLORATION_2.md#10-선택-d09-2026-12-03))을 기준으로 색·글자·상태를 확정한다. 값의 근거는 `src/concepts/v1/` 코드다. 버전1에 없던 눌림·비활성·오류·링크는 2026-12-03에 사용자가 예시 화면을 보고 승인했다. 탐색 중에 쓰던 `#FC9146`, `#6ACA6F`, `#A84300`은 쓰지 않는다.
 
-토큰은 아직 이 문서에만 있다. `src/styles/globals.css`에는 넣지 않았다.
+코드의 토큰은 `src/styles/globals.css`의 `@theme`이다(D11). 값의 원본은 이 문서다.
 
 ## 방향
 
@@ -29,7 +29,7 @@
 | `error` | `#B91C1C` | 오류 글자와 오류 아이콘 |
 | `shadow` | `#462811` (`rgb(70 40 17)`) | 모든 그림자의 색. 투명도는 아래 표 |
 
-`page`, `band`, `action`, `action-hover`, `ink`, `sub`, `line`은 `src/concepts/v1/concept.css`의 `--color-*` 이름이다. `on-action`, `error`, `shadow`는 코드 변수가 아직 없다.
+코드에서는 `--color-<토큰>`이며 `bg-action`, `text-sub`처럼 쓴다. 알림 카드 그림자는 `--shadow-card`(`shadow-card`)다.
 
 - `action`을 `band` 위의 글자색으로 쓰지 않는다(4.21:1).
 - `action`을 더 밝게 바꾸지 않는다. 흰 글자 대비가 4.55:1로 기준에 가깝다.
@@ -52,10 +52,11 @@
 | 쓰는 굵기 | 400, 600, 700, 800 (파일 범위 400~1000) |
 | 저작권 | Copyright 2024 The Wanted Sans Project Authors |
 | 라이선스 | SIL Open Font License 1.1. [v1.0.3 원문](https://github.com/wanteddev/wanted-sans/blob/v1.0.3/OFL.txt)을 2026-12-03에 확인 |
-| 불러오기 | jsDelivr CDN의 `WantedSansVariable.min.css`(`font-display: swap`) |
+| 불러오기 | npm `wanted-sans` 1.0.3을 사이트에 담는다. `src/main.tsx`에서 `variable/split/WantedSansVariable.css`를 가져온다(조각 92개, `font-display: swap`) |
+| 라이선스 사본 | `public/licenses/wanted-sans-OFL.txt` |
 
-- OFL 1.1: 무료 사용·웹 삽입·재배포가 가능하다. 글꼴만 따로 팔 수 없다. 글꼴 파일을 저장소에 넣으면 저작권 문구와 라이선스 전문을 함께 넣는다.
-- 외부 요청의 개인정보 검토와 자체 배포 여부는 아직 정하지 않았다.
+- OFL 1.1: 무료 사용·웹 삽입·재배포가 가능하다. 글꼴만 따로 팔 수 없다. 배포할 때 저작권 문구와 라이선스 전문을 함께 둔다. 배포 CSS 머리말이 `Wanted Sans Variable`을 Reserved Font Name으로 적었으므로 글꼴을 고쳐 만들면 이 이름을 쓰지 않는다.
+- 2026-12-03 사용자 결정: 랜딩은 글꼴을 외부 서버에 요청하지 않는다. 시안 페이지(production 빌드에 없음)는 jsDelivr 그대로다.
 - 공통 설정: `word-break: keep-all`, `-webkit-font-smoothing: antialiased`. 여러 줄 문구는 원본 줄바꿈을 지키고 넘치는 줄은 `text-wrap: balance`로 나눈다.
 
 ### 글자 크기
@@ -94,6 +95,16 @@
 | 알림 카드 | 모서리 16, 안쪽 16 / 16 / 20, 카드 사이 12, 아이콘과 글 사이 12 / 12 / 16, 좌우 엇갈림 12 / 12 / 40 |
 | 알림 아이콘 | 바탕 44(모서리 12), 아이콘 22, 선 2.2 |
 | Problem 카드 | 모서리 24, 안쪽 16 / 20 / 24, 카드 사이 12 / 16 / 24, 그림 112 / 96 / 144 |
+
+## 공통 컴포넌트
+
+| 컴포넌트 | 위치 | 내용 |
+| --- | --- | --- |
+| `Button` | `src/components/ui/button.tsx` | shadcn/ui Button을 아래 신청 버튼 모양 하나로 맞춤. `asChild`로 링크에도 적용 |
+| `Lines` | `src/components/ui/lines.tsx` | 원본 줄바꿈 문구 |
+| `Container`, `Section` | `src/components/layout/Section.tsx` | 본문 폭·좌우 여백, 구역 위아래 여백 |
+
+TopBar(D12), Footer(D15), 고정 CTA(D16)와 링크·오류·카드 모양은 처음 쓰는 작업에서 만든다.
 
 ## 컴포넌트 상태
 
@@ -150,9 +161,11 @@ WCAG 2.x 상대 휘도 공식으로 색 값을 계산했다. 기준은 일반 �
 
 - 버전1 시안의 계산된 스타일: Chromium 320/390/768/1024/1280/1440px, WebKit 390/1440px.
 - 신청 버튼의 보통·올림·키보드 focus·reduced motion 모습과 Wanted Sans 불러오기: Chromium·WebKit 1440px.
-- 눌림·비활성·오류·링크는 저장소 밖의 임시 예시 화면으로 모양만 승인받았다. 제품 코드에는 아직 없다.
+- 눌림·비활성·오류·링크는 저장소 밖의 임시 예시 화면으로 모양을 승인받았다.
+- D11 공통 컴포넌트(임시 확인 화면, Chromium·WebKit 320/390/767/768/1023/1024/1440px): 가로 넘침 없음, 버튼 높이 48, 여백이 위 표와 일치, 비활성 버튼은 Tab에서 건너뜀, Enter·Space로 눌림, 외부 요청 없음.
+- 눌림·비활성은 `Button`에 있다. 오류는 색 토큰만 있고, 글자 링크 모양은 아직 제품 코드에 없다. 터치 기기의 눌림은 Chromium에서 `:active`를 강제해 규칙만 확인했다.
 
-미확인: 실제 휴대폰(터치 눌림 포함), 실제 Safari, Firefox, 화면 읽기 프로그램, 글자 200% 확대, 강제 색상 모드, Lighthouse, 외부 글꼴 요청의 개인정보 검토.
+미확인: 실제 휴대폰(터치 눌림 포함), 실제 Safari, Firefox, 화면 읽기 프로그램, 글자 200% 확대, 강제 색상 모드, Lighthouse.
 
 ## 지난 참고값 (쓰지 않음)
 
