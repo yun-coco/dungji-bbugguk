@@ -36,8 +36,12 @@
 
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| D10 | TODO | D09 | 디자인 토큰 | FR01 NFR02 | T01 T12 | 선택한 시안을 만든 스킬을 적용해 토큰/상태/대비/폰트 라이선스 기록 |
-| D11 | TODO | D10 | 공통 UI | FR02 NFR01 NFR02 | T02 T12 | 공통 컴포넌트 및 breakpoint/키보드 확인 |
+| D10 | DONE | D09 | 디자인 토큰 | FR01 NFR02 | T01 T12 | 선택한 시안을 만든 스킬을 적용해 토큰/상태/대비/폰트 라이선스 기록 |
+| D11 | DONE | D10 | 공통 UI | FR02 NFR01 NFR02 | T02 T12 | 공통 컴포넌트 및 breakpoint/키보드 확인 |
+
+2026-12-03 D10 증거: 토큰·상태·대비·글꼴 라이선스·스킬 적용(Frontend Design 1.1.1)은 [디자인 시스템](../design/DESIGN_SYSTEM.md)에 기록했다. 사용자는 버전1을 기준으로 삼아 [디자인 명세](DESIGN_SPEC.md#레이아웃-및-상호작용)의 1280px 제목 크기와 알림 카드 여백을 맞추기로 했고, 눌림·비활성·오류·링크 모습은 임시 예시 화면을 보고 승인했다. T12 중 대비 계산과 신청 버튼의 키보드 focus·reduced motion만 확인했다. 실제 기기·실제 Safari·Firefox·화면 읽기 프로그램·200% 확대·Lighthouse는 미검증이며, 새로 승인한 네 가지 상태는 D10 시점에 제품 코드에 없었다.
+
+2026-12-03 D11 증거: [디자인 시스템의 공통 컴포넌트](../design/DESIGN_SYSTEM.md#공통-컴포넌트). 사용자 결정은 shadcn/ui Button 사용과 글꼴 자체 배포다. typecheck, lint, format:check, unit(1개), E2E(smoke 16개, Chromium·WebKit), build 통과. breakpoint·키보드·focus·reduced motion은 저장소에 남기지 않은 임시 화면에서 확인했다. CTA 가시성 자동화(T02)는 화면에 CTA를 놓는 D12 이후에 한다. 실제 휴대폰·실제 Safari·Firefox·화면 읽기 프로그램·200% 확대·Lighthouse는 미검증이다. Phase 4의 PR·CI·preview·사용자 승인은 남아 있다.
 
 ## Phase 5. Landing Page
 
