@@ -121,7 +121,7 @@ gureumun_property@naver.com\
 
 ## 레이아웃 및 상호작용
 
-320px 최소, 390px 모바일 기준, breakpoint 768/1024, desktop1440 max1120. 좌우 padding 20/32/40, topbar56/64/64, section64/80/96, card padding16/20/24 gap12/16/24, 2col gap32/48, 모바일 CTA48px. 모바일 Hero 중앙 카피/CTA/목업, Problem/Solution/Features/How 세로, Coverage 2열. 태블릿/데스크톱 Hero 2열, Problem 3열, Solution 좌우, Features 교차 2열, How 3열, Coverage 3/5열, CTA는 모바일에서 버튼 전체 너비, 데스크톱에서 고정 너비 버튼을 중앙에 둔다. Footer는 모바일 세로, 데스크톱 가로 배치. 목업은 정적. 이전 배경색 교차 구성은 참고만.
+320px 최소, 390px 모바일 기준, breakpoint 768/1024, Hero 제목 크기는 1280에서 한 단계 더 커진다. desktop1440 max1120. 좌우 padding 20/32/40, topbar56/64/64, section64/80/96, card padding16/20/24(Hero 알림 카드는 16/16/20) gap12/16/24, 2col gap32/48, 모바일 CTA48px. 모바일 Hero 중앙 카피/CTA/목업, Problem/Solution/Features/How 세로, Coverage 2열. 태블릿/데스크톱 Hero 2열, Problem 3열, Solution 좌우, Features 교차 2열, How 3열, Coverage 3/5열, CTA는 모바일에서 버튼 전체 너비, 데스크톱에서 고정 너비 버튼을 중앙에 둔다. Footer는 모바일 세로, 데스크톱 가로 배치. 목업은 정적. 이전 배경색 교차 구성은 참고만.
 
 CTA Hero/Sticky/하단만. Sticky는 Hero CTA 또는 하단 CTA가 보이거나 폼이 열린 경우 숨김, 그 외 하단 고정(데스크톱 좌측 안내/우측 버튼). 제출 완료 후에도 기존 가시성 정책 유지. Tally native centered popup 전 기기, 목표 폭440, 어두운 overlay, 모바일 실제 키보드/safe area 확인. 별도 Dialog/Drawer 없음. 폼 닫은 후 동일 폼 재신청 가능. 접근성 focus 복원 확인.
 
