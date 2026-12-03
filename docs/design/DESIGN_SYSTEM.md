@@ -203,9 +203,10 @@ WCAG 2.x 상대 휘도 공식으로 색 값을 계산했다. 기준은 일반 �
 - D12~D15 랜딩 화면(2026-12-03, Chromium·WebKit 320/390/767/768/1023/1024/1280/1440px, 임시 점검): 가로 넘침·단어 중간 줄바꿈·깨진 그림·외부 요청·콘솔 오류 없음, 원본 문구 일치, 버튼 높이 48, 고정 버튼 보임/숨김(320/390/768/1440), 키보드 focus, reduced motion, 가로 화면(844x390)의 Footer 링크 눌림.
 - 2026-12-04 추가 확인(로컬): Playwright Firefox 159에서 위와 같은 폭·항목 통과. iOS 18.5 시뮬레이터(iPhone 16 Pro) Safari에서 가로 넘침·깨진 그림 없음, 글꼴, 고정 버튼 위치와 보임/숨김 확인. axe(390·1280px) 위반 0, 접근성 트리에서 제목 순서와 버튼·링크 이름 확인. 화면 200% 확대(CSS 폭 640·320, Chromium·WebKit·Firefox) 통과. Lighthouse 13.7.0(운영 빌드, 로컬 preview) mobile 성능 93·접근성 100·권장사항 96·SEO 83, desktop 100·100·96·83.
 - 글자만 200%(2026-12-04 수정 후, 320/390/768/1024/1280/1440px, Chromium·WebKit·Firefox와 Chromium 기본 글자 크기 32px): 가로 넘침·글자 넘침 없음. 평소 글자 크기의 화면은 수정 전과 픽셀이 같다. 고정 버튼 영역은 172~252px로 커진다.
-- 미해결(D23 대상): `favicon.ico`가 없어 404 콘솔 오류, meta description과 `robots.txt` 없음.
+- 2026-12-04 PR #5 미리보기(Cloudflare Pages): Chromium·WebKit에서 그림 11/11 표시, 실패한 요청 없음. Lighthouse mobile 성능 99·접근성 100·권장사항 100·SEO 50(LCP 2.0초), desktop 100·100·100·50. SEO 감점은 미리보기의 `x-robots-tag: noindex`와 meta description 없음 때문이다.
+- 미해결(D23 대상): favicon 파일이 없어 로컬 preview에서 404 콘솔 오류, meta description과 `robots.txt` 없음.
 
-미확인: 실제 휴대폰(터치 눌림 포함), 맥의 실제 Safari(원격 자동화 설정이 꺼져 있음), 설치형 Firefox 앱, Android Chrome, 화면 읽기 프로그램의 실제 읽기, 강제 색상 모드, 배포 환경의 Lighthouse.
+미확인: 실제 휴대폰(터치 눌림 포함), 맥의 실제 Safari(원격 자동화 설정이 꺼져 있음), 설치형 Firefox 앱, Android Chrome, 화면 읽기 프로그램의 실제 읽기, 강제 색상 모드, production 배포 환경의 Lighthouse.
 
 ## 지난 참고값 (쓰지 않음)
 
