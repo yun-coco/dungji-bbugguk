@@ -55,7 +55,7 @@ function NotificationCards() {
               index === 0 ? 'mr-3 lg:mr-10' : 'ml-3 lg:ml-10',
             )}
           >
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-nest text-white">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-action text-white">
               <Icon className="size-5.5" strokeWidth={2.2} aria-hidden="true" />
             </span>
             <span className="min-w-0">
@@ -88,7 +88,7 @@ function Hero() {
           </p>
           <button
             type="button"
-            className="mt-8 inline-flex h-12 cursor-pointer items-center justify-center rounded-xl bg-action px-6 text-base font-bold transition-colors hover:bg-action-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink motion-reduce:transition-none lg:mt-10"
+            className="mt-8 inline-flex h-12 cursor-pointer items-center justify-center rounded-xl bg-action px-6 text-base font-bold text-white transition-colors hover:bg-action-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink motion-reduce:transition-none lg:mt-10"
           >
             {heroCopy.cta}
           </button>

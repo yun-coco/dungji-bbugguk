@@ -9,11 +9,10 @@
 @theme {
   --color-page: #ffffff;
   --color-band: #f7f6f4;
-  --color-action: #fc9146;
-  --color-action-hover: #f78635;
+  --color-action: #b75e00;
+  --color-action-hover: #9c5000;
   --color-ink: #241408;
   --color-sub: #6b5c52;
-  --color-nest: #462811;
   --color-line: #ebe7e3;
   --font-sans:
     'Wanted Sans Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui,
