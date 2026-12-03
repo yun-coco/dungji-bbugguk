@@ -4,20 +4,22 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 /**
- * Phase 2 Technical PoC 시험 페이지(/poc/...)를 빌드에 넣을지 정한다.
+ * Phase 2 Technical PoC 시험 페이지(/poc/...)와 Phase 3 디자인 시안(/concepts/...)을 빌드에 넣을지 정한다.
  * Cloudflare Pages production 브랜치(main) 빌드에서는 넣지 않는다.
- * PoC 페이지는 Phase 6~7에서 실제 기능을 만든 뒤 삭제한다.
+ * PoC 페이지는 Phase 6~7에서 실제 기능을 만든 뒤, 시안은 선택한 디자인을 구현한 뒤 삭제한다.
  */
-const includePocPages = process.env.CF_PAGES_BRANCH !== 'main'
+const includePreviewOnlyPages = process.env.CF_PAGES_BRANCH !== 'main'
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   input: {
     main: path.resolve(import.meta.dirname, 'index.html'),
-    ...(includePocPages && {
+    ...(includePreviewOnlyPages && {
       pocTally: path.resolve(import.meta.dirname, 'poc/tally/index.html'),
       pocAnalytics: path.resolve(import.meta.dirname, 'poc/analytics/index.html'),
+      conceptV1: path.resolve(import.meta.dirname, 'concepts/v1/index.html'),
+      conceptV2: path.resolve(import.meta.dirname, 'concepts/v2/index.html'),
     }),
   },
   resolve: {
