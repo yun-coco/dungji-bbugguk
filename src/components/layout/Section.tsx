@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react'
+import { Lines } from '@/components/ui/lines'
 import { cn } from '@/lib/utils'
 
 /**
@@ -29,5 +30,29 @@ export function Section({
         {children}
       </Container>
     </section>
+  )
+}
+
+/**
+ * 구역 제목. 모든 폭에서 가운데 정렬하며 크기는 28/36/44다.
+ * @param props.lines 제목 문구 줄 배열
+ * @param props.className 정렬 등을 바꾸는 class
+ */
+export function SectionTitle({
+  lines,
+  className,
+}: {
+  lines: readonly string[]
+  className?: string
+}) {
+  return (
+    <h2
+      className={cn(
+        'text-center text-[1.75rem] leading-[1.34] font-extrabold tracking-[-0.025em] md:text-[2.25rem] lg:text-[2.75rem]',
+        className,
+      )}
+    >
+      <Lines lines={lines} />
+    </h2>
   )
 }

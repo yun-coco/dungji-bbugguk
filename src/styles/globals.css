@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 
 /* 디자인 시안의 class가 실제 랜딩 CSS에 섞이지 않게 한다. 시안 폴더를 삭제할 때 함께 지운다. */
-@source not '../concepts';
 
 /* 색·글꼴·그림자 토큰. 원본은 docs/design/DESIGN_SYSTEM.md이며 바꾸려면 원본을 먼저 승인받는다. */
 @theme {
@@ -26,6 +25,24 @@
     background: var(--color-page);
     color: var(--color-ink);
     word-break: keep-all;
+    /* 글자를 크게 키워 낱말 하나가 칸보다 길 때만 낱말 중간에서 넘긴다. */
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
   }
+}
+
+/*
+ * 하단 고정 버튼의 바탕. 아래 60px는 흰색이고 그 위 64px에서 옅어진다.
+ * 곧은 비율로 옅어지면 양 끝에 경계선이 보여서, 시작과 끝을 완만하게 나눈다.
+ */
+@utility bg-fade-page {
+  background-image: linear-gradient(
+    to top,
+    var(--color-page) 60px,
+    color-mix(in srgb, var(--color-page) 90%, transparent) 73px,
+    color-mix(in srgb, var(--color-page) 65%, transparent) 86px,
+    color-mix(in srgb, var(--color-page) 35%, transparent) 98px,
+    color-mix(in srgb, var(--color-page) 10%, transparent) 111px,
+    transparent 124px
+  );
 }
