@@ -47,18 +47,22 @@
 
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| D12 | TODO | D11 | TopBar/Hero | FR01 FR02 | T01 T02 | 승인 카피/목업/출시 안내 및 레이아웃 일치 |
-| D13 | TODO | D12 | Problem/Solution | FR01 FR02 | T01 T02 | 승인 카피와 모바일/desktop 배치 일치 |
-| D14 | TODO | D13 | Features/How | FR01 FR02 | T01 T02 | 정적 목업 및 가격/가상 예시 정책 일치 |
-| D15 | TODO | D14 | Coverage/CTA/Footer | FR01 FR02 | T01 T02 | 10개 대학 순서 및 카피/링크 일치, 선택 스킬을 적용한 전체 페이지 검토·사용자 승인 기록 |
+| D12 | DONE | D11 | TopBar/Hero | FR01 FR02 | T01 T02 | 승인 카피/목업 및 레이아웃 일치(출시 안내는 2026-12-03 사용자 결정으로 삭제) |
+| D13 | DONE | D12 | Problem/Solution | FR01 FR02 | T01 T02 | 승인 카피와 모바일/desktop 배치 일치 |
+| D14 | DONE | D13 | Features(How 구역은 2026-12-03 사용자 결정으로 삭제) | FR01 FR02 | T01 T02 | 정적 목업 및 가격 정책 일치(가상 예시 표시는 2026-12-03 사용자 결정으로 삭제) |
+| D15 | DONE | D14 | Coverage/CTA/Footer | FR01 FR02 | T01 T02 | PRD 대학 목록 및 카피/링크 일치, 선택 스킬을 적용한 전체 페이지 검토·사용자 승인 기록 |
+
+2026-12-03 D12~D15 증거: 사용자가 로컬 화면을 보며 여러 차례 고친 뒤 전체 페이지를 "디자인 확정"으로 승인했다. 스킬은 Frontend Design 1.1.1이다. 문구와 구성 변경은 [디자인 명세](DESIGN_SPEC.md)와 [PRD](PRD.md)의 대학 목록에 반영했고, 화면 값은 [디자인 시스템](../design/DESIGN_SYSTEM.md#확인과-미확인)에 기록했다. typecheck, lint, format:check, unit(1개), E2E(smoke 16개, Chromium·WebKit), build(`CF_PAGES_BRANCH=main` 포함) 통과. T02의 주요 콘텐츠·CTA 가시성은 저장소에 남기지 않은 임시 점검으로만 확인했고, 자동화 파일은 사용자 결정으로 남기지 않아 T02 자동화는 미완료다. `/privacy` 링크는 D22 전에 미리 연결했으며 지금은 랜딩이 다시 보인다. 대학 이름과 캠퍼스 이름은 위키백과·검색 기준이며 공식 공시 확인 전이다(서울여자대학교·한국예술종합학교의 본 캠퍼스 이름 포함). 2026-12-04에 Firefox 엔진, iOS 시뮬레이터 Safari, axe, 화면 200% 확대, 로컬 Lighthouse를 추가로 확인했고 글자만 200% 확대할 때의 넘침은 고쳤다([결과](../design/DESIGN_SYSTEM.md#확인과-미확인)). 실제 휴대폰·맥 Safari·Android Chrome·화면 읽기 프로그램의 실제 읽기는 미검증이다. 2026-12-04에 빠뜨렸던 D15의 전체 화면 스킬 검토를 하고, 사용자 선택으로 첫 화면·띄어쓰기와 Emil Design 다듬기(D25 항목 중 일부 선행)를 반영했다([기록](../design/DESIGN_SYSTEM.md#디자인-스킬-적용)). Web Design Guidelines 검토는 D25에 남아 있다. Phase 5는 [PR #5](https://github.com/yun-coco/dungji-bbugguk/pull/5)의 CI와 preview를 2026-12-04에 확인했고, 사용자 승인과 머지는 남아 있다. 승인 뒤 사용자 요청으로 Hero에도 지역학사 알림을 더해 카드 3개가 됐고, 시안 화면(`concepts/`, `src/concepts/v1`, `v2`)을 삭제했다(git `e8c39d9`에 있음). 로고 원본 2개(`logo.png`, `logo-3d.png`)는 `docs/landing-page/images/`로 옮겼다.
 
 ## Phase 6. Signup Integration
 
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| D16 | TODO | D15 | Sticky CTA | FR03 | T03 | 가시성/open/close 조건 자동 검증 |
+| D16 | IN PROGRESS | D15 | Sticky CTA | FR03 | T03 | 가시성/open/close 조건 자동 검증 |
 | D17 | TODO | D16 | Tally 신청 | FR04 FR05 FR09 | T04 T05 | 질문 유형·순서/제출 카피/필수값/완료/재신청/reload/실제 저장 확인 |
 | D18 | TODO | D17 | Fallback | NFR04 | T13 | 실패 격리 및 직접 링크 정책/누락 표시 확인 |
+
+2026-12-03 D16 일부 선행(사용자 요청): 하단 고정 버튼과 Hero·하단 CTA 가시성에 따른 숨김을 만들었다. 폼이 열린 동안 숨기기, 닫은 뒤 복귀, T03 자동화는 남아 있다. 비활성 운영 상태의 안내 표시는 D17에서 한다.
 
 ## Phase 7. Analytics & Data
 

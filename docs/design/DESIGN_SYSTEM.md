@@ -1,28 +1,29 @@
-# 디자인 시스템 v1.3 --- 버전1 토큰 (D10)
+# 디자인 시스템 v1.4 --- 버전1 토큰 (D10)과 랜딩 화면 (D12~D15)
 
 확정: 반응형 구조, 정보 계층, 접근성, 일관된 컴포넌트.
 
-2026-12-03에 사용자가 고른 시안 버전1([선택 기록](../landing-page/DESIGN_EXPLORATION_2.md#10-선택-d09-2026-12-03))을 기준으로 색·글자·상태를 확정한다. 값의 근거는 `src/concepts/v1/` 코드다. 버전1에 없던 눌림·비활성·오류·링크는 2026-12-03에 사용자가 예시 화면을 보고 승인했다. 탐색 중에 쓰던 `#FC9146`, `#6ACA6F`, `#A84300`은 쓰지 않는다.
+2026-12-03에 사용자가 고른 시안 버전1([선택 기록](../landing-page/DESIGN_EXPLORATION_2.md#10-선택-d09-2026-12-03))을 기준으로 색·글자·상태를 확정한다. 값의 근거는 버전1 시안 코드(`src/concepts/v1/`, 2026-12-03 삭제, git 커밋 `e8c39d9`에 있음)다. 버전1에 없던 눌림·비활성·오류·링크는 2026-12-03에 사용자가 예시 화면을 보고 승인했다. 탐색 중에 쓰던 `#FC9146`, `#6ACA6F`, `#A84300`은 쓰지 않는다.
 
 코드의 토큰은 `src/styles/globals.css`의 `@theme`이다(D11). 값의 원본은 이 문서다.
 
 ## 방향
 
-- 흰 바탕에 Hero만 연한 회색 띠를 깔고, 로고 주황에 맞춘 진한 주황은 행동(신청 버튼, 알림 아이콘 바탕)에만 쓴다.
-- 눈에 띄는 요소는 3D 둥지 병아리 하나다. 나머지는 얇은 테두리와 옅은 갈색 그림자로 조용하게 둔다.
+- 구역 바탕은 연한 회색(Hero, Solution, Coverage)과 흰색(Problem, Features)을 번갈아 쓰고 마지막 CTA는 `ink`로 마무리한다(2026-12-03 승인). 로고 주황에 맞춘 진한 주황은 행동(신청 버튼, 알림 아이콘 바탕)에만 쓴다.
+- 가장 큰 그림은 3D 둥지 병아리다. 아래 구역은 작은 3D 그림(Fluent Emoji 3D)으로 생기를 주고, 카드는 얇은 테두리와 옅은 갈색 그림자로 조용하게 둔다.
 - 글꼴은 하나(Wanted Sans)이며 크기와 굵기로 위계를 만든다.
-- 정렬: Hero는 모바일 가운데, 768px부터 왼쪽 글과 오른쪽 그림 2열. Problem은 모든 폭에서 가운데.
+- 큰 글자: 낱말이 칸보다 길 때만 낱말 중간에서 넘긴다. 알림 카드는 글 자리가 10rem보다 좁으면 글이 아이콘 아래로 가고, 지도 목업은 폭이 17rem보다 좁으면 표시를 줄지어 놓는다. 비용 표는 폭이 13rem보다 좁으면 한 곳씩 세로로 쌓고 값 앞에 항목 이름을 붙인다. 고정 버튼의 위아래 여백은 px다.
+- 정렬: Hero는 모바일 가운데, 768px부터 왼쪽 글과 오른쪽 그림 2열. 구역 제목은 모든 폭에서 가운데(하단 CTA 제목만 종 옆 왼쪽 정렬). Features 글은 768px부터 옆 목업 쪽으로 정렬한다.
 - 라이트 화면만 있다. 다크 모드는 없다.
 
 ## 색
 
 | 토큰 | 값 | 쓰임 |
 | --- | --- | --- |
-| `page` | `#FFFFFF` | 바탕, TopBar, 알림 카드 |
-| `band` | `#F7F6F4` | Hero 구역 띠 |
+| `page` | `#FFFFFF` | 바탕, TopBar, 알림 카드, 이름표, 고정 버튼 바탕, `ink` 위의 글자 |
+| `band` | `#F7F6F4` | Hero·Solution·Coverage 바탕, 지도 목업, `ink` 위의 보조 글자 |
 | `action` | `#B75E00` | 신청 버튼, 알림 아이콘 바탕 |
 | `action-hover` | `#9C5000` | 버튼에 마우스를 올렸을 때, 눌렀을 때 |
-| `ink` | `#241408` | 제목·본문 글자, 키보드 focus 테두리, 글자 링크 |
+| `ink` | `#241408` | 제목·본문 글자, 키보드 focus 테두리, 글자 링크, 하단 CTA 바탕, Before→After 화살표 바탕 |
 | `sub` | `#6B5C52` | 보조 글자(eyebrow, 설명, 안내) |
 | `line` | `#EBE7E3` | 카드·TopBar의 장식 테두리 1px |
 | `on-action` | `#FFFFFF` | `action` 위의 글자와 아이콘 |
@@ -41,7 +42,9 @@
 | --- | --- |
 | 알림 카드 | `0 16px 32px -20px rgb(70 40 17 / 0.28)` |
 | Hero 로고 바닥 | `radial-gradient(closest-side, rgb(70 40 17 / 0.3), transparent)` 타원 |
-| Problem 그림 바닥 | `radial-gradient(closest-side, rgb(70 40 17 / 0.18), transparent)` 타원 |
+| 3D 장식 그림 바닥(`FloatingArt`) | `radial-gradient(closest-side, rgb(70 40 17 / 0.18), transparent)` 타원 |
+
+하단 고정 버튼 바탕은 `bg-fade-page`(`globals.css`)다. 아래 60px는 `page`이고 그 위 64px에서 완만하게 투명해진다.
 
 ## 글꼴
 
@@ -56,7 +59,7 @@
 | 라이선스 사본 | `public/licenses/wanted-sans-OFL.txt` |
 
 - OFL 1.1: 무료 사용·웹 삽입·재배포가 가능하다. 글꼴만 따로 팔 수 없다. 배포할 때 저작권 문구와 라이선스 전문을 함께 둔다. 배포 CSS 머리말이 `Wanted Sans Variable`을 Reserved Font Name으로 적었으므로 글꼴을 고쳐 만들면 이 이름을 쓰지 않는다.
-- 2026-12-03 사용자 결정: 랜딩은 글꼴을 외부 서버에 요청하지 않는다. 시안 페이지(production 빌드에 없음)는 jsDelivr 그대로다.
+- 2026-12-03 사용자 결정: 랜딩은 글꼴을 외부 서버에 요청하지 않는다.
 - 공통 설정: `word-break: keep-all`, `-webkit-font-smoothing: antialiased`. 여러 줄 문구는 원본 줄바꿈을 지키고 넘치는 줄은 `text-wrap: balance`로 나눈다.
 
 ### 글자 크기
@@ -70,12 +73,15 @@
 | Hero 제목 | 26~38 / 1.28 | 34 | 42 | 56 | 800 | -0.025em | `ink` |
 | Hero 설명 | 16 / 1.7 | | 18 | | 400 | 0 | `sub` |
 | 버튼 | 16 / 1.5 | | | | 700 | 0 | `on-action` |
-| 버튼 아래 안내 | 14 / 1.43 | | | | 400 | 0 | `sub` |
 | 알림 카드 제목 | 16 / 1.375 | | | | 700 | 0 | `ink` |
 | 알림 카드 설명 | 14 / 1.5 | | | | 400 | 0 | `sub` |
 | 구역 제목 | 28 / 1.34 | 36 | 44 | | 800 | -0.025em | `ink` |
 | Problem 질문 | 18 / 1.375 | | 22 | | 700 | -0.01em | `ink` |
 | Problem 설명 | 15 / 1.7 | | | | 400 | 0 | `sub` |
+| Features 소제목 | 22 / 1.375 | | 28 | | 700 | -0.01em | `ink` |
+| Features·CTA·Coverage 설명 | 16 / 1.7 | | 18 | | 400 | 0 | `sub`(CTA는 `band`) |
+| 대학 이름표 | 13 / 1.375 | 14 | 16 | | 600(캠퍼스 400) | 0 | `ink`(캠퍼스 `sub`) |
+| Footer | 14 / 1.7 | | | | 400 | 0 | `sub`(링크 `ink`) |
 
 767px 이하의 Hero 제목은 `clamp(1.625rem, 8.7vw, 2.375rem)`이다(320px에서 27.8px, 390px에서 33.9px).
 
@@ -89,12 +95,20 @@
 | 좌우 여백 | 20 / 32 / 40 |
 | 구역 위아래 여백 | 64 / 80 / 96 |
 | Hero 열 간격 | 48(세로) / 32 / 48 |
+| Hero 3D 로고 폭 | 칸의 68%와 화면 높이의 30% 중 작은 값 / 칸의 86% / 84% |
 | TopBar | 높이 56 / 64 / 64, 로고 40, 로고와 이름 사이 8 |
 | Hero 글 위아래 간격 | eyebrow→제목 12(1024~ 20), 제목→설명 20(28), 설명→버튼 32(40), 버튼→안내 12 |
 | 버튼 | 높이 48, 좌우 24, 모서리 12 |
+| 하단 CTA·고정 버튼 폭 | 전체 너비 / 320 / 320 |
+| 고정 버튼 여백 | 위 64, 아래 12 |
 | 알림 카드 | 모서리 16, 안쪽 16 / 16 / 20, 카드 사이 12, 아이콘과 글 사이 12 / 12 / 16, 좌우 엇갈림 12 / 12 / 40 |
 | 알림 아이콘 | 바탕 44(모서리 12), 아이콘 22, 선 2.2 |
-| Problem 카드 | 모서리 24, 안쪽 16 / 20 / 24, 카드 사이 12 / 16 / 24, 그림 112 / 96 / 144 |
+| Problem 카드 | 모서리 24, 안쪽 16 / 20 / 24, 카드 사이 12 / 16 / 24, 그림 75 / 64 / 96 |
+| After 그림(연필·종) | 28 / 28 / 32 |
+| Features 소제목 끝 그림 | 글자 크기의 1.3배 |
+| Coverage 학교 그림 | 112 / 144 / 144 |
+| 하단 CTA 종 | 40(359 이하) 또는 64 / 96 / 128 |
+| 대학 이름표 | 모서리 16, 안쪽 좌우 8 / 12 / 12, 위아래 6, 사이 8 |
 
 ## 공통 컴포넌트
 
@@ -102,9 +116,21 @@
 | --- | --- | --- |
 | `Button` | `src/components/ui/button.tsx` | shadcn/ui Button을 아래 신청 버튼 모양 하나로 맞춤. `asChild`로 링크에도 적용 |
 | `Lines` | `src/components/ui/lines.tsx` | 원본 줄바꿈 문구 |
-| `Container`, `Section` | `src/components/layout/Section.tsx` | 본문 폭·좌우 여백, 구역 위아래 여백 |
+| `Container`, `Section`, `SectionTitle` | `src/components/layout/Section.tsx` | 본문 폭·좌우 여백, 구역 위아래 여백, 구역 제목 |
+| `TopBar`, `Footer` | `src/components/layout/` | 상단 이름, 하단 정보와 링크 |
+| `StickyCTA` | `src/components/layout/StickyCTA.tsx` | 하단 고정 신청 버튼 |
+| `SignupCta` | `src/features/signup/SignupCta.tsx` | 신청 버튼. 폼 연결은 D17 |
+| `NotificationList` | `src/components/ui/notification-list.tsx` | 정적 알림 카드 |
+| `FloatingArt` | `src/components/ui/floating-art.tsx` | 바닥 그림자가 있는 3D 장식 그림 |
+| `TextLink` | `src/components/ui/text-link.tsx` | 글자 링크 |
 
-TopBar(D12), Footer(D15), 고정 CTA(D16)와 링크·오류·카드 모양은 처음 쓰는 작업에서 만든다.
+오류 모양은 처음 쓰는 작업에서 만든다.
+
+## 그림 자산
+
+- 3D 로고: `src/assets/logo-3d.webp`.
+- Microsoft Fluent Emoji 3D(MIT): `src/assets/fluent/`의 달력, 집, 지도, 연필, 종, 돋보기, 돈주머니, 학교. 2026-12-03 사용자 승인. 라이선스 사본은 `public/licenses/fluentui-emoji-MIT.txt`.
+- 사이트에 담아 쓰며 외부 서버에 요청하지 않는다. 장식이므로 대체 글자는 비운다.
 
 ## 컴포넌트 상태
 
@@ -114,21 +140,34 @@ TopBar(D12), Footer(D15), 고정 CTA(D16)와 링크·오류·카드 모양은 �
 | --- | --- |
 | 보통 | `action` 바탕, `on-action` 글자, `cursor: pointer` |
 | 마우스 올림 | `action-hover` 바탕 |
-| 눌림 | `action-hover` 바탕. 마우스를 올릴 수 없는 터치 기기에도 `:active`로 적용 |
+| 눌림 | `action-hover` 바탕, 크기 0.97. 마우스를 올릴 수 없는 터치 기기에도 `:active`로 적용 |
 | 키보드 focus | `ink` 3px 실선, 간격 3px |
 | 비활성 | 투명도 50%, `cursor: not-allowed`, `disabled` 속성 |
-| 움직임 | 색 전환 150ms `cubic-bezier(0.4, 0, 0.2, 1)`. reduced motion에서는 전환 없음 |
+| 움직임 | 색·크기 전환 150ms `cubic-bezier(0.23, 1, 0.32, 1)`. focus 테두리는 전환하지 않음. reduced motion에서는 전환과 크기 변화 없음 |
+
+### 하단 고정 버튼
+
+| 상태 | 모습 |
+| --- | --- |
+| 보임 | Hero와 하단 CTA의 신청 버튼이 모두 화면 밖일 때 |
+| 숨음 | 16px 아래로 내려가며 투명해지고 `invisible`(키보드·화면 읽기에서 제외) |
+| 움직임 | 나타날 때 250ms, 사라질 때 200ms, `cubic-bezier(0.23, 1, 0.32, 1)`. reduced motion에서는 전환 없음 |
+
+### Hero 알림 카드 도착
+
+처음 한 번 아래 12px에서 올라오며 나타난다. 600ms, 같은 곡선, 지연 400 / 640 / 880ms. reduced motion에서는 처음부터 보인다. Solution의 알림 카드는 움직이지 않는다.
 
 - 비활성 모습은 신청을 받지 않는 운영 상태에는 쓰지 않는다. 그때는 버튼을 누르면 [디자인 명세](../landing-page/DESIGN_SPEC.md#운영-상태)의 안내를 보여 준다.
-- 알림 카드와 Problem 카드는 정적이며 상태가 없다.
+- 알림 카드와 Problem 카드는 누를 수 없으며 상태가 없다.
 
 ### 오류와 링크
 
 | 대상 | 모습 |
 | --- | --- |
 | 오류 | `error` 색 아이콘과 설명 글을 함께 쓴다. 색만으로 알리지 않는다 |
-| 글자 링크 | `ink` 글자, 밑줄(`text-underline-offset: 3px`) |
+| 글자 링크 | `ink` 글자, 밑줄(`text-underline-offset: 3px`). 마우스를 올리면 밑줄 2px |
 | 링크 키보드 focus | 버튼과 같은 `ink` 3px 실선, 간격 3px |
+| 강조 밑줄(링크 아님) | Coverage의 "신청이 많은 지역". 두께 1px, 간격 4px |
 
 ## 대비
 
@@ -145,6 +184,8 @@ WCAG 2.x 상대 휘도 공식으로 색 값을 계산했다. 기준은 일반 �
 | `action` / `band` | 4.21 | 버튼의 모양 경계 | 통과(3:1). 글자색으로는 미달 |
 | `error` / `page` | 6.47 | 오류 글자 | 통과 |
 | `error` / `band` | 5.99 | 오류 글자 | 통과 |
+| `page` / `ink` | 17.82 | 하단 CTA 제목, focus 테두리 | 통과 |
+| `band` / `ink` | 16.50 | 하단 CTA 설명 | 통과 |
 | `line` / `page` | 1.23 | 장식 테두리 | 장식 전용. 3:1 미달 |
 | `band` / `page` | 1.08 | 구역 구분 | 장식 전용. 3:1 미달 |
 | 비활성 버튼 글자 / 바탕 | 약 2.0 | 비활성 버튼 | 4.5:1 미달. WCAG 대비 기준의 예외 대상 |
@@ -154,6 +195,8 @@ WCAG 2.x 상대 휘도 공식으로 색 값을 계산했다. 기준은 일반 �
 - Frontend Design plugin 1.1.1(버전1 제작에 쓴 것과 같음)을 D10에서 다시 적용해 색·글꼴·레이아웃·원칙으로 정리하고, 흔한 기본 모양과 비교했다.
 - 따뜻한 연회색 띠와 주황 강조, 갈색 계열의 진한 글자색, 제목 위 작은 라벨, 둥근 카드는 스킬이 경계하는 모양과 닮았다. 사용자가 고른 색, 승인 카피, 명세의 구성이므로 바꾸지 않는다.
 - 눌림·비활성·오류·링크는 UI/UX Pro Max의 UX 규칙(눌림 반응, 비활성은 흐리게, 색만으로 알리지 않기)을 참고해 제안했고 사용자가 승인했다. Pro Max 색 자료의 `#DC2626`은 `band` 위에서 4.47:1이라 쓰지 않는다.
+- 2026-12-04 D15 전체 화면 검토(Frontend Design 1.1.1 원칙): 기억에 남는 요소는 3D 병아리 하나이고 신청 버튼 문구가 일관된다. 사용자가 반영을 고른 것은 휴대폰 첫 화면에서 알림 카드가 잘리던 문제와 띄어쓰기 3곳이다. 사용자 결정과 승인 구성이라 바꾸지 않은 것: Hero와 Solution의 같은 알림 3개, 여러 개의 3D 장식 그림, 비슷한 모양의 둥근 카드, 링크처럼 보일 수 있는 "신청이 많은 지역" 밑줄.
+- 2026-12-04 Emil Design(`emil-design-eng`, [emilkowalski/skills](https://github.com/emilkowalski/skills) `f2a50de`, MIT)으로 버튼 눌림, 고정 버튼 전환, 링크, Hero 알림 도착을 다듬었고 사용자가 반영을 골랐다. 값 비교: 버튼 눌림 없음→0.97, 고정 버튼 300ms→250/200ms, 곡선 Tailwind 기본→`cubic-bezier(0.23, 1, 0.32, 1)`.
 
 ## 확인과 미확인
 
@@ -163,9 +206,15 @@ WCAG 2.x 상대 휘도 공식으로 색 값을 계산했다. 기준은 일반 �
 - 신청 버튼의 보통·올림·키보드 focus·reduced motion 모습과 Wanted Sans 불러오기: Chromium·WebKit 1440px.
 - 눌림·비활성·오류·링크는 저장소 밖의 임시 예시 화면으로 모양을 승인받았다.
 - D11 공통 컴포넌트(임시 확인 화면, Chromium·WebKit 320/390/767/768/1023/1024/1440px): 가로 넘침 없음, 버튼 높이 48, 여백이 위 표와 일치, 비활성 버튼은 Tab에서 건너뜀, Enter·Space로 눌림, 외부 요청 없음.
-- 눌림·비활성은 `Button`에 있다. 오류는 색 토큰만 있고, 글자 링크 모양은 아직 제품 코드에 없다. 터치 기기의 눌림은 Chromium에서 `:active`를 강제해 규칙만 확인했다.
+- 눌림·비활성은 `Button`에 있다. 오류는 색 토큰만 있다. 글자 링크는 `TextLink`다. 터치 기기의 눌림은 Chromium에서 `:active`를 강제해 규칙만 확인했다.
+- D12~D15 랜딩 화면(2026-12-03, Chromium·WebKit 320/390/767/768/1023/1024/1280/1440px, 임시 점검): 가로 넘침·단어 중간 줄바꿈·깨진 그림·외부 요청·콘솔 오류 없음, 원본 문구 일치, 버튼 높이 48, 고정 버튼 보임/숨김(320/390/768/1440), 키보드 focus, reduced motion, 가로 화면(844x390)의 Footer 링크 눌림.
+- 2026-12-04 다듬기 후(Chromium·WebKit·Firefox): 390x844 첫 화면에 첫 알림 카드 전체가 보인다. 375x667에서는 카드 윗부분만 보인다. 버튼 눌림, 전환 시간, 알림 도착 지연, 링크 밑줄, reduced motion에서 움직임 없음.
+- 2026-12-04 추가 확인(로컬): Playwright Firefox 159에서 위와 같은 폭·항목 통과. iOS 18.5 시뮬레이터(iPhone 16 Pro) Safari에서 가로 넘침·깨진 그림 없음, 글꼴, 고정 버튼 위치와 보임/숨김 확인. axe(390·1280px) 위반 0, 접근성 트리에서 제목 순서와 버튼·링크 이름 확인. 화면 200% 확대(CSS 폭 640·320, Chromium·WebKit·Firefox) 통과. Lighthouse 13.7.0(운영 빌드, 로컬 preview) mobile 성능 93·접근성 100·권장사항 96·SEO 83, desktop 100·100·96·83.
+- 글자만 200%(2026-12-04 수정 후, 320/390/768/1024/1280/1440px, Chromium·WebKit·Firefox와 Chromium 기본 글자 크기 32px): 가로 넘침·글자 넘침 없음. 평소 글자 크기의 화면은 수정 전과 픽셀이 같다. 고정 버튼 영역은 172~252px로 커진다.
+- 2026-12-04 PR #5 미리보기(Cloudflare Pages): Chromium·WebKit에서 그림 11/11 표시, 실패한 요청 없음. Lighthouse mobile 성능 99·접근성 100·권장사항 100·SEO 50(LCP 2.0초), desktop 100·100·100·50. SEO 감점은 미리보기의 `x-robots-tag: noindex`와 meta description 없음 때문이다.
+- 미해결(D23 대상): favicon 파일이 없어 로컬 preview에서 404 콘솔 오류, meta description과 `robots.txt` 없음.
 
-미확인: 실제 휴대폰(터치 눌림 포함), 실제 Safari, Firefox, 화면 읽기 프로그램, 글자 200% 확대, 강제 색상 모드, Lighthouse.
+미확인: 실제 휴대폰(터치 눌림 포함), 맥의 실제 Safari(원격 자동화 설정이 꺼져 있음), 설치형 Firefox 앱, Android Chrome, 화면 읽기 프로그램의 실제 읽기, 강제 색상 모드, production 배포 환경의 Lighthouse.
 
 ## 지난 참고값 (쓰지 않음)
 
