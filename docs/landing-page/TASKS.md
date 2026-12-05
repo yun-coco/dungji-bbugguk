@@ -52,17 +52,25 @@
 | D14 | DONE | D13 | Features(How 구역은 2026-12-03 사용자 결정으로 삭제) | FR01 FR02 | T01 T02 | 정적 목업 및 가격 정책 일치(가상 예시 표시는 2026-12-03 사용자 결정으로 삭제) |
 | D15 | DONE | D14 | Coverage/CTA/Footer | FR01 FR02 | T01 T02 | PRD 대학 목록 및 카피/링크 일치, 선택 스킬을 적용한 전체 페이지 검토·사용자 승인 기록 |
 
-2026-12-03 D12~D15 증거: 사용자가 로컬 화면을 보며 여러 차례 고친 뒤 전체 페이지를 "디자인 확정"으로 승인했다. 스킬은 Frontend Design 1.1.1이다. 문구와 구성 변경은 [디자인 명세](DESIGN_SPEC.md)와 [PRD](PRD.md)의 대학 목록에 반영했고, 화면 값은 [디자인 시스템](../design/DESIGN_SYSTEM.md#확인과-미확인)에 기록했다. typecheck, lint, format:check, unit(1개), E2E(smoke 16개, Chromium·WebKit), build(`CF_PAGES_BRANCH=main` 포함) 통과. T02의 주요 콘텐츠·CTA 가시성은 저장소에 남기지 않은 임시 점검으로만 확인했고, 자동화 파일은 사용자 결정으로 남기지 않아 T02 자동화는 미완료다. `/privacy` 링크는 D22 전에 미리 연결했으며 지금은 랜딩이 다시 보인다. 대학 이름과 캠퍼스 이름은 위키백과·검색 기준이며 공식 공시 확인 전이다(서울여자대학교·한국예술종합학교의 본 캠퍼스 이름 포함). 2026-12-04에 Firefox 엔진, iOS 시뮬레이터 Safari, axe, 화면 200% 확대, 로컬 Lighthouse를 추가로 확인했고 글자만 200% 확대할 때의 넘침은 고쳤다([결과](../design/DESIGN_SYSTEM.md#확인과-미확인)). 실제 휴대폰·맥 Safari·Android Chrome·화면 읽기 프로그램의 실제 읽기는 미검증이다. 2026-12-04에 빠뜨렸던 D15의 전체 화면 스킬 검토를 하고, 사용자 선택으로 첫 화면·띄어쓰기와 Emil Design 다듬기(D25 항목 중 일부 선행)를 반영했다([기록](../design/DESIGN_SYSTEM.md#디자인-스킬-적용)). Web Design Guidelines 검토는 D25에 남아 있다. Phase 5는 [PR #5](https://github.com/yun-coco/dungji-bbugguk/pull/5)의 CI와 preview를 2026-12-04에 확인했고, 사용자 승인과 머지는 남아 있다. 승인 뒤 사용자 요청으로 Hero에도 지역학사 알림을 더해 카드 3개가 됐고, 시안 화면(`concepts/`, `src/concepts/v1`, `v2`)을 삭제했다(git `e8c39d9`에 있음). 로고 원본 2개(`logo.png`, `logo-3d.png`)는 `docs/landing-page/images/`로 옮겼다.
+2026-12-03 D12~D15 증거: 사용자가 로컬 화면을 보며 여러 차례 고친 뒤 전체 페이지를 "디자인 확정"으로 승인했다. 스킬은 Frontend Design 1.1.1이다. 문구와 구성 변경은 [디자인 명세](DESIGN_SPEC.md)와 [PRD](PRD.md)의 대학 목록에 반영했고, 화면 값은 [디자인 시스템](../design/DESIGN_SYSTEM.md#확인과-미확인)에 기록했다. typecheck, lint, format:check, unit(1개), E2E(smoke 16개, Chromium·WebKit), build(`CF_PAGES_BRANCH=main` 포함) 통과. T02의 주요 콘텐츠·CTA 가시성은 저장소에 남기지 않은 임시 점검으로만 확인했고, 자동화 파일은 사용자 결정으로 남기지 않아 T02 자동화는 미완료다. `/privacy` 링크는 D22 전에 미리 연결했으며 지금은 랜딩이 다시 보인다. 대학 이름과 캠퍼스 이름은 위키백과·검색 기준이며 공식 공시 확인 전이다(서울여자대학교·한국예술종합학교의 본 캠퍼스 이름 포함). 2026-12-04에 Firefox 엔진, iOS 시뮬레이터 Safari, axe, 화면 200% 확대, 로컬 Lighthouse를 추가로 확인했고 글자만 200% 확대할 때의 넘침은 고쳤다([결과](../design/DESIGN_SYSTEM.md#확인과-미확인)). 실제 휴대폰·맥 Safari·Android Chrome·화면 읽기 프로그램의 실제 읽기는 미검증이다. 2026-12-04에 빠뜨렸던 D15의 전체 화면 스킬 검토를 하고, 사용자 선택으로 첫 화면·띄어쓰기와 Emil Design 다듬기(D25 항목 중 일부 선행)를 반영했다([기록](../design/DESIGN_SYSTEM.md#디자인-스킬-적용)). Web Design Guidelines 검토는 D25에 남아 있다. Phase 5는 [PR #5](https://github.com/yun-coco/dungji-bbugguk/pull/5)의 CI와 preview를 2026-12-04에 확인했고, 2026-12-05에 사용자가 머지했다(dev `d1d5a4b`). 승인 뒤 사용자 요청으로 Hero에도 지역학사 알림을 더해 카드 3개가 됐고, 시안 화면(`concepts/`, `src/concepts/v1`, `v2`)을 삭제했다(git `e8c39d9`에 있음). 로고 원본 2개(`logo.png`, `logo-3d.png`)는 `docs/landing-page/images/`로 옮겼다.
 
 ## Phase 6. Signup Integration
 
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
 | D16 | IN PROGRESS | D15 | Sticky CTA | FR03 | T03 | 가시성/open/close 조건 자동 검증 |
-| D17 | TODO | D16 | Tally 신청 | FR04 FR05 FR09 | T04 T05 | 질문 유형·순서/제출 카피/필수값/완료/재신청/reload/실제 저장 확인 |
-| D18 | TODO | D17 | Fallback | NFR04 | T13 | 실패 격리 및 직접 링크 정책/누락 표시 확인 |
+| D17 | IN PROGRESS | D16 | Tally 신청 | FR04 FR05 FR09 | T04 T05 | 질문 유형·순서/제출 카피/필수값/완료/재신청/reload/실제 저장 확인 |
+| D18 | DONE | D17 | Fallback | NFR04 | T13 | 실패 격리 및 직접 링크 정책/누락 표시 확인 |
 
 2026-12-03 D16 일부 선행(사용자 요청): 하단 고정 버튼과 Hero·하단 CTA 가시성에 따른 숨김을 만들었다. 폼이 열린 동안 숨기기, 닫은 뒤 복귀, T03 자동화는 남아 있다. 비활성 운영 상태의 안내 표시는 D17에서 한다.
+
+2026-12-05 D16 증거: 팝업이 열리면 고정 버튼이 숨고 닫으면 다시 나타나며, focus가 누른 버튼으로 돌아간다. 저장소에 남기지 않은 임시 점검(Playwright Chromium·WebKit·Firefox 390px, 열기·닫기는 Chromium 1280px도)으로 확인했다. T03 자동화 파일은 사용자 결정으로 만들지 않아 AC의 "자동 검증"은 미완료다.
+
+2026-12-05 D17 증거: Hero·고정·하단 버튼이 첫 클릭에 Tally 스크립트를 불러와 시험 폼 팝업을 열고 `cta_source`를 숨은 필드로 보낸다. 연타해도 팝업은 1개이며 새로고침 뒤에도 다시 열린다. 폼 ID가 없으면 비활성 안내만 보이고 Tally 요청과 직접 링크가 없다. 2026-12-06에 사용자 승인으로 시험 폼의 대학 목록을 40곳+기타(랜딩과 이름·순서 일치)로 바꾸고 설명 문장을 넣어 게시했다. 임시 점검(Chromium 390px)에서 질문 순서(대학교, 기타일 때 대학교 이름, 상황, 전화번호, 동의), 제출 버튼 카피, 빈 제출 시 필수 안내 4개, 가상 신청 2건(경희대학교·hero, 기타·bottom)의 완료 화면, 닫은 뒤 focus 복귀, 새로고침 뒤 재신청, 브라우저 localStorage 미사용을 확인했고, Tally와 시험 Sheets에 2행이 `cta_source`와 함께 저장됐다. 전화번호 칸은 누른 직후 잠깐 뒤에 `+82`를 채우며, 자동 입력이 그보다 빠르면 `+82` 없이 들어가 형식 오류가 되는 경우가 있었다(실제 기기·자동 완성에서의 동작은 미확인). 같은 날 기타를 고르고 대학교 이름을 비운 제출은 안내("1개의 질문에 주의가 필요합니다")와 함께 막혔고 저장 신호가 없었다. iOS 18.5 시뮬레이터(iPhone 15 Pro, Safari)에서 팝업 열기, 대학 목록 펼침, 팝업 안 스크롤 뒤 제출 버튼이 홈 표시줄에 가리지 않음, 전화번호 칸의 `+82` 채움과 입력을 확인했다(제출 안 함). 이어서 사용자 승인으로 이 시뮬레이터의 화면 키보드를 켜고(`AutomaticMinimizationEnabled` false, 유지) 확인했다. 전화번호 칸은 숫자 키패드가 뜨고 입력칸과 제출 버튼이 키보드 위에 보인다. 대학 목록을 연 상태에서는 화면이 위로 밀려 첫 항목과 닫기 버튼이 잠시 가려지지만 아래로 밀면 다시 보인다. 남은 것: 실제 휴대폰의 키보드·safe area·전화번호 자동 완성, Android Chrome. 동의 문구는 D22에서 정한다(현재 "동의함"만 있음). `first_utm_*`는 D19에서 보낸다. 확인한 Tally 팝업의 한계: Escape로 닫히지 않고, 닫기 버튼에 접근성 이름이 없으며, WebKit에서는 열린 뒤 focus가 팝업 안으로 옮겨가지 않을 수 있다.
+
+2026-12-05 D18 증거: 임시 점검(Chromium·WebKit·Firefox, 320×568·1440×900)에서 `tally.so`를 차단하면 누른 버튼 곁에 안내와 직접 링크가 보이고 가로 넘침이 없으며, 차단을 풀고 다시 누르면 팝업이 열린다. 스크립트가 응답하지 않으면 10초 뒤 같은 안내를 보인다. 스크립트는 왔지만 팝업 안의 폼(`tally.so/popup`)이 차단되거나 응답하지 않으면 Tally는 로딩 표시를 계속 두어서, 10초 뒤 팝업을 닫고 같은 안내를 보이게 했다. 직접 링크가 새 창에서 시험 폼을 여는 것은 Chromium 390px에서 확인했다. 직접 링크는 폼 ID가 있을 때만 만들고 `cta_source`만 붙인다. 누락 표시: 직접 링크로 한 신청은 랜딩의 분석 이벤트가 남지 않는다(D19 이후에도 해당). 분석 SDK 실패 격리는 D19에서 확인한다. Phase 2의 Tally 시험 화면(`/poc/tally/`)은 삭제하고 도우미는 `src/features/signup/tally.ts`로 옮겼다.
+
+2026-12-05 사용자 결정(순서 변경): Phase 6을 시험 폼으로 마친 다음, D22의 개인정보 처리방침·동의 문구를 D19보다 먼저 만들고, 정식 배포와 함께 실제 신청을 연다([PRD 운영 정책](PRD.md#실험-전후-운영-정책-fr04-fr0912)). 분석(Phase 7) 전에 들어온 신청은 출시 알림 대상이지만 실험 집계에서 제외한다. 실제 신청을 열기 전 [개인정보 차단 조건](PRIVACY_REVIEW.md#미해결-차단-조건-실제-수집-전)은 그대로 적용한다. D22를 시작할 때 D22·D27의 선행·AC와 관련 문서를 이 순서에 맞춘다.
 
 ## Phase 7. Analytics & Data
 

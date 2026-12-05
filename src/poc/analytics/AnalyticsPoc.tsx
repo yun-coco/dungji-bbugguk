@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { readUtmFromUrl } from '../tally/tally'
 import {
   buildEventProperties,
   startAnalytics,
@@ -7,6 +6,7 @@ import {
   type EventName,
   type ToolStatus,
 } from './analytics'
+import { readUtmFromUrl } from './utm'
 
 const EVENT_BUTTONS: readonly { name: EventName; withCta: boolean }[] = [
   { name: 'cta_click', withCta: true },
