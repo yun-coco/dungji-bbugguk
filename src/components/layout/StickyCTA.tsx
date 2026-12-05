@@ -43,8 +43,11 @@ export function StickyCTA() {
     <div
       // 숨을 때는 invisible이라 키보드와 화면 읽기에서도 빠진다. 사라지는 동안에는 보인다.
       className={cn(
-        'pointer-events-none fixed inset-x-0 bottom-0 z-10 bg-fade-page transition-[opacity,translate,visibility] duration-300 ease-out motion-reduce:transition-none',
-        isOffscreen ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-4 opacity-0',
+        'pointer-events-none fixed inset-x-0 bottom-0 z-10 bg-fade-page transition-[opacity,translate,visibility] ease-out motion-reduce:transition-none',
+        // 나타날 때 250ms, 사라질 때 200ms
+        isOffscreen
+          ? 'visible translate-y-0 opacity-100 duration-250'
+          : 'invisible translate-y-4 opacity-0 duration-200',
       )}
     >
       <Container className="flex justify-center pt-[64px] pb-[12px]">

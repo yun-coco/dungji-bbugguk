@@ -10,7 +10,8 @@ import { cn } from '@/lib/utils'
 const buttonVariants = cva([
   'inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center rounded-xl px-6 py-2',
   'bg-action text-center text-base font-bold text-on-action',
-  'transition-colors motion-reduce:transition-none',
+  'transition-[color,background-color,scale] duration-150 ease-out motion-reduce:transition-none',
+  'active:scale-[0.97] motion-reduce:active:scale-100 disabled:active:scale-100',
   'hover:bg-action-hover active:bg-action-hover',
   'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink',
   'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-action disabled:active:bg-action',

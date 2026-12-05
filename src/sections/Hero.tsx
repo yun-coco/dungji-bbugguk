@@ -25,8 +25,12 @@ export function Hero() {
       </div>
 
       <div className="mx-auto w-full max-w-[420px] min-w-0 md:max-w-[460px]">
-        {/* 3D 로고는 장식이다. 그림의 아래 투명 여백은 음수 margin으로 당긴다. */}
-        <div className="relative mx-auto -mb-[5%] w-[86%] lg:w-[84%]" aria-hidden="true">
+        {/* 3D 로고는 장식이다. 그림의 아래 투명 여백은 음수 margin으로 당긴다.
+            모바일은 첫 알림 카드가 첫 화면에 들어오도록 화면 높이에 맞춰 작게 둔다. */}
+        <div
+          className="relative mx-auto -mb-[4%] w-[min(68%,30svh)] md:-mb-[5%] md:w-[86%] lg:w-[84%]"
+          aria-hidden="true"
+        >
           <span className="absolute inset-x-[17%] bottom-[4.5%] h-[9%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(70_40_17/0.3),transparent)]" />
           <img
             src={logo}
@@ -37,7 +41,7 @@ export function Hero() {
           />
         </div>
         <div className="relative">
-          <NotificationList items={recruitNotifications} staggered />
+          <NotificationList items={recruitNotifications} staggered arriving />
         </div>
       </div>
     </Section>

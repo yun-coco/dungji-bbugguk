@@ -16,7 +16,7 @@ export const heroCopy = {
   ],
   cta: '무료 출시 알림 신청하기',
   mockupCards: [
-    { title: '뻐꾹기숙사 모집 공고 업로드', body: '둥지대학교 뻐꾹기숙사 모집공고가 올라왔어요.' },
+    { title: '뻐꾹기숙사 모집 공고 업로드', body: '둥지대학교 뻐꾹기숙사 모집 공고가 올라왔어요.' },
     { title: '전남 지역학사 마감 D-1', body: '마감이 하루 남았어요!' },
     { title: '둥지대학교 쉐어하우스 모집 소식', body: '새로운 모집 소식이 있어요.' },
   ],
@@ -26,7 +26,7 @@ export const problemCopy = {
   title: ['학기 시작 전', '이런 경험 있지 않나요?'],
   items: [
     {
-      question: '기숙사 모집 공고 언제 올라오는거지?',
+      question: '기숙사 모집 공고 언제 올라오는 거지?',
       answer: ['매일 홈페이지를 확인할 수도 없고,', '뒤늦게 발견한 모집 공고에 아쉬웠던 경험'],
     },
     {
@@ -64,7 +64,7 @@ export const solutionCopy = {
 export const featuresCopy = {
   title: ['알림은 기본,', '위치·비용 비교도 쉽게.'],
   nearby: {
-    title: '우리 학교 주변 주거선택지를 한눈에',
+    title: '우리 학교 주변 주거 선택지를 한눈에',
     body: ['기숙사부터 학사, 쉐어하우스까지.', '미처 몰랐던 주거 선택지도 발견할 수 있어요.'],
   },
   costs: {
