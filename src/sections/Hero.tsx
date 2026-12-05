@@ -21,7 +21,7 @@ export function Hero() {
         <p className="mt-5 text-base leading-[1.7] text-sub lg:mt-7 lg:text-lg">
           <Lines lines={heroCopy.description} />
         </p>
-        <SignupCta className="mt-8 lg:mt-10" />
+        <SignupCta source="hero" className="mt-8 lg:mt-10" />
       </div>
 
       <div className="mx-auto w-full max-w-[420px] min-w-0 md:max-w-[460px]">

@@ -3,7 +3,8 @@
  * 실제 분석 모듈(D19, src/lib/analytics)에서 그대로 쓰지 않으며, PoC가 끝나면 삭제한다.
  */
 import * as amplitude from '@amplitude/analytics-browser'
-import type { CtaSource, UtmKey } from '../tally/tally'
+import type { CtaSource } from '@/features/signup/tally'
+import type { UtmKey } from './utm'
 
 export type EventName = 'page_view' | 'cta_click' | 'signup_form_view' | 'signup_success'
 

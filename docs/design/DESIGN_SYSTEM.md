@@ -119,12 +119,14 @@
 | `Container`, `Section`, `SectionTitle` | `src/components/layout/Section.tsx` | 본문 폭·좌우 여백, 구역 위아래 여백, 구역 제목 |
 | `TopBar`, `Footer` | `src/components/layout/` | 상단 이름, 하단 정보와 링크 |
 | `StickyCTA` | `src/components/layout/StickyCTA.tsx` | 하단 고정 신청 버튼 |
-| `SignupCta` | `src/features/signup/SignupCta.tsx` | 신청 버튼. 폼 연결은 D17 |
+| `SignupCta` | `src/features/signup/SignupCta.tsx` | 신청 버튼. 누르면 Tally 팝업을 열고, 안내가 있으면 곁에 보여 줌 |
+| `SignupNotice` | `src/features/signup/SignupNotice.tsx` | 신청 버튼 곁 안내 상자(`page` 바탕, `line` 테두리, 모서리 12, 안쪽 12, 글자 14) |
+| `SignupProvider` | `src/features/signup/SignupProvider.tsx` | 팝업 열기·닫기 상태, 닫은 뒤 focus 복원 |
 | `NotificationList` | `src/components/ui/notification-list.tsx` | 정적 알림 카드 |
 | `FloatingArt` | `src/components/ui/floating-art.tsx` | 바닥 그림자가 있는 3D 장식 그림 |
 | `TextLink` | `src/components/ui/text-link.tsx` | 글자 링크 |
 
-오류 모양은 처음 쓰는 작업에서 만든다.
+오류 모양은 `SignupNotice`에서 처음 만들었다(D18).
 
 ## 그림 자산
 
@@ -149,7 +151,7 @@
 
 | 상태 | 모습 |
 | --- | --- |
-| 보임 | Hero와 하단 CTA의 신청 버튼이 모두 화면 밖일 때 |
+| 보임 | Hero와 하단 CTA의 신청 버튼이 모두 화면 밖이고 신청 팝업이 닫혀 있을 때 |
 | 숨음 | 16px 아래로 내려가며 투명해지고 `invisible`(키보드·화면 읽기에서 제외) |
 | 움직임 | 나타날 때 250ms, 사라질 때 200ms, `cubic-bezier(0.23, 1, 0.32, 1)`. reduced motion에서는 전환 없음 |
 
