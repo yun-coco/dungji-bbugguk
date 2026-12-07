@@ -22,7 +22,7 @@ export const heroCopy = {
   ],
 } as const
 
-/** 신청 버튼 곁의 안내. inactive의 원본은 DESIGN_SPEC의 운영 상태다. */
+/** 신청 버튼의 안내. inactive(툴팁)의 원본은 DESIGN_SPEC의 운영 상태다. */
 export const signupCopy = {
   inactive: ['아직 신청을 받고 있지 않습니다.', '준비되면 이곳에서 신청할 수 있습니다.'],
   openFailed: '신청 창을 열지 못했어요',

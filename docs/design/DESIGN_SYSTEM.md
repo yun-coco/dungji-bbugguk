@@ -97,7 +97,7 @@
 | Hero 열 간격 | 48(세로) / 32 / 48 |
 | Hero 3D 로고 폭 | 칸의 68%와 화면 높이의 30% 중 작은 값 / 칸의 86% / 84% |
 | TopBar | 높이 56 / 64 / 64, 로고 40, 로고와 이름 사이 8 |
-| Hero 글 위아래 간격 | eyebrow→제목 12(1024~ 20), 제목→설명 20(28), 설명→버튼 32(40), 버튼→안내 12 |
+| Hero 글 위아래 간격 | eyebrow→제목 12(1024~ 20), 제목→설명 20(28), 설명→버튼 32(40), 버튼→열기 실패 안내 12 |
 | 버튼 | 높이 48, 좌우 24, 모서리 12 |
 | 하단 CTA·고정 버튼 폭 | 전체 너비 / 320 / 320 |
 | 고정 버튼 여백 | 위 64, 아래 12 |
@@ -119,8 +119,9 @@
 | `Container`, `Section`, `SectionTitle` | `src/components/layout/Section.tsx` | 본문 폭·좌우 여백, 구역 위아래 여백, 구역 제목 |
 | `TopBar`, `Footer` | `src/components/layout/` | 상단 이름, 하단 정보와 링크 |
 | `StickyCTA` | `src/components/layout/StickyCTA.tsx` | 하단 고정 신청 버튼 |
-| `SignupCta` | `src/features/signup/SignupCta.tsx` | 신청 버튼. 누르면 Tally 팝업을 열고, 안내가 있으면 곁에 보여 줌 |
-| `SignupNotice` | `src/features/signup/SignupNotice.tsx` | 신청 버튼 곁 안내 상자(`page` 바탕, `line` 테두리, 모서리 12, 안쪽 12, 글자 14) |
+| `SignupCta` | `src/features/signup/SignupCta.tsx` | 신청 버튼. 누르면 Tally 팝업을 열고, 열지 못하면 곁에 안내를 보여 줌. 신청을 받지 않을 때는 툴팁 안내 |
+| `Tooltip` | `src/components/ui/tooltip.tsx` | shadcn/ui Tooltip(radix). 말풍선(`ink` 바탕, `page` 글자, `sub` 테두리 1px, 모서리 12, 좌우 12·위아래 8, 글자 14, 꼬리 14×7, 버튼과 8) |
+| `SignupNotice` | `src/features/signup/SignupNotice.tsx` | 팝업을 열지 못했을 때 신청 버튼 곁 안내 상자(`page` 바탕, `line` 테두리, 모서리 12, 안쪽 12, 글자 14) |
 | `SignupProvider` | `src/features/signup/SignupProvider.tsx` | 팝업 열기·닫기 상태, 닫은 뒤 focus 복원 |
 | `NotificationList` | `src/components/ui/notification-list.tsx` | 정적 알림 카드 |
 | `FloatingArt` | `src/components/ui/floating-art.tsx` | 바닥 그림자가 있는 3D 장식 그림 |
@@ -159,7 +160,7 @@
 
 처음 한 번 아래 12px에서 올라오며 나타난다. 600ms, 같은 곡선, 지연 400 / 640 / 880ms. reduced motion에서는 처음부터 보인다. Solution의 알림 카드는 움직이지 않는다.
 
-- 비활성 모습은 신청을 받지 않는 운영 상태에는 쓰지 않는다. 그때는 버튼을 누르면 [디자인 명세](../landing-page/DESIGN_SPEC.md#운영-상태)의 안내를 보여 준다.
+- 비활성 모습은 신청을 받지 않는 운영 상태에는 쓰지 않는다. 그때는 버튼에 마우스를 올리거나 키보드로 가거나 누르면 [디자인 명세](../landing-page/DESIGN_SPEC.md#운영-상태)의 안내를 툴팁으로 보여 준다.
 - 알림 카드와 Problem 카드는 누를 수 없으며 상태가 없다.
 
 ### 오류와 링크
