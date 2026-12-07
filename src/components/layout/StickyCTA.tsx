@@ -53,7 +53,7 @@ export function StickyCTA() {
           : 'invisible translate-y-4 opacity-0 transition-[opacity,translate,visibility] duration-200',
       )}
     >
-      <Container className="flex flex-col-reverse items-center pt-[64px] pb-[12px]">
+      <Container className="flex flex-col items-center pt-[64px] pb-[12px]">
         <SignupCta source="sticky" className="pointer-events-auto w-full md:w-80" />
       </Container>
     </div>

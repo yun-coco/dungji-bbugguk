@@ -96,8 +96,9 @@
 | 구역 위아래 여백 | 64 / 80 / 96 |
 | Hero 열 간격 | 48(세로) / 32 / 48 |
 | Hero 3D 로고 폭 | 칸의 68%와 화면 높이의 30% 중 작은 값 / 칸의 86% / 84% |
+| Hero 로고→첫 알림 카드 | 로고 바닥 그림자와 첫 카드 사이 16(둥지 그림 바닥과는 22~31). 2026-12-07 사용자 요청으로 넓힘 |
 | TopBar | 높이 56 / 64 / 64, 로고 40, 로고와 이름 사이 8 |
-| Hero 글 위아래 간격 | eyebrow→제목 12(1024~ 20), 제목→설명 20(28), 설명→버튼 32(40), 버튼→열기 실패 안내 12 |
+| Hero 글 위아래 간격 | eyebrow→제목 12(1024~ 20), 제목→설명 20(28), 설명→버튼 32(40) |
 | 버튼 | 높이 48, 좌우 24, 모서리 12 |
 | 하단 CTA·고정 버튼 폭 | 전체 너비 / 320 / 320 |
 | 고정 버튼 여백 | 위 64, 아래 12 |
@@ -121,13 +122,14 @@
 | `StickyCTA` | `src/components/layout/StickyCTA.tsx` | 하단 고정 신청 버튼 |
 | `SignupCta` | `src/features/signup/SignupCta.tsx` | 신청 버튼. 누르면 Tally 팝업을 열고, 열지 못하면 곁에 안내를 보여 줌. 신청을 받지 않을 때는 툴팁 안내 |
 | `Tooltip` | `src/components/ui/tooltip.tsx` | shadcn/ui Tooltip(radix). 말풍선(`ink` 바탕, `page` 글자, `sub` 테두리 1px, 모서리 12, 좌우 12·위아래 8, 글자 14, 꼬리 14×7, 버튼과 8) |
-| `SignupNotice` | `src/features/signup/SignupNotice.tsx` | 팝업을 열지 못했을 때 신청 버튼 곁 안내 상자(`page` 바탕, `line` 테두리, 모서리 12, 안쪽 12, 글자 14) |
+| `SignupFailedToast` | `src/features/signup/SignupFailedToast.tsx` | 팝업을 열지 못했을 때 화면 위 가운데 토스트(`ink` 바탕, `page` 글자, `sub` 테두리 1px, 모서리 12, 글자 14, 닫기 버튼 36). 저절로 사라지지 않음 |
+| `Toaster` | `src/components/ui/sonner.tsx` | shadcn/ui Sonner. 화면 위 가운데, 가장자리에서 16 |
 | `SignupProvider` | `src/features/signup/SignupProvider.tsx` | 팝업 열기·닫기 상태, 닫은 뒤 focus 복원 |
 | `NotificationList` | `src/components/ui/notification-list.tsx` | 정적 알림 카드 |
 | `FloatingArt` | `src/components/ui/floating-art.tsx` | 바닥 그림자가 있는 3D 장식 그림 |
 | `TextLink` | `src/components/ui/text-link.tsx` | 글자 링크 |
 
-오류 모양은 `SignupNotice`에서 처음 만들었다(D18).
+오류 모양은 D18에서 버튼 곁 상자로 처음 만들었고, 2026-12-07 사용자 요청으로 토스트(`SignupFailedToast`)로 바꿨다.
 
 ## 그림 자산
 
@@ -211,7 +213,7 @@ WCAG 2.x 상대 휘도 공식으로 색 값을 계산했다. 기준은 일반 �
 - D11 공통 컴포넌트(임시 확인 화면, Chromium·WebKit 320/390/767/768/1023/1024/1440px): 가로 넘침 없음, 버튼 높이 48, 여백이 위 표와 일치, 비활성 버튼은 Tab에서 건너뜀, Enter·Space로 눌림, 외부 요청 없음.
 - 눌림·비활성은 `Button`에 있다. 오류는 색 토큰만 있다. 글자 링크는 `TextLink`다. 터치 기기의 눌림은 Chromium에서 `:active`를 강제해 규칙만 확인했다.
 - D12~D15 랜딩 화면(2026-12-03, Chromium·WebKit 320/390/767/768/1023/1024/1280/1440px, 임시 점검): 가로 넘침·단어 중간 줄바꿈·깨진 그림·외부 요청·콘솔 오류 없음, 원본 문구 일치, 버튼 높이 48, 고정 버튼 보임/숨김(320/390/768/1440), 키보드 focus, reduced motion, 가로 화면(844x390)의 Footer 링크 눌림.
-- 2026-12-04 다듬기 후(Chromium·WebKit·Firefox): 390x844 첫 화면에 첫 알림 카드 전체가 보인다. 375x667에서는 카드 윗부분만 보인다. 버튼 눌림, 전환 시간, 알림 도착 지연, 링크 밑줄, reduced motion에서 움직임 없음.
+- 2026-12-04 다듬기 후(Chromium·WebKit·Firefox): 390x844 첫 화면에 첫 알림 카드 전체가 보인다. 375x667에서는 카드 윗부분만 보인다. 2026-12-07 로고와 첫 카드 사이를 넓힌 뒤에도 390x844에서는 첫 카드 전체가 보이지만, 375x667에서는 첫 카드가 첫 화면 바로 아래(8px)로 내려갔다. 버튼 눌림, 전환 시간, 알림 도착 지연, 링크 밑줄, reduced motion에서 움직임 없음.
 - 2026-12-04 추가 확인(로컬): Playwright Firefox 159에서 위와 같은 폭·항목 통과. iOS 18.5 시뮬레이터(iPhone 16 Pro) Safari에서 가로 넘침·깨진 그림 없음, 글꼴, 고정 버튼 위치와 보임/숨김 확인. axe(390·1280px) 위반 0, 접근성 트리에서 제목 순서와 버튼·링크 이름 확인. 화면 200% 확대(CSS 폭 640·320, Chromium·WebKit·Firefox) 통과. Lighthouse 13.7.0(운영 빌드, 로컬 preview) mobile 성능 93·접근성 100·권장사항 96·SEO 83, desktop 100·100·96·83.
 - 글자만 200%(2026-12-04 수정 후, 320/390/768/1024/1280/1440px, Chromium·WebKit·Firefox와 Chromium 기본 글자 크기 32px): 가로 넘침·글자 넘침 없음. 평소 글자 크기의 화면은 수정 전과 픽셀이 같다. 고정 버튼 영역은 172~252px로 커진다.
 - 2026-12-04 PR #5 미리보기(Cloudflare Pages): Chromium·WebKit에서 그림 11/11 표시, 실패한 요청 없음. Lighthouse mobile 성능 99·접근성 100·권장사항 100·SEO 50(LCP 2.0초), desktop 100·100·100·50. SEO 감점은 미리보기의 `x-robots-tag: noindex`와 meta description 없음 때문이다.

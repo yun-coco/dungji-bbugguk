@@ -27,6 +27,7 @@ export const signupCopy = {
   inactive: ['아직 신청을 받고 있지 않습니다.', '준비되면 이곳에서 신청할 수 있습니다.'],
   openFailed: '신청 창을 열지 못했어요',
   directLink: '새 창에서 신청하기',
+  close: '닫기',
 } as const
 
 export const problemCopy = {

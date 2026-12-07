@@ -1,6 +1,7 @@
 import { Footer } from '@/components/layout/Footer'
 import { StickyCTA } from '@/components/layout/StickyCTA'
 import { TopBar } from '@/components/layout/TopBar'
+import { Toaster } from '@/components/ui/sonner'
 import { SignupProvider } from '@/features/signup/SignupProvider'
 import { Coverage } from '@/sections/Coverage'
 import { CTA } from '@/sections/CTA'
@@ -24,6 +25,7 @@ function App() {
       </main>
       <Footer />
       <StickyCTA />
+      <Toaster />
     </SignupProvider>
   )
 }
