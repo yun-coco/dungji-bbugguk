@@ -24,7 +24,10 @@ export function CTA() {
       <p className="mt-5 text-base leading-[1.7] text-band lg:text-lg">
         <Lines lines={ctaCopy.description} />
       </p>
-      <SignupCta className="mt-8 w-full focus-visible:outline-page md:w-80 lg:mt-10" />
+      <SignupCta
+        source="bottom"
+        className="mt-8 w-full focus-visible:outline-page md:w-80 lg:mt-10"
+      />
     </Section>
   )
 }

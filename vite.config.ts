@@ -16,7 +16,6 @@ export default defineConfig({
   input: {
     main: path.resolve(import.meta.dirname, 'index.html'),
     ...(includePreviewOnlyPages && {
-      pocTally: path.resolve(import.meta.dirname, 'poc/tally/index.html'),
       pocAnalytics: path.resolve(import.meta.dirname, 'poc/analytics/index.html'),
     }),
   },
