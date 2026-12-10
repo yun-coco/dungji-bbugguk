@@ -15,7 +15,7 @@ export function Footer() {
             <TextLink href={`mailto:${footerCopy.email}`} className="max-w-full wrap-anywhere">
               {footerCopy.email}
             </TextLink>
-            {/* /privacy 페이지는 D22에서 만든다(2026-12-03 사용자 결정으로 미리 연결). */}
+            {/* 개인정보 처리방침 페이지(privacy.html, D22) */}
             <TextLink href="/privacy">{footerCopy.privacy}</TextLink>
           </div>
         </div>

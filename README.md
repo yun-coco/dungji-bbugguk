@@ -52,7 +52,7 @@ GitHub Actions CI(`.github/workflows/ci.yml`)는 `dev`·`main` 대상 PR과 push
 | --- | --- | --- |
 | 로컬 개발 | `.env.development` (`.env.example`을 복사) | 테스트 Tally 폼, 분석 ID는 비워 둠(기본 비활성) |
 | Preview (PR 미리보기) | Cloudflare Pages Preview 환경변수 | 테스트 Tally 폼·테스트 Sheets, 분석 ID는 비워 둠 |
-| Production | Cloudflare Pages Production 환경변수 | 운영 값. 실험 수집 활성화 승인 전에는 운영 폼을 비활성화하거나 등록하지 않음 |
+| Production | Cloudflare Pages Production 환경변수 | 운영 값. 개인정보 차단 조건 해결과 배포 승인 전에는 운영 폼을 비활성화하거나 등록하지 않음 |
 
 변수: `VITE_GA_MEASUREMENT_ID`, `VITE_TALLY_FORM_ID`, `VITE_AMPLITUDE_API_KEY`. 운영 정책은 [PRD 실험 전후 운영 정책](docs/landing-page/PRD.md)과 [TECH_SPEC](docs/landing-page/TECH_SPEC.md)을 따른다.
 

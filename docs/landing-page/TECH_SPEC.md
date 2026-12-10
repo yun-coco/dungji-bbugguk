@@ -55,7 +55,7 @@ First Touch: URL utm_source/medium/campaign/content, lowercase snake_case, campa
 
 둥지뻐꾹_사전신청_실험, 비공개 운영자만 접근, 테스트 별도. Tally native integration 자동 append. 실제 헤더 매핑 검증.
 
--   raw_responses: submission_id, submitted_at, university, other_university, academic_status, phone_number, privacy_consent, first_utm_source/medium/campaign/content, cta_source. 원본 수정 금지(보존기간 삭제 제외).
+-   raw_responses: submission_id, submitted_at, university, other_university, academic_status, phone_number, privacy_consent, age_14_confirmed, first_utm_source/medium/campaign/content, cta_source. 원본 수정 금지(보존기간 삭제 제외).
 -   valid_signups: 전체 행, normalized_university, is_in_period, is_phone_valid, is_test, is_valid_response, is_unique_applicant, is_unique_university_interest, invalid_reason. 필요시 normalized_phone. KST, 필수값/동의/형식/테스트 제외 검증. is_valid_response는 기간과 독립적인 기본 유효성, 실험용 두 unique flag는 is_in_period=true인 유효 응답만 대상으로 산출한다. 대학 alias config, 모호한 외대 등 수동 확인, 임의 매핑 금지. 시간순+submission_id tie-break. 유효 응답 중 전화번호 최초 1건 신청자, 전화번호+정규 대학 최초 1건 관심. 학적/채널은 최초 유효 신청 기준. 출시 안내 전화번호당 1회. UTM 누락 unknown 허용. Sheets 수식 중심, 수동 예외 검토.
 -   analytics_metrics: 공식 source, 기간 시작/종료, cutoff, metric, segment, value, updated_at, status. Apps Script 일일 9시 KST 전후 + 수동 실행. 전일 완료일까지 재조회, 누적 고유는 각 날짜 prefix 별 쿼리. 일별 고유 합산 금지. API 실패 시 이전 성공값 보존, 오류/갱신 시각 표시. 실제 API 접근/고유 집계/group by/페이지 제한 검증. API 키 비밀 저장.
 -   ad_spend: 날짜/채널/creative/원화 지출 수동 기록.
@@ -101,4 +101,4 @@ Amplitude 무료 프로젝트에서 실제 Dashboard REST API 인증, 기간 전
 레코드별 submitted_at 및 삭제 예정 시각을 제한 접근 저장소에서 관리한다. 월 단위 기한 계산과 시간대, 출시 안내 시각, 사업 포기 시각을 기록하고 먼저 도래한 조건을 적용한다. 운영자가 수동으로 삭제하며, 삭제 작업은 원본·정제 시트·Tally·복제본 및 실제 접근 가능한 백업/로그에 적용하고 잔존 범위와 법적 처리 방안을 확인한다. 재신청으로 이전 레코드 기한을 갱신하지 않는다. 삭제 후 남은 유효 레코드만 출시 대상에 포함하며 발송 중복 방지는 실제 출시 단계에서 별도 검증한다. 최종 확정 전 삭제가 발생하면 집계 영향과 판정 가능성을 검토하고 정합성 불명 시 보류한다. 삭제를 늦춰 집계를 맞추지 않는다. 확정 후에는 개인 식별자·전화번호 해시·행 단위 자료 없는 익명 집계만 보존하고 공식 결과를 고정한다. 소수 집계의 재식별 위험 및 보존 범위는 법적 검토에서 확인한다.
 
 ### 운영 경계 추가 확인
-직접 링크 fallback의 UTM/CTA 전달과 폼 재개방, callback의 실제 제출 단위 식별, native Sheets 텍스트 안전성은 PoC에서 확인한다. 실패 시 기존 요구사항을 임의 완화하지 않는다. Phase 9의 배포 승인과 STEP5 이후 실험 수집 활성화 승인은 별개다. 운영 폼 비활성화 상태에서 배포 검증하고 실제 운영 설정·기간·공식 도구·법적 검증 완료 후 활성화한다. 시작 전 직접 링크 차단과 종료 후 수집 유지 모두 검증한다. 실험 종료 후 분석 이벤트가 계속 발생하더라도 공식 기간 필터로 제외한다.
+직접 링크 fallback의 UTM/CTA 전달과 폼 재개방, callback의 실제 제출 단위 식별, native Sheets 텍스트 안전성은 PoC에서 확인한다. 실패 시 기존 요구사항을 임의 완화하지 않는다. Phase 9의 배포(실제 신청 활성화) 승인과 STEP5 이후 공식 실험 시작 승인은 별개다. 운영 폼 비활성화 상태에서 배포 검증하고 법적 검증([개인정보 차단 조건](PRIVACY_REVIEW.md#미해결-차단-조건-실제-수집-전)) 완료 후 배포 승인과 함께 활성화한다. 실험 시작 전 신청은 공식 집계에서 제외하고, 실제 운영 설정·기간·공식 도구 확정 후 실험을 시작한다. 시작 전 직접 링크 차단과 종료 후 수집 유지 모두 검증한다. 실험 종료 후 분석 이벤트가 계속 발생하더라도 공식 기간 필터로 제외한다.
