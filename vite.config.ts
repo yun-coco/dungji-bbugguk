@@ -15,6 +15,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   input: {
     main: path.resolve(import.meta.dirname, 'index.html'),
+    privacy: path.resolve(import.meta.dirname, 'privacy.html'),
     ...(includePreviewOnlyPages && {
       pocAnalytics: path.resolve(import.meta.dirname, 'poc/analytics/index.html'),
     }),
