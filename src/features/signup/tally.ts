@@ -10,6 +10,14 @@ export const LOAD_TIMEOUT_MS = 10_000
 /** 신청 버튼의 위치. Tally 숨은 필드 cta_source로 보낸다. */
 export type CtaSource = 'hero' | 'sticky' | 'bottom'
 
+/**
+ * 제출 콜백이 넘겨주는 값 중 쓰는 것. 답변(전화번호 등)이 함께 오지만 읽지 않는다.
+ * id는 제출마다 새로 생기는 Tally 제출 ID다(D05 확인).
+ */
+export interface TallySubmitPayload {
+  id: string
+}
+
 /** Tally.openPopup 옵션 중 쓰는 것만 정의한다. */
 export interface TallyPopupOptions {
   layout?: 'default' | 'modal'
@@ -18,6 +26,7 @@ export interface TallyPopupOptions {
   hiddenFields?: Record<string, string>
   onOpen?: () => void
   onClose?: () => void
+  onSubmit?: (payload: TallySubmitPayload) => void
 }
 
 interface TallyWidget {

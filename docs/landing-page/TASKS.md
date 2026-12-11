@@ -76,18 +76,22 @@
 
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| D19 | TODO | D22 | UTM/dual analytics | FR06 FR07 NFR05 | T06 T06.a T07 T07.a T07.b | first touch, 설정 분리, 초기화 지연, 안전한 속성, 정상 제출별 이벤트 및 중복 콜백 검증 |
-| D20 | TODO | D19 | Sheets 정제 | FR09 FR10 NFR05 | T05 T08 T10.a | fixture 전체 통과, 기간 외 분리 및 안전한 텍스트 저장 |
-| D21 | TODO | D20 | API/dashboard | FR11 FR12 | T09 T09.a T09.b T09.c | 동일 cutoff, 고유 집계, 오류 보존, 종료 후 분리 검증 |
+| D19 | IN PROGRESS | D22 | UTM/dual analytics | FR06 FR07 NFR05 | T06 T06.a T07 T07.a T07.b | first touch, 설정 분리, 초기화 지연, 안전한 속성, 정상 제출별 이벤트 및 중복 콜백 검증 |
+| D20 | IN PROGRESS | D19 | Sheets 정제 | FR09 FR10 NFR05 | T05 T08 T10.a | fixture 전체 통과, 기간 외 분리 및 안전한 텍스트 저장 |
+| D21 | IN PROGRESS | D20 | API/dashboard | FR11 FR12 | T09 T09.a T09.b T09.c | 동일 cutoff, 고유 집계, 오류 보존, 종료 후 분리 검증 |
+
+2026-12-10 D19 증거: `src/lib/analytics`(UTM 허용 목록, First Touch, GA4·Amplitude 이중 전송, 제출 ID별 1회) 구현, 단위 테스트(T06·T06.a·T07 규칙) 통과. beta 키로 브라우저 확인: `page_view`·`cta_click`·`signup_form_view`·`signup_form_close`·`signup_success`가 두 도구에 1회씩, 허용 목록 밖 값·전화번호·`utm_term`은 보내지 않음, 재방문해도 첫 유입 유지, 한 도구가 막히거나 4초 늦어도 팝업 정상. Tally 스크립트가 랜딩 주소의 query 전체를 팝업에 넘기는 문제를 확인해 UTM을 읽은 뒤 주소에서 query를 지움. GA4 beta 속성: 이벤트 데이터 보관 14개월, `signup_success` 주요 이벤트, 새 활동 시 재설정 끔(사용자 승인). 운영 UTM 허용 목록은 비어 있음(STEP5 승인 후).
+
+2026-12-10 D20·D21 사용자 결정: 시트 수식 대신 시트에 붙이는 Apps Script(`apps-script/`)가 계산한다. 증거: 데이터 fixture(T08·T10.a)와 조회 계획·대시보드(T09.c) 단위 테스트 통과, beta Amplitude 실제 응답을 같은 해석기로 읽어 확인. 2026-12-11 시험 시트(Beta)에 설치해 확인: 가짜 신청 14건 정제(만 14세 확인 전 응답 무효, 이상 전화번호 `invalid_phone`, `=1+1` 글자 그대로, 기타 대학 수동 확인 표시, KST 변환과 6개월 삭제 기한), 매시간 자동 실행 성공, Amplitude 날짜별 누적 순방문자와 채널별 값 수집, 같은 기준 시각(전일 0시)으로 KPI 계산. Apps Script 편집기와 메뉴 실행은 Google 계정이 여러 개 로그인된 창에서 실패하므로 그 계정 하나만 로그인한 창(시크릿 창)에서 연다.
 
 ## Phase 8. Privacy & SEO
 
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| D22 | IN PROGRESS | D18 | Privacy | FR08 NFR05 | T10 T10.a | 승인된 동의 문구·처리방침(/privacy) 적용, 시험 폼·시트로 레코드별 삭제 절차 실제 시험, [개인정보 차단 조건](PRIVACY_REVIEW.md#미해결-차단-조건-실제-수집-전) 중 D22 항목의 해결 또는 남은 사유 기록. 분석 항목은 D06 PoC 기준으로 적고 D19 구현과 다르면 처리방침을 고친다 |
+| D22 | DONE | D18 | Privacy | FR08 NFR05 | T10 T10.a | 승인된 동의 문구·처리방침(/privacy) 적용, 시험 폼·시트로 레코드별 삭제 절차 실제 시험, [개인정보 차단 조건](PRIVACY_REVIEW.md#미해결-차단-조건-실제-수집-전) 중 D22 항목의 해결 또는 남은 사유 기록. 분석 항목은 D06 PoC 기준으로 적고 D19 구현과 다르면 처리방침을 고친다 |
 | D23 | TODO | D22 | SEO | FR13 | T11 | 초기 HTML OG 및 실제 공유 preview 확인 |
 
-2026-12-10 D22 진행: `/privacy` 처리방침 초안 페이지(`privacy.html`, `src/privacy/`)를 만들었다. 사용자 결정(국외 이전은 처리방침 공개, 보호책임자 실명 공개, 동의 문구, 분석 쿠키는 처리방침 안내)은 [개인정보 검토](PRIVACY_REVIEW.md#동의)와 [디자인 명세](DESIGN_SPEC.md#신청-폼)에 기록했다. 시험 폼의 동의 문구를 바꿔 게시했고(처리방침 링크는 dev 주소), 가상 신청 1건으로 삭제 절차를 시험했다([결과](PRIVACY_REVIEW.md#보관삭제)). 같은 날 남은 빈칸을 모두 정했다: 만 14세 이상 확인 체크박스 추가, 이름은 받지 않음, 분석 기록 14개월 보존, Google 연락처·Amplitude 저장 지역(미국)·Cloudflare 보관 문구는 공식 자료로 확인, 2단계 인증 줄은 빼기, 시행일은 정식 배포일(D27에서 날짜 기재). 같은 날 처리방침 문구를 사용자가 확정했다(덧붙인 설명 문장을 빼고 법정 기재 항목만 남김). 법적 검토(차단 조건 2·3)는 전문가 확인 없이 현재 방식으로 출시하기로 사용자가 결정했다.
+2026-12-10 D22 진행: `/privacy` 처리방침 초안 페이지(`privacy.html`, `src/privacy/`)를 만들었다. 사용자 결정(국외 이전은 처리방침 공개, 보호책임자 실명 공개, 동의 문구, 분석 쿠키는 처리방침 안내)은 [개인정보 검토](PRIVACY_REVIEW.md#동의)와 [디자인 명세](DESIGN_SPEC.md#신청-폼)에 기록했다. 시험 폼의 동의 문구를 바꿔 게시했고(처리방침 링크는 dev 주소), 가상 신청 1건으로 삭제 절차를 시험했다([결과](PRIVACY_REVIEW.md#보관삭제)). 같은 날 남은 빈칸을 모두 정했다: 만 14세 이상 확인 체크박스 추가, 이름은 받지 않음, 분석 기록 14개월 보존, Google 연락처·Amplitude 저장 지역(미국)·Cloudflare 보관 문구는 공식 자료로 확인, 2단계 인증 줄은 빼기, 시행일은 정식 배포일(D27에서 날짜 기재). 같은 날 처리방침 문구를 사용자가 확정했다(덧붙인 설명 문장을 빼고 법정 기재 항목만 남김). 법적 검토(차단 조건 2·3)는 전문가 확인 없이 현재 방식으로 출시하기로 사용자가 결정했다. 2026-12-10 [PR #7](https://github.com/yun-coco/dungji-bbugguk/pull/7)을 사용자가 머지했다(dev `6b9a49b`).
 
 ## Phase 9. QA & Deployment
 
@@ -99,6 +103,8 @@
 | D27 | TODO | D26 | 배포/smoke | NFR04 NFR05 NFR06 NFR07 NFR08 | T10 T12 T13 T14 T14.a | HTTPS/운영 상태/직접 링크, 처리방침 시행일(배포일) 기재, [개인정보 차단 조건](PRIVACY_REVIEW.md#미해결-차단-조건-실제-수집-전) 해결 확인 후 실제 신청을 여는 배포 승인 및 smoke(공식 실험 집계 제외) |
 
 Phase 2 실패 시 영향/대안 승인 전 관련 구현 금지. 개인정보 검토는 Phase 2부터 병행. Phase 3 선택 전 Phase 4 금지. Phase 4–5는 선택한 스킬을 적용하며 Phase 5 전체 페이지를 승인받은 후 Emil Design으로 필요한 디테일을 개선한다. Phase 9에서 Web Design Guidelines 최종 검토 결과를 기록한다. Phase 9 완료 후 STEP5 홍보는 별도 확정. 공식 집계 도구와 KST 기간은 실험 시작 전 고정. STEP5 운영 UTM 승인과 공식 실험 시작은 별도 게이트이며 D27에서 시작하지 않는다. D27은 개인정보 차단 조건이 모두 해결된 뒤 정식 배포와 함께 실제 신청을 연다(2026-12-05 사용자 결정).
+
+나중에 할 일(2026-12-10 사용자 요청): 폴더 구조(folder structure) 문서 파일 추가.
 
 ## AC 검증 증거 및 추적성
 각 행의 AC를 연결된 테스트의 구체적인 기대 결과와 대조한다. D01/D08/D09는 조사·시안·승인 기록, D02–04는 실행 로그/CI 설정, D10–15는 승인 시안·선택 스킬 적용·전체 페이지 승인 및 UI 검증, D25는 Emil Design 개선 내역과 Web Design Guidelines 검토 기록, D05–07은 실제 PoC/법적 검토 증거가 필요하다. D19는 T06.a/T07.a/b, D20은 T08/T10.a, D21은 T09.a/b/c, D22는 T10.a(삭제·기한 항목, 집계 영향 항목은 D26), D26은 실제 통합 결과, D27은 T14.a 및 배포 증거를 기록한다. 각 AC별 증거 경로·결과·미검증 사유를 PR에 남기고 TASKS 상태를 갱신한다. ID 존재만으로 통과 처리하지 않는다. 요구사항별 역방향 추적은 아래 표를 참조한다.
