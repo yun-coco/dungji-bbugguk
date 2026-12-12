@@ -70,7 +70,7 @@ First Touch: URL utm_source/medium/campaign/content, lowercase snake_case, campa
 
 ## SEO FR13
 
-초기 index.html title/description/OG, favicon, robots, canonical(실제 URL 확정 후), preview noindex 검증. SSR/SSG/schema 추가 없음. 실제 공유 미리보기 확인.
+초기 index.html title/description/OG, favicon, robots, canonical(실제 URL 확정 후), preview noindex 검증. SSR/SSG/schema 추가 없음. 실제 공유 미리보기 확인. 2026-12-12 사용자 결정: 제목 `둥지뻐꾹 | 기숙사, 쉐어하우스 모집 소식 놓치지 마세요`, 설명 `매일 홈페이지를 확인하지 않아도, 빈자리가 있는지 일일이 문의하지 않아도 새로운 모집 소식을 알 수 있어요. 무료 출시 알림을 신청하세요.`, 공유 이미지 `public/og-image.png`(1200×630, 흰 바탕·3D 로고·진갈색 글자). 사이트 주소는 빌드 때 `%SITE_URL%`로 넣는다(운영 `https://dungji-bbugguk.pages.dev`, Preview는 `CF_PAGES_URL`). Preview의 noindex는 Cloudflare가 응답 헤더로 붙이며, `robots.txt`는 전체 허용이다.
 
 ## Technical PoC 및 차단 조건
 
