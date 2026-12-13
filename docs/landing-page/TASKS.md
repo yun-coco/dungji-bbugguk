@@ -117,6 +117,16 @@
 
 2026-12-13 D27 일부 진행(공개 전 개인정보 전송 검사, `origin/dev` `ff7abfd`): beta GA4·Amplitude 키와 가상 데이터로 로컬 빌드 2종(운영과 같은 `CF_PAGES_BRANCH=main` 빌드, beta 빌드)을 ego-browser에서 열고 실제 네트워크 요청의 주소·헤더·본문을 검사했다. 주소 query·UTM·hash·referrer에 넣은 가짜 전화번호·메일·이름, 시험 폼(vXYp20)에 입력해 제출한 가짜 전화번호·대학교·학적, 제출 ID, 응답자 ID가 GA4·Amplitude·Google Tag Manager·Tally 요청에서 발견되지 않았다. 확인한 상황은 첫 방문, 신청 창 열기·제출·닫기, 처리방침에서 첫 화면으로 이동, 스크립트 차단(`signup_error`), 창 떠남 신호(모의)다. 이 검사는 T07·T07.b·T10의 네트워크 항목 일부이며 D26 전체가 아니다. 실제 휴대폰, 실제 Safari·Firefox, 제출 뒤 시험 Sheets 행 대조는 이번에 확인하지 않았다. 처리방침 시행일은 2026년 12월 13일로 적었다. 신청은 열지 않았으므로 D27은 끝나지 않았다.
 
+2026-12-13 D27 일부 진행(신청을 닫은 채 운영 공개, [PR #17](https://github.com/yun-coco/dungji-bbugguk/pull/17), main `160a63a`): Cloudflare Production 환경변수에 GA4 측정 ID와 Amplitude 운영 API 키를 넣고 운영 자동 배포를 켰다. Preview 설정은 바꾸지 않았고 `VITE_TALLY_FORM_ID`는 운영에 넣지 않았다. `https://dungji-bbugguk.pages.dev` 확인 결과:
+
+- `/`·`/privacy`·`og-image.png`·`favicon.png`·`apple-touch-icon.png`·`robots.txt` 200, `http`는 `https`로 301. `x-robots-tag`와 robots 메타 없음. canonical·`og:url`·`og:image`는 운영 주소.
+- ego-browser(Chromium) 1440×900·390×844에서 가로 넘침·깨진 이미지·콘솔 오류·4xx 이상 응답 없음. 처리방침에 시행일과 인터뷰 항목이 보인다.
+- Hero 버튼(두 화면 크기)과 390×844의 고정·맨 아래 버튼은 "아직 신청을 받고 있지 않습니다" 안내를 보이고 Tally 요소를 만들지 않는다. `https://tally.so/r/kbYK5R`는 닫힌 양식 안내만 보이고 입력칸이 없다.
+- 운영 GA4(속성 569411154) 실시간 활성 사용자와 Amplitude(프로젝트 932589) 수집 수량이 도착했다. 방문 요청에 넣은 가짜 전화번호·메일은 GA4·Amplitude·Google Tag Manager 요청에 없었다. 운영에서는 `page_view`만 확인했다. 이 확인 방문은 운영 기록에 남아 있으며 공식 실험 시작 전이다.
+- Lighthouse 13.5.0 mobile 1회: 성능 85(목표 90 미달, LCP 3.7초), 접근성 100, 권장사항 100, SEO 100.
+- 신청을 닫은 동안에는 버튼을 눌러도 `cta_click`을 보내지 않는다(`SignupProvider`가 폼 ID가 없으면 바로 끝낸다).
+- 미검증: 실제 휴대폰, 실제 Safari·Firefox, 운영 주소의 카카오톡 공유 미리보기, 운영 시트 Apps Script, D25, D26.
+
 Phase 2 실패 시 영향/대안 승인 전 관련 구현 금지. 개인정보 검토는 Phase 2부터 병행. Phase 3 선택 전 Phase 4 금지. Phase 4–5는 선택한 스킬을 적용하며 Phase 5 전체 페이지를 승인받은 후 Emil Design으로 필요한 디테일을 개선한다. Phase 9에서 Web Design Guidelines 최종 검토 결과를 기록한다. Phase 9 완료 후 STEP5 홍보는 별도 확정. 공식 집계 도구와 KST 기간은 실험 시작 전 고정. STEP5 운영 UTM 승인과 공식 실험 시작은 별도 게이트이며 D27에서 시작하지 않는다. D27은 개인정보 차단 조건이 모두 해결된 뒤 정식 배포와 함께 실제 신청을 연다(2026-12-05 사용자 결정).
 
 나중에 할 일(2026-12-10 사용자 요청): 폴더 구조(folder structure) 문서 파일 추가.
