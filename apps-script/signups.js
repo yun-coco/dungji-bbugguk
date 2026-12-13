@@ -79,13 +79,14 @@ function mapRawColumns(headerRow) {
 }
 
 /**
- * 전화번호를 010으로 시작하는 11자리로 바꾼다. Tally는 821012345678처럼 국가번호를 붙여 저장한다.
+ * 국가번호가 붙었거나 시트에서 선행 0이 빠진 휴대전화 번호를 010 형식으로 바꾼다.
  * @param {unknown} raw 원본 값
  * @returns {string} 바꾼 값(숫자만 남긴 결과)
  */
 function normalizePhone(raw) {
   var digits = String(raw == null ? '' : raw).replace(/\D/g, '')
   if (/^8210\d{8}$/.test(digits)) return '0' + digits.slice(2)
+  if (/^10\d{8}$/.test(digits)) return '0' + digits
   return digits
 }
 

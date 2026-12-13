@@ -203,8 +203,21 @@ describe('신청 정제 (T08, 데이터 fixture)', () => {
   })
 
   it('전화번호는 선행 0이 있는 010 형식으로 바꾼다', () => {
-    const rows = clean([raw({ id: 'a', kst: '2027-01-05 10:00:00', phone: '01012340000' })])
-    expect(rows.a.normalized_phone).toBe('01012340000')
+    const rows = clean([
+      raw({ id: 'country', kst: '2027-01-05 10:00:00', phone: '01012340000' }),
+      raw({ id: 'truncated', kst: '2027-01-05 10:01:00', rawPhone: '1012340000' }),
+      raw({ id: 'short', kst: '2027-01-05 10:02:00', rawPhone: '101234000' }),
+      raw({ id: 'long', kst: '2027-01-05 10:03:00', rawPhone: '10123400000' }),
+    ])
+    expect(rows.country.normalized_phone).toBe('01012340000')
+    expect(rows.truncated).toMatchObject({
+      normalized_phone: '01012340000',
+      is_phone_valid: true,
+      is_unique_applicant: false,
+      is_unique_university_interest: false,
+    })
+    expect(rows.short.is_phone_valid).toBe(false)
+    expect(rows.long.is_phone_valid).toBe(false)
   })
 
   it('기타 대학은 별칭에 있을 때만 바꾸고, 없으면 수동 확인으로 남긴다', () => {

@@ -7,6 +7,50 @@
 
 var AD_SPEND_HEADERS = ['date_kst', 'source', 'medium', 'content', 'amount_krw']
 
+/** 검토한 대시보드에서 종료 cutoff의 전체 KPI만 추출한다. */
+function buildFinalExperimentResults(dashboard, config, now) {
+  if (config.errors.length || config.experimentStart === null || config.experimentEnd === null) {
+    throw new Error('실험 기간과 설정을 먼저 확인하세요')
+  }
+  if (now < config.experimentEnd) throw new Error('실험이 끝난 뒤 확정할 수 있습니다')
+
+  var values = function (label) {
+    return dashboard.find(function (row) {
+      return row[0] === label
+    })
+  }
+  var cutoff = values('기준 시각(KST, 미포함)')
+  var elapsed = values('진행일 / 14')
+  var expectedDays = (config.experimentEnd - config.experimentStart) / DAY_MS
+  if (
+    !cutoff ||
+    parseDateTime(cutoff[1], KST_OFFSET_MS) !== config.experimentEnd ||
+    !elapsed ||
+    elapsed[1] !== expectedDays
+  ) {
+    throw new Error('설정한 전체 실험 기간으로 대시보드를 갱신한 뒤 검토하세요')
+  }
+  if (values('설정 오류') || values('분석 집계 마지막 오류')) {
+    throw new Error('대시보드의 설정 또는 집계 오류를 먼저 해결하세요')
+  }
+
+  var labels = ['순방문자', '유효 신청자', '추정 전환율', '광고비(원)', '진행일 / 14']
+  var totals = labels.map(function (label) {
+    var row = values(label)
+    if (!row || ((label !== '추정 전환율' || row[1] !== '') && !Number.isFinite(row[1]))) {
+      throw new Error('확정할 KPI 값이 없습니다: ' + label)
+    }
+    if (label === '추정 전환율' && row[2]) throw new Error('전환율 정합성 점검을 먼저 해결하세요')
+    return [label, row[1]]
+  })
+  return [
+    ['항목', '값'],
+    ['실험 시작(KST)', formatKst(config.experimentStart)],
+    ['실험 종료(KST, 미포함)', formatKst(config.experimentEnd)],
+    ['확정 시각(KST)', formatKst(now)],
+  ].concat(totals)
+}
+
 /**
  * 2차원 배열의 행 길이를 맞춘다(시트에 한 번에 쓰기 위해).
  * @param {unknown[][]} rows 행들
