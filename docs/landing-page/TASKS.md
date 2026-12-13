@@ -102,7 +102,7 @@
 | D24 | IN PROGRESS | D23 | E2E/기기 | FR02 FR03 FR04 FR05 NFR01 NFR06 | T02 T03 T04 T05 T12 | 지정 viewport 및 실제 기기 검증 결과 기록 |
 | D25 | TODO | D24 | 접근성/성능 | NFR02 NFR03 | T12 | Emil Design으로 개선한 모션·인터랙션 확인, Web Design Guidelines 접근성·UX 검토, 실제 브라우저 및 Lighthouse 결과 기록 |
 | D26 | TODO | D25 | 데이터 통합 QA | FR07 FR08 FR09 FR10 FR11 FR12 NFR05 NFR08 | T07 T07.a T07.b T08 T09 T09.c T10 T10.a T14 | 실제 연동/PII/무료 권한/정합성 및 삭제 검증 |
-| D27 | TODO | D26 | 배포/smoke | NFR04 NFR05 NFR06 NFR07 NFR08 | T10 T12 T13 T14 T14.a | HTTPS/운영 상태/직접 링크, 처리방침 시행일(배포일) 기재, [개인정보 차단 조건](PRIVACY_REVIEW.md#미해결-차단-조건-실제-수집-전) 해결 확인 후 실제 신청을 여는 배포 승인 및 smoke(공식 실험 집계 제외) |
+| D27 | IN PROGRESS | D26 | 배포/smoke | NFR04 NFR05 NFR06 NFR07 NFR08 | T10 T12 T13 T14 T14.a | HTTPS/운영 상태/직접 링크, 처리방침 시행일(배포일) 기재, [개인정보 차단 조건](PRIVACY_REVIEW.md#미해결-차단-조건-실제-수집-전) 해결 확인 후 실제 신청을 여는 배포 승인 및 smoke(공식 실험 집계 제외) |
 
 2026-12-12 D24 검증 (fetch로 확인한 `origin/dev` `1e56759` 기반):
 
@@ -112,6 +112,10 @@
 - T12 실제 기기: iOS 연결 목록은 전부 `unavailable`, Android ADB에는 에뮬레이터만 연결되어 있었다. 실제 iOS Safari·Android Chrome의 키보드·safe area·focus는 미검증이다. 설치된 데스크톱 Safari는 격리 headless Playwright 환경에서 실행할 수 없어 WebKit 엔진 결과를 기록했다.
 - `typecheck`, `lint`, `format:check`, 단위 테스트 42개 통과.
 - 사용자 결정: iPhone·Android 실기기 확인은 이번 D24의 후속 작업에서 제외하고 D25로 진행한다. Beta Sheets 대조는 미검증으로 남긴다.
+
+2026-12-13 사용자 결정(D27 순서 변경): D26을 다 마치기 전에 개인정보 전송 검사만 먼저 하고, 신청을 닫은 채 사이트를 공개한다. 신청 열기와 D26은 그대로 남는다.
+
+2026-12-13 D27 일부 진행(공개 전 개인정보 전송 검사, `origin/dev` `ff7abfd`): beta GA4·Amplitude 키와 가상 데이터로 로컬 빌드 2종(운영과 같은 `CF_PAGES_BRANCH=main` 빌드, beta 빌드)을 ego-browser에서 열고 실제 네트워크 요청의 주소·헤더·본문을 검사했다. 주소 query·UTM·hash·referrer에 넣은 가짜 전화번호·메일·이름, 시험 폼(vXYp20)에 입력해 제출한 가짜 전화번호·대학교·학적, 제출 ID, 응답자 ID가 GA4·Amplitude·Google Tag Manager·Tally 요청에서 발견되지 않았다. 확인한 상황은 첫 방문, 신청 창 열기·제출·닫기, 처리방침에서 첫 화면으로 이동, 스크립트 차단(`signup_error`), 창 떠남 신호(모의)다. 이 검사는 T07·T07.b·T10의 네트워크 항목 일부이며 D26 전체가 아니다. 실제 휴대폰, 실제 Safari·Firefox, 제출 뒤 시험 Sheets 행 대조는 이번에 확인하지 않았다. 처리방침 시행일은 2026년 12월 13일로 적었다. 신청은 열지 않았으므로 D27은 끝나지 않았다.
 
 Phase 2 실패 시 영향/대안 승인 전 관련 구현 금지. 개인정보 검토는 Phase 2부터 병행. Phase 3 선택 전 Phase 4 금지. Phase 4–5는 선택한 스킬을 적용하며 Phase 5 전체 페이지를 승인받은 후 Emil Design으로 필요한 디테일을 개선한다. Phase 9에서 Web Design Guidelines 최종 검토 결과를 기록한다. Phase 9 완료 후 STEP5 홍보는 별도 확정. 공식 집계 도구와 KST 기간은 실험 시작 전 고정. STEP5 운영 UTM 승인과 공식 실험 시작은 별도 게이트이며 D27에서 시작하지 않는다. D27은 개인정보 차단 조건이 모두 해결된 뒤 정식 배포와 함께 실제 신청을 연다(2026-12-05 사용자 결정).
 
