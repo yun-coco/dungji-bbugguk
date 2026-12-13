@@ -99,10 +99,19 @@
 
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| D24 | TODO | D23 | E2E/기기 | FR02 FR03 FR04 FR05 NFR01 NFR06 | T02 T03 T04 T05 T12 | 지정 viewport 및 실제 기기 검증 결과 기록 |
+| D24 | IN PROGRESS | D23 | E2E/기기 | FR02 FR03 FR04 FR05 NFR01 NFR06 | T02 T03 T04 T05 T12 | 지정 viewport 및 실제 기기 검증 결과 기록 |
 | D25 | TODO | D24 | 접근성/성능 | NFR02 NFR03 | T12 | Emil Design으로 개선한 모션·인터랙션 확인, Web Design Guidelines 접근성·UX 검토, 실제 브라우저 및 Lighthouse 결과 기록 |
 | D26 | TODO | D25 | 데이터 통합 QA | FR07 FR08 FR09 FR10 FR11 FR12 NFR05 NFR08 | T07 T07.a T07.b T08 T09 T09.c T10 T10.a T14 | 실제 연동/PII/무료 권한/정합성 및 삭제 검증 |
 | D27 | TODO | D26 | 배포/smoke | NFR04 NFR05 NFR06 NFR07 NFR08 | T10 T12 T13 T14 T14.a | HTTPS/운영 상태/직접 링크, 처리방침 시행일(배포일) 기재, [개인정보 차단 조건](PRIVACY_REVIEW.md#미해결-차단-조건-실제-수집-전) 해결 확인 후 실제 신청을 여는 배포 승인 및 smoke(공식 실험 집계 제외) |
+
+2026-12-12 D24 검증 (fetch로 확인한 `origin/dev` `1e56759` 기반):
+
+- T02·T03·T04 및 T12의 닫기 후 포커스: Playwright 1.65.1 headless Chromium·WebKit에서 지정 viewport 8개씩 총 16개 통과. 320×568, 390×844, 768×1024, 1440×900 및 767·768·1023·1024×900에서 랜딩 응답, 본문 6개 구역 제목, 가로 넘침, Hero·고정·하단 CTA, 고정 버튼 전환, 팝업 열기 → 모의 제출·완료 → 닫기 → 포커스 복귀, 새로고침 후 재신청을 확인했다. `pnpm test:e2e --workers=2`로 재현한다. 가상 폼 ID를 빌드에 주입하고 Tally 스크립트를 모킹했으며 외부 요청을 차단했다.
+- T05·T05.a 실제 Beta Tally: Chromium headless 390×844 터치 컨텍스트에서 로컬 빌드의 Hero CTA를 눌러 시험 폼을 열었다. 빈 제출의 필수값 오류, 기타 선택 후 대학교 이름 노출, 잘못된 전화번호 형식 차단, 개인정보 동의만 체크한 제출의 차단을 확인했다. 자동으로 채워지는 `+82` 뒤에 저장소의 가상 번호를 입력하고 두 필수 체크박스를 선택한 뒤 1건을 제출했다. 실제 폼 프레임 본문에서 “양식이 제출되었습니다”와 “신청이 완료되었어요!”를 확인했다. 완료 문구의 정확 일치 locator에는 시간 초과가 있었고, 이 결과는 같은 프레임의 본문 출력에 근거한다. 별도의 Tally 응답 목록 및 비공개 Beta Sheets를 조회할 인증 수단이 없어 이번 제출 행, 선행 0 및 hidden field 매핑을 확인하지 못했다. 실제 폼에서의 닫기·재신청은 이번 실행에서 미검증이다.
+- T04·T12 실제 Beta 팝업 추가 확인: 1440×900에서 설치된 Chrome 158과 Playwright WebKit 27.2를 각각 격리 headless로 실행했다. Hero CTA를 Enter로 눌러 실제 폼 열기 → 팝업 바깥 클릭으로 닫기 → Hero CTA로 포커스 복귀 → Enter로 다시 열기를 두 브라우저에서 확인했다. 추가 제출은 하지 않았다.
+- T12 실제 기기: iOS 연결 목록은 전부 `unavailable`, Android ADB에는 에뮬레이터만 연결되어 있었다. 실제 iOS Safari·Android Chrome의 키보드·safe area·focus는 미검증이다. 설치된 데스크톱 Safari는 격리 headless Playwright 환경에서 실행할 수 없어 WebKit 엔진 결과를 기록했다.
+- `typecheck`, `lint`, `format:check`, 단위 테스트 42개 통과.
+- 사용자 결정: iPhone·Android 실기기 확인은 이번 D24의 후속 작업에서 제외하고 D25로 진행한다. Beta Sheets 대조는 미검증으로 남긴다.
 
 Phase 2 실패 시 영향/대안 승인 전 관련 구현 금지. 개인정보 검토는 Phase 2부터 병행. Phase 3 선택 전 Phase 4 금지. Phase 4–5는 선택한 스킬을 적용하며 Phase 5 전체 페이지를 승인받은 후 Emil Design으로 필요한 디테일을 개선한다. Phase 9에서 Web Design Guidelines 최종 검토 결과를 기록한다. Phase 9 완료 후 STEP5 홍보는 별도 확정. 공식 집계 도구와 KST 기간은 실험 시작 전 고정. STEP5 운영 UTM 승인과 공식 실험 시작은 별도 게이트이며 D27에서 시작하지 않는다. D27은 개인정보 차단 조건이 모두 해결된 뒤 정식 배포와 함께 실제 신청을 연다(2026-12-05 사용자 결정).
 
