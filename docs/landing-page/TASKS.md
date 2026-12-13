@@ -129,6 +129,7 @@
 - **D27 선행 개인정보 전송 검사.** D27 전용 브랜치 `65ab981` 기록에 따르면 `ff7abfd` 로컬 운영·Beta 빌드와 실제 Beta 분석 키 및 가상 제출을 사용해 GA4·Amplitude·GTM·Tally 요청의 주소·헤더·본문을 검사했고 가상 개인정보가 발견되지 않았다. 이 결과는 해당 코드·Beta 설정의 증거다.
 - **운영 폼·시트 확인.** 운영 Tally 관리자에서 운영 폼이 Google Sheets에 연결된 것을 확인했고, 연결된 운영 시트 공유 버튼은 `나에게만 공개`로 표시됐다. 운영 시트에는 `시트1`만 보였고 `valid_signups`·`analytics_metrics`·`dashboard`는 확인되지 않았다. 운영 Apps Script 설치와 실제 집계 검증은 미완료다. Tally 멤버의 상세 권한 목록은 확인하지 못했다.
 - **운영 Apps Script 초기화.** 위 확인 이후 운영 시트에 연결된 빈 Apps Script에 저장소의 스크립트를 설치하고 사용자의 Google 권한 승인 후 `setupSheets`를 실행했다. `config`, `ad_spend`, `valid_signups`, `analytics_metrics`, `dashboard` 탭 생성과 운영 시트의 신청 정제 메뉴 정상 완료를 확인했다. 초기 설치는 매시간 정제와 매일 전체 갱신 트리거를 생성한다. 실험 시작·종료 시각과 Amplitude 비밀 설정은 미설정이고 실제 분석 집계는 미검증이다. 공식 실험 기간·도구 및 운영 설정은 STEP5에서 확정한다.
+- **운영 폼 설정 추가 확인.** 운영 Tally 관리 화면에서 `Closed`, 언어 `Korean`, `Close form` 켜짐과 `Save answers for later` 꺼짐을 확인했다. Tally 조직 사용자 조회에는 1명만 반환됐다. 응답에 역할 필드는 없어 멤버별 상세 역할은 미확인이다.
 
 Phase 2 실패 시 영향/대안 승인 전 관련 구현 금지. 개인정보 검토는 Phase 2부터 병행. Phase 3 선택 전 Phase 4 금지. Phase 4–5는 선택한 스킬을 적용하며 Phase 5 전체 페이지를 승인받은 후 Emil Design으로 필요한 디테일을 개선한다. Phase 9에서 Web Design Guidelines 최종 검토 결과를 기록한다. Phase 9 완료 후 STEP5 홍보는 별도 확정. 공식 집계 도구와 KST 기간은 실험 시작 전 고정. STEP5 운영 UTM 승인과 공식 실험 시작은 별도 게이트이며 D27에서 시작하지 않는다. D27은 개인정보 차단 조건이 모두 해결된 뒤 정식 배포와 함께 실제 신청을 연다(2026-12-05 사용자 결정).
 
