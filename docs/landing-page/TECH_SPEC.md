@@ -51,6 +51,8 @@ cta_source hero/sticky/bottom. error_type은 사전 정의된 안전한 enum, �
 
 First Touch: URL utm_source/medium/campaign/content, lowercase snake_case, campaign prelaunch. 최초 방문값(없으면 unknown) Local Storage에 고정, 재방문 덮어쓰기 금지. first_utm_source/medium/campaign/content를 Tally hidden fields와 Amplitude/GA4 공통 이벤트에 전달(필요한 GA4 custom dimensions 검증). GA4 기본 attribution은 별도. 저장소 삭제/브라우저 변경 한계. 채널 후보 instagram/paid_social, instagram/organic_social, everytime/community, naver_blog/organic_content, naver_cafe/community, kakao/messenger. content khu_post_01, yonsei_post_01, ad_image_a/b 예시; STEP5에서 확정. 홍보 채널은 대학 소속이 아님.
 
+2026-12-13 운영 채널 결정: 인스타그램 유료 광고·프로필, 당근 유료 광고·게시물, 네이버 블로그, 에브리타임, 네이버·구글 검색을 구분한다. 유입 링크에는 campaign `prelaunch`와 승인된 source/medium을 쓴다. 소재 content는 미확정으로 unknown이다. UTM이 없는 방문의 검색 유입은 브라우저가 전달한 referrer가 허용된 네이버·구글 검색 주소일 때만 고정된 채널명으로 분류하며, 원본 검색 주소·검색어는 채널 값에 저장하지 않는다. 브라우저가 출처만 전달하거나 referrer를 감추면 검색 유입도 unknown일 수 있다. UTM이 하나라도 있으면 기존 허용 목록 검사에 따르며 referrer로 보정하지 않는다.
+
 ## Sheets FR09--12
 
 둥지뻐꾹_사전신청_실험, 비공개 운영자만 접근, 테스트 별도. Tally native integration 자동 append. 실제 헤더 매핑 검증.

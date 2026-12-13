@@ -8,7 +8,7 @@ import { loadFirstTouch } from './firstTouch'
 import { startGa } from './ga4'
 import { createTracker, type AnalyticsAdapter } from './tracker'
 import type { FirstTouchProperties, SignupErrorType, UtmValues } from './types'
-import { readUtmFromSearch } from './utm'
+import { readFirstVisitChannel } from './utm'
 import { betaUtmAllowlist, productionUtmAllowlist } from './utmAllowlist'
 
 export type { SignupErrorType } from './types'
@@ -40,7 +40,7 @@ function getLocalStorage(): Storage | null {
  */
 export function getFirstTouchProperties(): FirstTouchProperties {
   if (!firstTouch) {
-    const current = readUtmFromSearch(window.location.search, allowlist)
+    const current = readFirstVisitChannel(window.location.search, document.referrer, allowlist)
     firstTouch = loadFirstTouch(current, getLocalStorage(), allowlist)
   }
   return {
@@ -77,7 +77,7 @@ function removeQueryFromAddress(): void {
 export function startLandingAnalytics(): void {
   if (!started) {
     started = true
-    const currentUtm = readUtmFromSearch(window.location.search, allowlist)
+    const currentUtm = readFirstVisitChannel(window.location.search, document.referrer, allowlist)
     getFirstTouchProperties()
     removeQueryFromAddress()
     if (keys.gaMeasurementId) {

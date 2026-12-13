@@ -48,3 +48,29 @@ export function readUtmFromSearch(search: string, allowlist: readonly UtmChannel
   for (const key of UTM_KEYS) raw[key] = params.get(`utm_${key}`)
   return resolveUtmValues(raw, allowlist)
 }
+
+/** UTM이 없는 방문에 한해 검색엔진의 고정된 검색 주소만 분류한다. 원본 주소와 검색어는 반환하지 않는다. */
+export function readFirstVisitChannel(
+  search: string,
+  referrer: string,
+  allowlist: readonly UtmChannel[],
+): UtmValues {
+  const params = new URLSearchParams(search)
+  if (UTM_KEYS.some((key) => params.has(`utm_${key}`))) return readUtmFromSearch(search, allowlist)
+
+  try {
+    const url = new URL(referrer)
+    if (url.protocol !== 'https:') return { ...unknownUtm }
+    const google =
+      ['www.google.com', 'www.google.co.kr', 'google.com', 'google.co.kr'].includes(url.hostname) &&
+      url.pathname === '/search'
+    const naver = ['search.naver.com', 'm.search.naver.com'].includes(url.hostname)
+    if (!google && !naver) return { ...unknownUtm }
+    return resolveUtmValues(
+      { source: google ? 'google' : 'naver', medium: 'organic_search', campaign: 'prelaunch' },
+      allowlist,
+    )
+  } catch {
+    return { ...unknownUtm }
+  }
+}

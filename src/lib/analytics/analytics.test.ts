@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { FIRST_TOUCH_STORAGE_KEY, loadFirstTouch } from './firstTouch'
 import { createTracker, type AnalyticsAdapter } from './tracker'
 import type { EventProperties } from './types'
-import { readUtmFromSearch, unknownUtm } from './utm'
+import { readFirstVisitChannel, readUtmFromSearch, unknownUtm } from './utm'
 import { betaUtmAllowlist, productionUtmAllowlist } from './utmAllowlist'
 
 const props: EventProperties = {
@@ -65,8 +65,63 @@ describe('UTM 허용 목록 (T06, T06.a)', () => {
     })
   })
 
-  it('테스트 조합은 운영 허용 목록에서 unknown이다', () => {
-    expect(readUtmFromSearch(instagram, productionUtmAllowlist)).toEqual(unknownUtm)
+  it('운영 홍보 조합을 구분하고 미등록 소재는 unknown으로 둔다', () => {
+    expect(readUtmFromSearch(instagram, productionUtmAllowlist)).toEqual({
+      source: 'instagram',
+      medium: 'paid_social',
+      campaign: 'prelaunch',
+      content: 'unknown',
+    })
+  })
+
+  it.each([
+    ['instagram', 'organic_social'],
+    ['daangn', 'paid_social'],
+    ['daangn', 'community'],
+    ['naver_blog', 'organic_content'],
+    ['everytime', 'community'],
+  ])('운영 채널 %s / %s를 허용한다', (source, medium) => {
+    expect(
+      readUtmFromSearch(
+        `?utm_source=${source}&utm_medium=${medium}&utm_campaign=prelaunch`,
+        productionUtmAllowlist,
+      ),
+    ).toEqual({ source, medium, campaign: 'prelaunch', content: 'unknown' })
+  })
+
+  it('검색 주소의 검색어는 버리고 검색엔진만 분류한다', () => {
+    expect(
+      readFirstVisitChannel('', 'https://www.google.com/search?q=private', productionUtmAllowlist),
+    ).toEqual({
+      source: 'google',
+      medium: 'organic_search',
+      campaign: 'prelaunch',
+      content: 'unknown',
+    })
+    expect(
+      readFirstVisitChannel(
+        '',
+        'https://m.search.naver.com/search.naver?query=private',
+        productionUtmAllowlist,
+      ).source,
+    ).toBe('naver')
+    expect(
+      readFirstVisitChannel(
+        '',
+        'https://www.google.com.evil.test/search?q=private',
+        productionUtmAllowlist,
+      ),
+    ).toEqual(unknownUtm)
+    expect(readFirstVisitChannel('', 'https://www.google.com/', productionUtmAllowlist)).toEqual(
+      unknownUtm,
+    )
+    expect(
+      readFirstVisitChannel(
+        '?utm_source=invalid',
+        'https://www.google.com/search?q=private',
+        productionUtmAllowlist,
+      ),
+    ).toEqual(unknownUtm)
   })
 })
 
