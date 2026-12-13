@@ -8,12 +8,13 @@ export const serviceName = '둥지뻐꾹'
 
 export const heroCopy = {
   eyebrow: '대학생을 위한 주거 정보 서비스',
-  title: ['기숙사, 쉐어하우스', '모집 소식 놓치지 마세요.'],
+  title: ['기숙사, 지역학사, 쉐어하우스', '모집 소식 놓치지 마세요.'],
   description: [
     '매일 홈페이지를 확인하지 않아도,',
     '빈자리가 있는지 일일이 문의하지 않아도,',
     '새로운 모집 소식을 알 수 있어요!',
   ],
+  releaseNotice: '12월 출시 예정',
   cta: '무료 출시 알림 신청하기',
   mockupCards: [
     { title: '뻐꾹기숙사 모집 공고 업로드', body: '둥지대학교 뻐꾹기숙사 모집 공고가 올라왔어요.' },
@@ -103,8 +104,8 @@ export const exampleCopy = {
 } as const
 
 export const coverageCopy = {
-  title: ['서울 지역 대학부터 시작해요.'],
-  description: ['신청이 많은 지역부터 확대해 나갈게요.', '우리 학교가 없다면 알려주세요!'],
+  title: ['신청이 많은 대학부터 우선 출시해요'],
+  description: ['신청이 많은 대학/지역부터 확대해 나갈게요.', '우리 학교가 없다면 알려주세요!'],
   universities: [
     '감리교신학대학교',
     '강서대학교',
@@ -162,7 +163,7 @@ export const mainCampusNames: Partial<Record<string, string>> = {
 
 export const ctaCopy = {
   title: ['좋은 입주 기회,', '이제 놓치지 마세요!'],
-  description: ['둥지뻐꾹이 출시되면 가장 먼저 알려드릴게요.'],
+  description: ['둥지뻐꾹이 12월에 출시되면 가장 먼저 알려드릴게요.'],
 } as const
 
 export const footerCopy = {

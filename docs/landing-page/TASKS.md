@@ -150,6 +150,29 @@
 - **공식 실험 기간 및 운영 연결.** 사용자가 2026-12-13에 다음 날 시작을 결정해 운영 시트 `config`에 2026-12-14 00:00부터 2026-12-28 00:00까지 KST로 설정하고 저장값을 확인했다. 운영 Amplitude 키는 사용자가 Apps Script에 직접 설정했고, 실제 Event Segmentation 시험 조회와 응답 해석에 성공했다. 시험 조회는 공식 집계에 쓰지 않았으며 임시 스크립트는 삭제했다. 사용자의 공개 요청으로 운영 Tally 폼을 열었고, 사용자가 Production 폼 ID를 설정한 뒤 Cloudflare 운영 `main` 160a63a를 재배포했다. 재배포 성공 후 운영 랜딩 Hero 버튼에서 운영 폼 `kbYK5R` 팝업과 입력 화면을 확인했다. 실제 제출과 첫 실험일의 대시보드 집계는 아직 확인하지 않았다.
 - **운영 폼 설정 추가 확인.** 운영 Tally 관리 화면에서 `Closed`, 언어 `Korean`, `Close form` 켜짐과 `Save answers for later` 꺼짐을 확인했다. Tally 조직 사용자 조회에는 1명만 반환됐다. 응답에 역할 필드는 없어 멤버별 상세 역할은 미확인이다.
 
+2026-12-12 D24 검증 (fetch로 확인한 `origin/dev` `1e56759` 기반):
+
+- T02·T03·T04 및 T12의 닫기 후 포커스: Playwright 1.65.1 headless Chromium·WebKit에서 지정 viewport 8개씩 총 16개 통과. 320×568, 390×844, 768×1024, 1440×900 및 767·768·1023·1024×900에서 랜딩 응답, 본문 6개 구역 제목, 가로 넘침, Hero·고정·하단 CTA, 고정 버튼 전환, 팝업 열기 → 모의 제출·완료 → 닫기 → 포커스 복귀, 새로고침 후 재신청을 확인했다. `pnpm test:e2e --workers=2`로 재현한다. 가상 폼 ID를 빌드에 주입하고 Tally 스크립트를 모킹했으며 외부 요청을 차단했다.
+- T05·T05.a 실제 Beta Tally: Chromium headless 390×844 터치 컨텍스트에서 로컬 빌드의 Hero CTA를 눌러 시험 폼을 열었다. 빈 제출의 필수값 오류, 기타 선택 후 대학교 이름 노출, 잘못된 전화번호 형식 차단, 개인정보 동의만 체크한 제출의 차단을 확인했다. 자동으로 채워지는 `+82` 뒤에 저장소의 가상 번호를 입력하고 두 필수 체크박스를 선택한 뒤 1건을 제출했다. 실제 폼 프레임 본문에서 “양식이 제출되었습니다”와 “신청이 완료되었어요!”를 확인했다. 완료 문구의 정확 일치 locator에는 시간 초과가 있었고, 이 결과는 같은 프레임의 본문 출력에 근거한다. 별도의 Tally 응답 목록 및 비공개 Beta Sheets를 조회할 인증 수단이 없어 이번 제출 행, 선행 0 및 hidden field 매핑을 확인하지 못했다. 실제 폼에서의 닫기·재신청은 이번 실행에서 미검증이다.
+- T04·T12 실제 Beta 팝업 추가 확인: 1440×900에서 설치된 Chrome 158과 Playwright WebKit 27.2를 각각 격리 headless로 실행했다. Hero CTA를 Enter로 눌러 실제 폼 열기 → 팝업 바깥 클릭으로 닫기 → Hero CTA로 포커스 복귀 → Enter로 다시 열기를 두 브라우저에서 확인했다. 추가 제출은 하지 않았다.
+- T12 실제 기기: iOS 연결 목록은 전부 `unavailable`, Android ADB에는 에뮬레이터만 연결되어 있었다. 실제 iOS Safari·Android Chrome의 키보드·safe area·focus는 미검증이다. 설치된 데스크톱 Safari는 격리 headless Playwright 환경에서 실행할 수 없어 WebKit 엔진 결과를 기록했다.
+- `typecheck`, `lint`, `format:check`, 단위 테스트 42개 통과.
+- 사용자 결정: iPhone·Android 실기기 확인은 이번 D24의 후속 작업에서 제외하고 D25로 진행한다. Beta Sheets 대조는 미검증으로 남긴다.
+
+2026-12-13 사용자 결정(D27 순서 변경): D26을 다 마치기 전에 개인정보 전송 검사만 먼저 하고, 신청을 닫은 채 사이트를 공개한다. 신청 열기와 D26은 그대로 남는다.
+
+2026-12-13 D27 일부 진행(공개 전 개인정보 전송 검사, `origin/dev` `ff7abfd`): beta GA4·Amplitude 키와 가상 데이터로 로컬 빌드 2종(운영과 같은 `CF_PAGES_BRANCH=main` 빌드, beta 빌드)을 ego-browser에서 열고 실제 네트워크 요청의 주소·헤더·본문을 검사했다. 주소 query·UTM·hash·referrer에 넣은 가짜 전화번호·메일·이름, 시험 폼(vXYp20)에 입력해 제출한 가짜 전화번호·대학교·학적, 제출 ID, 응답자 ID가 GA4·Amplitude·Google Tag Manager·Tally 요청에서 발견되지 않았다. 확인한 상황은 첫 방문, 신청 창 열기·제출·닫기, 처리방침에서 첫 화면으로 이동, 스크립트 차단(`signup_error`), 창 떠남 신호(모의)다. 이 검사는 T07·T07.b·T10의 네트워크 항목 일부이며 D26 전체가 아니다. 실제 휴대폰, 실제 Safari·Firefox, 제출 뒤 시험 Sheets 행 대조는 이번에 확인하지 않았다. 처리방침 시행일은 2026년 12월 13일로 적었다. 신청은 열지 않았으므로 D27은 끝나지 않았다.
+
+2026-12-13 D27 일부 진행(신청을 닫은 채 운영 공개, [PR #17](https://github.com/yun-coco/dungji-bbugguk/pull/17), main `160a63a`): Cloudflare Production 환경변수에 GA4 측정 ID와 Amplitude 운영 API 키를 넣고 운영 자동 배포를 켰다. Preview 설정은 바꾸지 않았고 `VITE_TALLY_FORM_ID`는 운영에 넣지 않았다. `https://dungji-bbugguk.pages.dev` 확인 결과:
+
+- `/`·`/privacy`·`og-image.png`·`favicon.png`·`apple-touch-icon.png`·`robots.txt` 200, `http`는 `https`로 301. `x-robots-tag`와 robots 메타 없음. canonical·`og:url`·`og:image`는 운영 주소.
+- ego-browser(Chromium) 1440×900·390×844에서 가로 넘침·깨진 이미지·콘솔 오류·4xx 이상 응답 없음. 처리방침에 시행일과 인터뷰 항목이 보인다.
+- Hero 버튼(두 화면 크기)과 390×844의 고정·맨 아래 버튼은 "아직 신청을 받고 있지 않습니다" 안내를 보이고 Tally 요소를 만들지 않는다. `https://tally.so/r/kbYK5R`는 닫힌 양식 안내만 보이고 입력칸이 없다.
+- 운영 GA4(속성 569411154) 실시간 활성 사용자와 Amplitude(프로젝트 932589) 수집 수량이 도착했다. 방문 요청에 넣은 가짜 전화번호·메일은 GA4·Amplitude·Google Tag Manager 요청에 없었다. 운영에서는 `page_view`만 확인했다. 이 확인 방문은 운영 기록에 남아 있으며 공식 실험 시작 전이다.
+- Lighthouse 13.5.0 mobile 1회: 성능 85(목표 90 미달, LCP 3.7초), 접근성 100, 권장사항 100, SEO 100.
+- 신청을 닫은 동안에는 버튼을 눌러도 `cta_click`을 보내지 않는다(`SignupProvider`가 폼 ID가 없으면 바로 끝낸다).
+- 미검증: 실제 휴대폰, 실제 Safari·Firefox, 운영 주소의 카카오톡 공유 미리보기, 운영 시트 Apps Script, D25, D26.
+
 Phase 2 실패 시 영향/대안 승인 전 관련 구현 금지. 개인정보 검토는 Phase 2부터 병행. Phase 3 선택 전 Phase 4 금지. Phase 4–5는 선택한 스킬을 적용하며 Phase 5 전체 페이지를 승인받은 후 Emil Design으로 필요한 디테일을 개선한다. Phase 9에서 Web Design Guidelines 최종 검토 결과를 기록한다. Phase 9 완료 후 STEP5 홍보는 별도 확정. 공식 집계 도구와 KST 기간은 실험 시작 전 고정. STEP5 운영 UTM 승인과 공식 실험 시작은 별도 게이트이며 D27에서 시작하지 않는다. D27은 개인정보 차단 조건이 모두 해결된 뒤 정식 배포와 함께 실제 신청을 연다(2026-12-05 사용자 결정).
 
 나중에 할 일(2026-12-10 사용자 요청): 폴더 구조(folder structure) 문서 파일 추가.
