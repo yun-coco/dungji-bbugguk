@@ -19,7 +19,7 @@ export type SignupErrorType = 'script_load_failed' | 'script_load_timeout' | 'fo
 
 export type UtmKey = 'source' | 'medium' | 'campaign' | 'content'
 
-/** UTM 네 값. 허용 목록에 없으면 'unknown'이다. */
+/** UTM 네 값. 검증에 실패한 값은 'unknown'이다. */
 export type UtmValues = Record<UtmKey, string>
 
 export const UTM_KEYS: readonly UtmKey[] = ['source', 'medium', 'campaign', 'content']

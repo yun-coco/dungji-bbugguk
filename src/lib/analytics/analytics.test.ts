@@ -3,7 +3,7 @@ import { FIRST_TOUCH_STORAGE_KEY, loadFirstTouch } from './firstTouch'
 import { createTracker, type AnalyticsAdapter } from './tracker'
 import type { EventProperties } from './types'
 import { readFirstVisitChannel, readUtmFromSearch, unknownUtm } from './utm'
-import { betaUtmAllowlist, productionUtmAllowlist } from './utmAllowlist'
+import { betaUtmAllowlist } from './utmAllowlist'
 
 const props: EventProperties = {
   first_utm_source: 'unknown',
@@ -65,13 +65,47 @@ describe('UTM 허용 목록 (T06, T06.a)', () => {
     })
   })
 
-  it('운영 홍보 조합을 구분하고 미등록 소재는 unknown으로 둔다', () => {
-    expect(readUtmFromSearch(instagram, productionUtmAllowlist)).toEqual({
+  it('운영 홍보 조합을 구분한다', () => {
+    expect(readUtmFromSearch(instagram, null)).toEqual({
       source: 'instagram',
       medium: 'paid_social',
       campaign: 'prelaunch',
       content: 'unknown',
     })
+  })
+
+  it('운영에서는 새 출처와 소재를 보존하고 위험한 값만 개별 차단한다', () => {
+    expect(
+      readUtmFromSearch(
+        '?utm_source=new-channel&utm_medium=organic&utm_campaign=launch&utm_content=poster_02',
+        null,
+      ),
+    ).toEqual({
+      source: 'new-channel',
+      medium: 'organic',
+      campaign: 'launch',
+      content: 'poster_02',
+    })
+    expect(
+      readUtmFromSearch(
+        '?utm_source=hello%40example.com&utm_medium=organic&utm_campaign=launch&utm_content=010-1234-5678',
+        null,
+      ),
+    ).toEqual({ source: 'unknown', medium: 'organic', campaign: 'launch', content: 'unknown' })
+    expect(readUtmFromSearch(`?utm_source=${'a'.repeat(65)}`, null)).toEqual(unknownUtm)
+  })
+
+  it('운영 최초 유입은 재방문 때도 유지하며 조작된 저장값은 차단한다', () => {
+    const initial = readUtmFromSearch('?utm_source=new-channel&utm_content=poster_02', null)
+    const storage = memoryStorage()
+    expect(loadFirstTouch(initial, storage, null)).toEqual(initial)
+    expect(loadFirstTouch(readUtmFromSearch('?utm_source=other', null), storage, null)).toEqual(
+      initial,
+    )
+    const tampered = memoryStorage({
+      [FIRST_TOUCH_STORAGE_KEY]: JSON.stringify({ ...initial, content: 'hello@example.com' }),
+    })
+    expect(loadFirstTouch(initial, tampered, null)).toEqual(unknownUtm)
   })
 
   it.each([
@@ -82,46 +116,28 @@ describe('UTM 허용 목록 (T06, T06.a)', () => {
     ['everytime', 'community'],
   ])('운영 채널 %s / %s를 허용한다', (source, medium) => {
     expect(
-      readUtmFromSearch(
-        `?utm_source=${source}&utm_medium=${medium}&utm_campaign=prelaunch`,
-        productionUtmAllowlist,
-      ),
+      readUtmFromSearch(`?utm_source=${source}&utm_medium=${medium}&utm_campaign=prelaunch`, null),
     ).toEqual({ source, medium, campaign: 'prelaunch', content: 'unknown' })
   })
 
   it('검색 주소의 검색어는 버리고 검색엔진만 분류한다', () => {
-    expect(
-      readFirstVisitChannel('', 'https://www.google.com/search?q=private', productionUtmAllowlist),
-    ).toEqual({
+    expect(readFirstVisitChannel('', 'https://www.google.com/search?q=private', null)).toEqual({
       source: 'google',
       medium: 'organic_search',
       campaign: 'prelaunch',
       content: 'unknown',
     })
     expect(
-      readFirstVisitChannel(
-        '',
-        'https://m.search.naver.com/search.naver?query=private',
-        productionUtmAllowlist,
-      ).source,
+      readFirstVisitChannel('', 'https://m.search.naver.com/search.naver?query=private', null)
+        .source,
     ).toBe('naver')
     expect(
-      readFirstVisitChannel(
-        '',
-        'https://www.google.com.evil.test/search?q=private',
-        productionUtmAllowlist,
-      ),
+      readFirstVisitChannel('', 'https://www.google.com.evil.test/search?q=private', null),
     ).toEqual(unknownUtm)
-    expect(readFirstVisitChannel('', 'https://www.google.com/', productionUtmAllowlist)).toEqual(
-      unknownUtm,
-    )
+    expect(readFirstVisitChannel('', 'https://www.google.com/', null)).toEqual(unknownUtm)
     expect(
-      readFirstVisitChannel(
-        '?utm_source=invalid',
-        'https://www.google.com/search?q=private',
-        productionUtmAllowlist,
-      ),
-    ).toEqual(unknownUtm)
+      readFirstVisitChannel('?utm_source=invalid', 'https://www.google.com/search?q=private', null),
+    ).toEqual({ ...unknownUtm, source: 'invalid' })
   })
 })
 
