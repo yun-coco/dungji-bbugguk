@@ -15,7 +15,7 @@ const contactEmail = footerCopy.email
  * 시행일. 정식 배포일로 하며(2026-12-10 사용자 결정) D27 배포 때 'YYYY년 M월 D일'로 적는다.
  * 비어 있으면 '정식 배포일'로 보여 준다.
  */
-const effectiveDate: string | null = null
+const effectiveDate: string | null = '2026년 12월 13일'
 
 /**
  * 처리방침의 한 조항.
