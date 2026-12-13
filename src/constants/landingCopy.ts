@@ -103,8 +103,8 @@ export const exampleCopy = {
 } as const
 
 export const coverageCopy = {
-  title: ['신청이 많은 지역은 우선 출시해요'],
-  description: ['신청이 많은 지역부터 확대해 나갈게요.', '우리 학교가 없다면 알려주세요!'],
+  title: ['신청이 많은 대학부터 우선 출시해요'],
+  description: ['신청이 많은 대학/지역부터 확대해 나갈게요.', '우리 학교가 없다면 알려주세요!'],
   universities: [
     '감리교신학대학교',
     '강서대학교',
