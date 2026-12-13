@@ -14,6 +14,7 @@ export const heroCopy = {
     '빈자리가 있는지 일일이 문의하지 않아도,',
     '새로운 모집 소식을 알 수 있어요!',
   ],
+  releaseNotice: '12월 출시 예정',
   cta: '무료 출시 알림 신청하기',
   mockupCards: [
     { title: '뻐꾹기숙사 모집 공고 업로드', body: '둥지대학교 뻐꾹기숙사 모집 공고가 올라왔어요.' },
@@ -162,7 +163,7 @@ export const mainCampusNames: Partial<Record<string, string>> = {
 
 export const ctaCopy = {
   title: ['좋은 입주 기회,', '이제 놓치지 마세요!'],
-  description: ['둥지뻐꾹이 출시되면 가장 먼저 알려드릴게요.'],
+  description: ['둥지뻐꾹이 12월에 출시되면 가장 먼저 알려드릴게요.'],
 } as const
 
 export const footerCopy = {
