@@ -14,6 +14,7 @@ const HEADER = [
   '대학교',
   '대학교 이름',
   '현재 어떤 상황인가요?',
+  '연고 지역',
   '전화번호',
   '개인정보 수집 및 이용동의',
   '개인정보 수집 및 이용동의 (개인정보 수집 및 이용에 동의합니다. (필수))',
@@ -33,6 +34,7 @@ interface RawInput {
   university?: string
   other?: string
   status?: string
+  region?: string
   /** 가상 전화번호(국가번호 없는 010…) */
   phone?: string
   rawPhone?: string
@@ -60,6 +62,7 @@ function raw(input: RawInput): string[] {
     input.university ?? '경희대학교',
     input.other ?? '',
     input.status ?? '재학중',
+    input.region ?? '',
     phone,
     '개인정보 수집 및 이용에 동의합니다. (필수)',
     input.consent === false ? '' : 'TRUE',
@@ -220,6 +223,15 @@ describe('신청 정제 (T08, 데이터 fixture)', () => {
     ])
     expect(rows.alias).toMatchObject({ normalized_university: '경희대학교', needs_review: false })
     expect(rows.vague).toMatchObject({ normalized_university: '기타(외대)', needs_review: true })
+  })
+
+  it('연고 지역은 선택 항목이라 비어 있어도 유효하고, 적은 값은 그대로 옮긴다', () => {
+    const rows = clean([
+      raw({ id: 'none', kst: '2027-01-05 10:00:00' }),
+      raw({ id: 'typed', kst: '2027-01-05 10:00:00', region: '전남 순천시', phone: '01011110014' }),
+    ])
+    expect(rows.none).toMatchObject({ is_valid_response: true, home_region: '' })
+    expect(rows.typed).toMatchObject({ is_valid_response: true, home_region: '전남 순천시' })
   })
 
   it('UTM이 비어 있으면 unknown이다', () => {
