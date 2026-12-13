@@ -11,7 +11,7 @@
 | T05 | FR04/09     | 실제 Tally 필수값/형식/기타/동의/Sheets 매핑/모바일 키보드                              |
 | T06 | FR06        | first touch 유지, unknown, CTA 위치, hidden fields                                      |
 | T07 | FR07        | dual SDK, 실패 격리, page_view 중복 방지, 동일 callback 1회, 정상 두 제출 2회, PII 금지 |
-| T08 | FR10        | 유효성/중복/대학 alias/학적 및 채널 최초값                                              |
+| T08 | FR10        | 유효성/중복/대학 alias/학적 및 채널 최초값, 연고 지역(선택)은 비어도 유효               |
 | T09 | FR11/12     | 실제 API 권한/기간 고유/group by/KST/cutoff/실패 보존/분모0                             |
 | T10 | FR08/NFR05  | 법적 검토, 실제 네트워크 PII 점검, 비밀키/접근/삭제 정책                                |
 | T11 | FR13        | 초기 HTML metadata, 공유 preview, robots                                                |
