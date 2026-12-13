@@ -54,7 +54,7 @@ jobs:
             runE2e=false
             while IFS= read -r file; do
               case "$file" in
-                docs/* | apps-script/* | *.md) ;;
+                docs/* | apps-script/* | *.md | .github/*) ;;
                 *) runE2e=true ;;
               esac
             done <<< "$files"
