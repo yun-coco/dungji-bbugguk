@@ -54,7 +54,7 @@ function Recipient({ name, rows }: { name: string; rows: readonly [string, React
 
 /** 신청서와 함께 국외로 옮겨지는 항목 */
 const signupItems =
-  '대학교, 대학교 이름(기타 선택 시), 현재 상황(학적), 전화번호, 동의 여부, 만 14세 이상 확인 여부, 유입 경로(UTM), 누른 신청 버튼 위치, 제출 식별값·제출 시각'
+  '대학교, 대학교 이름(기타 선택 시), 현재 상황(학적), 전화번호, 인터뷰 참여 의향(선택 시), 동의 여부, 만 14세 이상 확인 여부, 유입 경로(UTM), 누른 신청 버튼 위치, 제출 식별값·제출 시각'
 
 /** /privacy 페이지: 둥지뻐꾹 출시 알림 신청의 개인정보 처리방침 */
 export function PrivacyPage() {
@@ -75,6 +75,7 @@ export function PrivacyPage() {
             <Article title="1. 처리 목적">
               <ul className="list-disc space-y-1 pl-5">
                 <li>전화번호: 서비스 출시 소식 안내, 같은 사람의 중복 신청 확인</li>
+                <li>전화번호(인터뷰 참여를 원한 경우): 인터뷰 일정 안내와 기프티콘 발송</li>
                 <li>대학교, 현재 상황, 유입 경로, 신청 버튼 위치: 학교별 수요와 홍보 효과 분석</li>
                 <li>방문·이용 기록: 랜딩 페이지 방문자 수와 신청 전환율 분석</li>
               </ul>
@@ -88,6 +89,7 @@ export function PrivacyPage() {
                   여부, 만 14세 이상 확인 여부
                 </li>
                 <li>기타 대학을 고른 경우: 대학교 이름</li>
+                <li>선택: 인터뷰 참여 의향</li>
               </ul>
               <p className="font-bold">신청 시 자동으로 함께 저장되는 항목</p>
               <ul className="list-disc space-y-1 pl-5">
