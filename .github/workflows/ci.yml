@@ -14,51 +14,176 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 후보 1: 브라우저 캐시
   verify:
     name: Verify
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout
+      - &checkout
+        name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup pnpm (package.json packageManager 버전 사용)
+      - &setupPnpm
+        name: Setup pnpm (package.json packageManager 버전 사용)
         uses: pnpm/action-setup@v6
 
-      - name: Setup Node (.nvmrc 버전 사용)
+      - &setupNode
+        name: Setup Node (.nvmrc 버전 사용)
         uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
 
-      - name: Install dependencies
+      - &installDependencies
+        name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck
+      - &typecheck
+        name: Typecheck
         run: pnpm typecheck
 
-      - name: Lint
+      - &lint
+        name: Lint
         run: pnpm lint
 
-      - name: Format check
+      - &formatCheck
+        name: Format check
         run: pnpm format:check
 
-      - name: Unit test
+      - &unitTest
+        name: Unit test
         run: pnpm test
 
+      - &cacheKey
+        name: Read Playwright cache key
+        id: playwright
+        run: echo "key=playwright-${ImageOS}-$(pnpm exec playwright --version | awk '{print $2}')-chromium-webkit" >> "$GITHUB_OUTPUT"
+
+      - &browserCache
+        name: Cache Playwright browsers
+        id: browser-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.playwright.outputs.key }}
+
       - name: Install Playwright browsers
+        if: ${{ steps.browser-cache.outputs.cache-hit != 'true' }}
         run: pnpm exec playwright install --with-deps chromium webkit
 
-      - name: E2E test
+      - name: Install Playwright system dependencies
+        if: ${{ steps.browser-cache.outputs.cache-hit == 'true' }}
+        run: pnpm exec playwright install-deps chromium webkit
+
+      - &e2eTest
+        name: E2E test
         run: pnpm test:e2e
 
-      - name: Upload Playwright report
+      - &uploadReport
+        name: Upload Playwright report
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ github.job }}
           path: playwright-report
           retention-days: 7
 
-      - name: Build
+      - &build
+        name: Build
         run: pnpm build
+
+  # 아래 exp-* 작업은 시간 비교용이며 측정 후 지운다.
+  exp-baseline:
+    name: Exp baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *setupPnpm
+      - *setupNode
+      - *installDependencies
+      - *typecheck
+      - *lint
+      - *formatCheck
+      - *unitTest
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium webkit
+      - *e2eTest
+      - *uploadReport
+      - *build
+
+  exp-container:
+    name: Exp container
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
+    steps:
+      - *checkout
+      - *setupPnpm
+      - *setupNode
+      - *installDependencies
+      - *typecheck
+      - *lint
+      - *formatCheck
+      - *unitTest
+      - *e2eTest
+      - *uploadReport
+      - *build
+
+  exp-parallel:
+    name: Exp parallel
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *setupPnpm
+      - *setupNode
+      - *installDependencies
+      - name: Install Playwright browsers
+        id: playwright-install
+        background: true
+        run: pnpm exec playwright install --with-deps chromium webkit
+      - *typecheck
+      - *lint
+      - *formatCheck
+      - *unitTest
+      - &waitInstall
+        name: Wait for Playwright install
+        wait: playwright-install
+      - *e2eTest
+      - *uploadReport
+      - *build
+
+  exp-cache-parallel:
+    name: Exp cache parallel
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *setupPnpm
+      - *setupNode
+      - *installDependencies
+      - *cacheKey
+      - *browserCache
+      - name: Install Playwright browsers
+        id: playwright-install
+        background: true
+        env:
+          CACHE_HIT: ${{ steps.browser-cache.outputs.cache-hit }}
+        run: |
+          if [ "$CACHE_HIT" = "true" ]; then
+            pnpm exec playwright install-deps chromium webkit
+          else
+            pnpm exec playwright install --with-deps chromium webkit
+          fi
+      - *typecheck
+      - *lint
+      - *formatCheck
+      - *unitTest
+      - *waitInstall
+      - *e2eTest
+      - *uploadReport
+      - *build
