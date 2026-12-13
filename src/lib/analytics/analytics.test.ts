@@ -74,7 +74,7 @@ describe('UTM 허용 목록 (T06, T06.a)', () => {
     })
   })
 
-  it('운영에서는 새 출처와 소재를 보존하고 위험한 값만 개별 차단한다', () => {
+  it('운영에서는 출처와 소재를 값의 형식이나 길이와 관계없이 보존한다', () => {
     expect(
       readUtmFromSearch(
         '?utm_source=new-channel&utm_medium=organic&utm_campaign=launch&utm_content=poster_02',
@@ -91,21 +91,27 @@ describe('UTM 허용 목록 (T06, T06.a)', () => {
         '?utm_source=hello%40example.com&utm_medium=organic&utm_campaign=launch&utm_content=010-1234-5678',
         null,
       ),
-    ).toEqual({ source: 'unknown', medium: 'organic', campaign: 'launch', content: 'unknown' })
-    expect(readUtmFromSearch(`?utm_source=${'a'.repeat(65)}`, null)).toEqual(unknownUtm)
+    ).toEqual({
+      source: 'hello@example.com',
+      medium: 'organic',
+      campaign: 'launch',
+      content: '010-1234-5678',
+    })
+    expect(readUtmFromSearch(`?utm_source=${'a'.repeat(65)}`, null).source).toBe('a'.repeat(65))
+    expect(readUtmFromSearch('?utm_source=', null).source).toBe('')
   })
 
-  it('운영 최초 유입은 재방문 때도 유지하며 조작된 저장값은 차단한다', () => {
+  it('운영 최초 유입은 입력값 그대로 저장하고 재방문 때도 유지한다', () => {
     const initial = readUtmFromSearch('?utm_source=new-channel&utm_content=poster_02', null)
     const storage = memoryStorage()
     expect(loadFirstTouch(initial, storage, null)).toEqual(initial)
     expect(loadFirstTouch(readUtmFromSearch('?utm_source=other', null), storage, null)).toEqual(
       initial,
     )
-    const tampered = memoryStorage({
+    const existing = memoryStorage({
       [FIRST_TOUCH_STORAGE_KEY]: JSON.stringify({ ...initial, content: 'hello@example.com' }),
     })
-    expect(loadFirstTouch(initial, tampered, null)).toEqual(unknownUtm)
+    expect(loadFirstTouch(initial, existing, null).content).toBe('hello@example.com')
   })
 
   it.each([

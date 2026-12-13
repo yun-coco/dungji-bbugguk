@@ -3,7 +3,7 @@
  * 코드 로직과 분리해 두고, 바꿀 때는 이 파일의 변경 이력(git)과 아래 적용 기록을 남긴다.
  *
  * - beta: 로컬·Preview용 가상 조합. TECH_SPEC의 채널 후보와 content 예시를 그대로 쓴다.
- * - production: 허용 목록 대신 각 값을 형식 검사한다.
+ * - production: 허용 목록 없이 전달된 UTM 값을 그대로 사용한다.
  *
  * 적용 기록
  * - 2026-12-10 D19: beta 가상 조합 추가, production은 STEP5 승인 전이라 비움

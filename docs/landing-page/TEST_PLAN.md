@@ -42,7 +42,7 @@ Task: AC 충족, 관련 테스트/type/lint, TASKS 상태 갱신. Phase: PR/CI/p
 | ID | 추가 검증 및 기대 결과 |
 | --- | --- |
 | T05 | 활성화 전 운영 폼 직접 링크도 수집 불가, 종료 후 재신청 정상 저장 |
-| T06 | 운영 신규 UTM 보존, 이메일·전화번호 형태 및 과도한 길이의 해당 값만 unknown; 차단 원문 미전송 |
+| T06 | 운영 UTM에 입력한 값이 형식·길이와 관계없이 보존되는지 확인. 개인정보 형태는 가상 값으로만 시험 |
 | T07 | 자동 수집 URL/referrer 포함 네트워크 검사, PII 없음 |
 | T08 | 시작 시각 포함/종료 시각 제외; 기간 외 동일 번호가 실험 최초값에 영향 없음; 출시 대상에는 포함; 기타 대학 수식 입력이 실행되지 않음 |
 | T09 | 종료 후 KPI 불변, 동일 cutoff만 계산, API 실패 snapshot 유지, 지연 데이터 재조회, 최종 익명 snapshot 보존 |
@@ -53,7 +53,7 @@ Task: AC 충족, 관련 테스트/type/lint, TASKS 상태 갱신. Phase: PR/CI/p
 
 | 케이스 | 요구사항 | 방법 및 통과 조건 |
 | --- | --- | --- |
-| T06.a | FR06 NFR05 | 테스트 허용 목록과 운영 값별 형식 검사 분리, 신규 정상 값 보존·이메일/전화번호 형태 및 긴 값 차단, 첫 unknown 유지, 홍보 링크 및 hidden 값 확인 |
+| T06.a | FR06 NFR05 | 테스트 허용 목록과 운영 원본 값 보존 분리, 임의·긴 가상 값 보존, 첫 unknown 유지, 홍보 링크 및 hidden 값 확인 |
 | T07.a | FR07 NFR04 | 초기화 지연 중 page_view→CTA→submit, SDK buffering 순서 및 각 1회 전송 확인; 한 SDK 실패에도 다른 SDK와 신청 정상; StrictMode 중복 없음 |
 | T07.b | FR07 NFR05 | 실제 네트워크 URL/referrer/자동 속성 검사, 원문 UTM 및 PII 없음, 정상 재신청 2회·중복 callback 1회 |
 | T09.a | FR11 FR12 NFR08 | 무료 Amplitude 실제 API 인증·기간 고유·총수·그룹·KST 검증, UI/API 비교 및 한도 기록 |

@@ -13,7 +13,7 @@ import { betaUtmAllowlist } from './utmAllowlist'
 
 export type { SignupErrorType } from './types'
 
-/** main 브랜치 빌드는 운영 값별 형식 검사를 쓴다(vite.config의 __UTM_ALLOWLIST__). */
+/** main 브랜치 빌드는 운영 UTM 원본 값을 사용한다(vite.config의 __UTM_ALLOWLIST__). */
 const allowlist = __UTM_ALLOWLIST__ === 'production' ? null : betaUtmAllowlist
 
 const keys = {
@@ -54,7 +54,7 @@ export function getFirstTouchProperties(): FirstTouchProperties {
 /**
  * UTM을 읽은 뒤 주소창의 query를 지운다(새로고침 없이 기록만 바꾼다).
  * Tally 팝업 스크립트는 열 때마다 랜딩 주소의 query 전체를 폼 주소에 붙이고 끄는 옵션이 없어서(2026-12-10 확인),
- * 그대로 두면 검사 전 원문(전화번호 등)이 Tally로 간다. GA4 주소는 지우기 전에 안전한 값으로 정해 둔다.
+ * 그대로 두면 UTM 외 원문 query가 Tally로 간다. UTM 값은 사용자 결정에 따라 그대로 전달한다.
  */
 function removeQueryFromAddress(): void {
   if (!window.location.search) return

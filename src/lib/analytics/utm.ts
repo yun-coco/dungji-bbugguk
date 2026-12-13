@@ -11,18 +11,11 @@ export const unknownUtm: UtmValues = {
   content: UNKNOWN,
 }
 
-/** 운영 UTM은 각 값을 독립적으로 검사한다. 허용 형식 외 값과 전화번호 형태는 저장하지 않는다. */
-function safeUtmValue(value: string | null | undefined): string {
-  if (!value || !/^[A-Za-z0-9_.-]{1,64}$/.test(value)) return UNKNOWN
-  if ((value.match(/\d/g) ?? []).length >= 9) return UNKNOWN
-  return value
-}
-
 /**
- * 운영은 값별 형식을 검사하고, 테스트 환경은 가상 허용 목록을 쓴다.
- * 차단한 값은 unknown으로 바꾸며 다른 정상 값은 보존한다.
+ * 운영은 전달된 값을 그대로 보존하고 없는 항목만 unknown으로 둔다.
+ * 테스트 환경은 가상 허용 목록을 쓴다.
  * @param raw 주소나 저장소에서 읽은 값(없으면 null)
- * @param allowlist 테스트 허용 조합. null이면 운영 형식 검사
+ * @param allowlist 테스트 허용 조합. null이면 운영 원본 값 사용
  */
 export function resolveUtmValues(
   raw: Partial<Record<UtmKey, string | null>>,
@@ -30,10 +23,10 @@ export function resolveUtmValues(
 ): UtmValues {
   if (allowlist === null) {
     return {
-      source: safeUtmValue(raw.source),
-      medium: safeUtmValue(raw.medium),
-      campaign: safeUtmValue(raw.campaign),
-      content: safeUtmValue(raw.content),
+      source: raw.source ?? UNKNOWN,
+      medium: raw.medium ?? UNKNOWN,
+      campaign: raw.campaign ?? UNKNOWN,
+      content: raw.content ?? UNKNOWN,
     }
   }
   const channel = allowlist.find(
