@@ -13,7 +13,7 @@
 | 개인정보 수집 및 이용 동의, 만 14세 이상 확인 | 응답자 체크 | Tally → Sheets | 동의·나이 확인 기록 |
 | first_utm_source/medium/campaign/content, cta_source | 랜딩 hidden field | Tally → Sheets | 유입 분석 |
 | Submission ID, Respondent ID, 제출 시각(UTC) | Tally 자동 | Tally → Sheets | 제출 식별, 중복 판정 |
-| 익명 SDK ID, 이벤트, 페이지 주소(허용된 UTM만), referrer 출처 | GA4/Amplitude | 각 서비스 | 방문·퍼널 분석 |
+| 익명 SDK ID, 이벤트, 페이지 주소(운영 UTM 값 포함), referrer 출처 | GA4/Amplitude | 각 서비스 | 방문·퍼널 분석 |
 
 - 전화번호는 국제 형식으로 받아 시트에 `821012345678`처럼 숫자로 저장된다. 정규화는 TECH_SPEC의 Sheets 방어적 정규화를 따른다.
 - Respondent ID는 같은 브라우저의 제출에 같은 값이 붙는다(PoC에서 같은 브라우저 9건이 동일 값). 가명 식별자로 취급한다.
@@ -60,7 +60,7 @@
 
 ## 브라우저 저장
 
-- 랜딩: First Touch UTM만 Local Storage에 저장한다(TECH_SPEC). 전화번호·폼 응답은 저장하지 않는다.
+- 랜딩: First Touch UTM만 Local Storage에 저장한다(TECH_SPEC). 폼 응답은 저장하지 않는다. 2026-12-13 사용자 결정으로 운영 UTM 값은 필터 없이 보존하므로 UTM에 전화번호 등 개인정보가 입력되면 해당 값도 저장·전송될 수 있다.
 - Tally "Save answers for later"는 기본으로 켜져 있고, 켜져 있으면 제출 전 답(전화번호 포함)이 응답자 브라우저의 tally.so 저장소(`FORM_DATA_<formId>`)에 남는다. 운영 폼에서도 끈다(사용자 결정). 테스트 폼에서 끈 뒤 전화번호를 입력해 보니 `FORM_DATA_*` 키가 생기지 않고 세션 ID(`FORM_SESSION_*`, 36자)만 남았다(2026-11-30 확인).
 
 ## 분석 도구 (D06, 2026-12-02 beta 프로젝트·가상 데이터)
