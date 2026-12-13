@@ -8,7 +8,7 @@ export const serviceName = '둥지뻐꾹'
 
 export const heroCopy = {
   eyebrow: '대학생을 위한 주거 정보 서비스',
-  title: ['기숙사, 쉐어하우스', '모집 소식 놓치지 마세요.'],
+  title: ['기숙사, 지역학사, 쉐어하우스', '모집 소식 놓치지 마세요.'],
   description: [
     '매일 홈페이지를 확인하지 않아도,',
     '빈자리가 있는지 일일이 문의하지 않아도,',
