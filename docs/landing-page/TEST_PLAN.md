@@ -42,7 +42,7 @@ Task: AC 충족, 관련 테스트/type/lint, TASKS 상태 갱신. Phase: PR/CI/p
 | ID | 추가 검증 및 기대 결과 |
 | --- | --- |
 | T05 | 활성화 전 운영 폼 직접 링크도 수집 불가, 종료 후 재신청 정상 저장 |
-| T06 | 미등록 UTM, 전화번호 포함 query, 과도한 길이 → unknown; 원문 미전송 |
+| T06 | 운영 UTM에 입력한 값이 형식·길이와 관계없이 보존되는지 확인. 개인정보 형태는 가상 값으로만 시험 |
 | T07 | 자동 수집 URL/referrer 포함 네트워크 검사, PII 없음 |
 | T08 | 시작 시각 포함/종료 시각 제외; 기간 외 동일 번호가 실험 최초값에 영향 없음; 출시 대상에는 포함; 기타 대학 수식 입력이 실행되지 않음 |
 | T09 | 종료 후 KPI 불변, 동일 cutoff만 계산, API 실패 snapshot 유지, 지연 데이터 재조회, 최종 익명 snapshot 보존 |
@@ -53,14 +53,14 @@ Task: AC 충족, 관련 테스트/type/lint, TASKS 상태 갱신. Phase: PR/CI/p
 
 | 케이스 | 요구사항 | 방법 및 통과 조건 |
 | --- | --- | --- |
-| T06.a | FR06 NFR05 | 테스트/운영 allowlist 분리, 미등록·민감·긴 값 unknown, 첫 unknown 유지, STEP5 링크 대조 및 hidden 값 확인 |
+| T06.a | FR06 NFR05 | 테스트 허용 목록과 운영 원본 값 보존 분리, 임의·긴 가상 값 보존, 첫 unknown 유지, 홍보 링크 및 hidden 값 확인 |
 | T07.a | FR07 NFR04 | 초기화 지연 중 page_view→CTA→submit, SDK buffering 순서 및 각 1회 전송 확인; 한 SDK 실패에도 다른 SDK와 신청 정상; StrictMode 중복 없음 |
 | T07.b | FR07 NFR05 | 실제 네트워크 URL/referrer/자동 속성 검사, 원문 UTM 및 PII 없음, 정상 재신청 2회·중복 callback 1회 |
 | T09.a | FR11 FR12 NFR08 | 무료 Amplitude 실제 API 인증·기간 고유·총수·그룹·KST 검증, UI/API 비교 및 한도 기록 |
 | T09.b | FR06 FR11 FR12 NFR08 | GA4 custom dimensions 등록 후 실제 조회, Reporting Identity/시간대 고정, page_view 필터, thresholding 등 응답 제한 확인 및 UI 비교 |
 | T09.c | FR11 FR12 | 동일 cutoff, prefix 고유, API 실패 시 이전 전체 snapshot, 지연 재조회, 종료 후 제외, 분모0 공란, 익명 확정값 불변 |
 | T10.a | FR08 FR10 NFR05 | 서로 다른 날짜 동일 번호 재신청, 이전 레코드 기한 불변, 출시/포기 조건 우선, 원본·복제본 삭제 확인, 확정 전 삭제 영향 및 확정 후 익명 집계 불변 |
-| T05.a | FR04 FR05 FR09 NFR04 NFR05 | 승인된 질문 유형·순서 및 제출 카피, 실제 무료 폼 형식/재신청/콜백/hidden/직접 링크/Sheets 텍스트 안전성 및 선행 0 검증 |
+| T05.a | FR04 FR05 FR09 NFR04 NFR05 | 승인된 질문 유형·순서 및 제출 카피, 실제 무료 폼 형식/재신청/콜백/hidden/직접 링크/Sheets 텍스트 안전성 및 전화번호 정제 결과 검증 |
 | T14.a | NFR07 NFR08 | CI 전 명령 및 무료 한도 확인, 배포(실제 신청 활성화)와 공식 실험 시작 분리, 개인정보 차단 조건 해결 전 수집 차단, 실험 시작 전 신청은 공식 집계 제외 |
 
 T07.a의 buffering 실패 시 승인된 대안 구현 후 재시험. T09.a/b는 각각 실제 계정 검증 결과와 제한을 기록하고 공식 도구 선택 근거를 남긴다. 보조 보고 대안은 승인 필요, 핵심 집계·PII·법적 문제는 차단. 실제 계정 없이 통과 처리 금지. 각 Task AC는 해당 테스트의 실행 결과 또는 문서/승인 증거와 연결한다. 미실행은 미검증으로 기록한다.

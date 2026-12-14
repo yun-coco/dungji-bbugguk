@@ -51,6 +51,8 @@ cta_source hero/sticky/bottom. error_type은 사전 정의된 안전한 enum, �
 
 First Touch: URL utm_source/medium/campaign/content, lowercase snake_case, campaign prelaunch. 최초 방문값(없으면 unknown) Local Storage에 고정, 재방문 덮어쓰기 금지. first_utm_source/medium/campaign/content를 Tally hidden fields와 Amplitude/GA4 공통 이벤트에 전달(필요한 GA4 custom dimensions 검증). GA4 기본 attribution은 별도. 저장소 삭제/브라우저 변경 한계. 채널 후보 instagram/paid_social, instagram/organic_social, everytime/community, naver_blog/organic_content, naver_cafe/community, kakao/messenger. content khu_post_01, yonsei_post_01, ad_image_a/b 예시; STEP5에서 확정. 홍보 채널은 대학 소속이 아님.
 
+2026-12-13 운영 채널 결정: 인스타그램 유료 광고·프로필, 당근 유료 광고·게시물, 네이버 블로그, 에브리타임, 네이버·구글 검색을 구분한다. 홍보 링크의 source/medium/campaign/content는 운영자가 정하며, 값의 형식·길이에 관계없이 전달된 그대로 보존한다. UTM이 없는 방문의 검색 유입은 브라우저가 전달한 referrer가 허용된 네이버·구글 검색 주소일 때만 고정된 채널명으로 분류하며, 원본 검색 주소·검색어는 채널 값에 저장하지 않는다. 브라우저가 출처만 전달하거나 referrer를 감추면 검색 유입도 unknown일 수 있다. UTM이 하나라도 있으면 전달된 값을 그대로 쓰며 referrer로 보정하지 않는다.
+
 ## Sheets FR09--12
 
 둥지뻐꾹_사전신청_실험, 비공개 운영자만 접근, 테스트 별도. Tally native integration 자동 append. 실제 헤더 매핑 검증.
@@ -84,7 +86,7 @@ Tally Free validation/hidden fields/popup callback/reopen/Sheets/모바일, Ampl
 
 ## 외부 입력 및 개인정보 방어 (NFR05)
 
-UTM은 STEP5에서 승인한 값/조합 allowlist로 제한하고 미등록·과도한 길이·민감 정보 포함 값은 unknown 처리한다. 원문 URL/query/referrer 및 자동 SDK 속성에 개인정보가 남지 않도록 실제 네트워크를 검사한다. 기타 대학명 등 자유 입력은 Sheets에 수식이 아닌 텍스트로 저장되어야 한다. Tally native 연동의 formula injection 방어를 가상 입력으로 확인하고, 실패하면 안전한 저장 방식 승인 전 수집 차단. 원본 시트의 전화번호 선행 0 보존 및 접근 권한도 확인한다. 삭제 절차는 Tally/Sheets/복제본과 백업·연동 로그의 실제 보존 범위를 확인하고 테스트한다. 브라우저 저장소에는 전화번호/폼 응답 금지. 개인정보 관련 법적 판단은 별도 검증 전 확정하지 않는다.
+2026-12-13 사용자 결정: 운영 UTM은 형식·길이·개인정보 패턴 검사 없이 전달된 값을 보존하고 값이 없는 항목만 unknown으로 처리한다. 따라서 UTM에 개인정보가 들어가면 분석 도구와 Tally로 전달될 수 있다. 원문 URL/query/referrer 및 자동 SDK 속성에 개인정보가 남지 않도록 실제 네트워크를 검사한다. 기타 대학명 등 자유 입력은 Sheets에 수식이 아닌 텍스트로 저장되어야 한다. Tally native 연동의 formula injection 방어를 가상 입력으로 확인하고, 실패하면 안전한 저장 방식 승인 전 수집 차단. 전화번호는 정제 결과가 정확한 010 형식인지 확인하고 시트 접근 권한도 확인한다. 원본 시트의 선행 0 보존은 요구하지 않는다(2026-12-13 사용자 결정). 삭제 절차는 Tally/Sheets/복제본과 백업·연동 로그의 실제 보존 범위를 확인하고 테스트한다. 브라우저 저장소에는 전화번호/폼 응답 금지. 개인정보 관련 법적 판단은 별도 검증 전 확정하지 않는다.
 
 ## v1.2 구현 세부 계약
 
@@ -95,7 +97,7 @@ First Touch 검증과 법적 수집 조건 확인 후 SDK를 초기화한다. �
 Amplitude 무료 프로젝트에서 실제 Dashboard REST API 인증, 기간 전체 고유 사용자, 이벤트 총수/고유 수, first_utm 그룹, 날짜 경계 및 제한을 가상 이벤트로 검증한다. GA4 대안도 실제 Data API로 검증한다. GA4 이벤트 범위 custom dimensions 4개(first_utm_source/medium/campaign/content) 및 필요한 cta_source를 사전 등록하고 데이터 반영을 기다린다. Reporting Identity와 시간대 설정을 기록하고 실험 기간 고정한다. totalUsers를 page_view 및 랜딩 경로로 필터링하고 전체 기간 고유 수를 조회한다. 이벤트별 지표는 해당 이벤트 필터로 별도 조회한다. custom dimension의 scope/호환성, thresholding, sampling, cardinality, (other), pagination, quota 및 누락 여부를 응답과 UI에서 확인한다. 동일 설정·기간·필터로 UI/API를 비교하고 차이는 설명한다. GA4 기본 마케팅 attribution과 실험 First Touch는 분리한다. GA4가 공식 분모가 되면 공식 채널/행동 집계도 동일 도구 기준으로 산출하고 Amplitude 순차 퍼널은 별도 표시한다. 두 도구 모두 핵심 집계 검증 실패 시 실험 시작 차단; 보조 지표 수동 대체는 승인 필요. 무료 권한 및 API 응답은 아직 미검증이다.
 
 ### UTM 설정 및 운영 인계 (FR06, NFR05)
-허용 조합을 코드 로직과 분리한 버전 관리 가능한 설정으로 관리한다. 개발/preview는 가상 설정, STEP5 승인 후 production 설정을 배포한다. 운영 설정은 개인정보 없는 source/medium/campaign/content 조합만 포함하며 실험 시작 전 실제 홍보 링크와 대조한다. 미등록·길이 초과·민감 입력은 unknown으로 처리하고 원문을 SDK/Tally/로그에 전달하지 않는다. 최초 방문의 검증된 값만 저장하며 unknown도 재방문으로 덮어쓰지 않는다. 설정 변경 이력과 적용 시각을 기록한다. 자동 URL/referrer 수집은 초기화 전에 안전하게 설정하고 실제 네트워크로 검증한다. 설정 미확정 또는 PII 유출 시 수집 차단.
+개발/preview는 가상 허용 목록을 쓰고 운영은 UTM 값을 검사하거나 변형하지 않는다. UTM에 개인정보를 넣으면 분석 도구와 Tally에 그대로 전송되므로 홍보 링크에는 개인정보를 넣지 않는다. 최초 방문의 검증된 값만 저장하며 unknown도 재방문으로 덮어쓰지 않는다. 설정 변경 이력과 적용 시각을 기록한다. 자동 URL/referrer 수집은 초기화 전에 안전하게 설정하고 실제 네트워크로 검증한다. 설정 미확정 또는 PII 유출 시 수집 차단.
 
 ### 삭제 및 집계 보존 (FR08/10/12, NFR05)
 레코드별 submitted_at 및 삭제 예정 시각을 제한 접근 저장소에서 관리한다. 월 단위 기한 계산과 시간대, 출시 안내 시각, 사업 포기 시각을 기록하고 먼저 도래한 조건을 적용한다. 운영자가 수동으로 삭제하며, 삭제 작업은 원본·정제 시트·Tally·복제본 및 실제 접근 가능한 백업/로그에 적용하고 잔존 범위와 법적 처리 방안을 확인한다. 재신청으로 이전 레코드 기한을 갱신하지 않는다. 삭제 후 남은 유효 레코드만 출시 대상에 포함하며 발송 중복 방지는 실제 출시 단계에서 별도 검증한다. 최종 확정 전 삭제가 발생하면 집계 영향과 판정 가능성을 검토하고 정합성 불명 시 보류한다. 삭제를 늦춰 집계를 맞추지 않는다. 확정 후에는 개인 식별자·전화번호 해시·행 단위 자료 없는 익명 집계만 보존하고 공식 결과를 고정한다. 소수 집계의 재식별 위험 및 보존 범위는 법적 검토에서 확인한다.

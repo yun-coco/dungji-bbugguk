@@ -3,10 +3,11 @@
  * 코드 로직과 분리해 두고, 바꿀 때는 이 파일의 변경 이력(git)과 아래 적용 기록을 남긴다.
  *
  * - beta: 로컬·Preview용 가상 조합. TECH_SPEC의 채널 후보와 content 예시를 그대로 쓴다.
- * - production: STEP5에서 승인한 실제 홍보 조합만 넣는다. 승인 전에는 비워 두어 모든 값이 unknown이 된다.
+ * - production: 허용 목록 없이 전달된 UTM 값을 그대로 사용한다.
  *
  * 적용 기록
  * - 2026-12-10 D19: beta 가상 조합 추가, production은 STEP5 승인 전이라 비움
+ * - 2026-12-13: 운영 채널 및 검색엔진 조합 추가(배포 전)
  */
 
 /** 한 채널(source·medium·campaign)과 그 채널에서 쓰는 content 값들 */
@@ -33,6 +34,3 @@ export const betaUtmAllowlist: readonly UtmChannel[] = [
   { source: 'naver_cafe', medium: 'community', campaign: 'prelaunch', contents: betaContents },
   { source: 'kakao', medium: 'messenger', campaign: 'prelaunch', contents: betaContents },
 ]
-
-/** 운영(main 빌드)용 조합. STEP5 승인 후 채운다. */
-export const productionUtmAllowlist: readonly UtmChannel[] = []
