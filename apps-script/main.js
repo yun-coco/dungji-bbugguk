@@ -11,6 +11,7 @@ var SHEET_NAMES = {
   metrics: 'analytics_metrics',
   adSpend: 'ad_spend',
   dashboard: 'dashboard',
+  finalResults: 'final_experiment_results',
 }
 var AMPLITUDE_SEGMENTATION_URL = 'https://amplitude.com/api/2/events/segmentation'
 
@@ -20,6 +21,7 @@ function onOpen() {
     .createMenu('둥지뻐꾹')
     .addItem('전체 새로고침', 'refreshAll')
     .addItem('신청 정제만 새로고침', 'refreshSignupsAndDashboard')
+    .addItem('검토한 익명 실험 KPI 확정', 'finalizeExperimentResults')
     .addSeparator()
     .addItem('처음 설치: 탭·자동 실행 만들기', 'setupSheets')
     .addToUi()
@@ -188,7 +190,29 @@ function refreshDashboard() {
       lastError: properties.getProperty('METRICS_LAST_ERROR') || '',
     },
   )
-  writeTable(getOrCreateSheet(SHEET_NAMES.dashboard), rows, false)
+  var dashboard = getOrCreateSheet(SHEET_NAMES.dashboard)
+  var cutoffIndex = rows.findIndex(function (row) {
+    return row[0] === '기준 시각(KST, 미포함)'
+  })
+  if (cutoffIndex >= 0) dashboard.getRange(cutoffIndex + 1, 2).setNumberFormat('@')
+  writeTable(dashboard, rows, false)
+}
+
+/** 검토한 종료 시점의 KPI만 값으로 보존한다. 자동 갱신은 이 탭에 쓰지 않는다. */
+function finalizeExperimentResults() {
+  withLock(function () {
+    var spreadsheet = SpreadsheetApp.getActiveSpreadsheet()
+    var existing = spreadsheet.getSheetByName(SHEET_NAMES.finalResults)
+    if (existing && existing.getLastRow() > 0) throw new Error('이미 확정한 실험 KPI가 있습니다')
+
+    var config = readConfig()
+    var dashboard = spreadsheet.getSheetByName(SHEET_NAMES.dashboard)
+    if (!dashboard) throw new Error('검토할 대시보드가 없습니다')
+
+    var rows = buildFinalExperimentResults(dashboard.getDataRange().getValues(), config, Date.now())
+    var destination = existing || spreadsheet.insertSheet(SHEET_NAMES.finalResults)
+    destination.getRange(1, 1, rows.length, rows[0].length).setValues(rows)
+  })
 }
 
 /** 동시에 두 번 돌지 않게 잠그고 실행한다. */

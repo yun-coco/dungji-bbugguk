@@ -1,6 +1,6 @@
 # 개발 태스크 v1.2
 
-모두 TODO. [PRD](PRD.md) 요구사항 및 [TEST_PLAN](TEST_PLAN.md) 검증 ID 참조. 각 Phase는 이전 Phase 승인 후 시작한다. 작업 범위와 AC 외 공통 완료 기준은 TEST_PLAN, 작업 규칙은 [AGENTS](../../AGENTS.md)를 따른다.
+[PRD](PRD.md) 요구사항 및 [TEST_PLAN](TEST_PLAN.md) 검증 ID 참조. 각 Phase는 이전 Phase 승인 후 시작한다. 작업 범위와 AC 외 공통 완료 기준은 TEST_PLAN, 작업 규칙은 [AGENTS](../../AGENTS.md)를 따른다.
 
 ## Phase 1. Foundation
 
@@ -17,7 +17,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | D05 | DONE | D04 | Tally PoC | FR04 FR05 FR06 FR09 NFR04 NFR05 | T04 T05 T05.a T06 T08 T13 | 실제 무료 폼 재신청/hidden/콜백/텍스트 저장/직접 링크 차단 증거 및 대안 기록 |
 | D06 | IN PROGRESS | D05 | Analytics API PoC | FR07 FR11 FR12 NFR08 | T07 T07.a T09 T09.a T09.b T14 | 무료 API 및 GA4 대안, 기간 고유/group by/cutoff, SDK buffering 및 실제 UI/API 비교 증거 |
-| D07 | IN PROGRESS | D06 | 개인정보 조기 검토 | FR08 NFR05 | T10 | 처리자·국외 이전·동의·삭제 검토 및 미해결 차단 조건 기록 |
+| D07 | DONE | D06 | 개인정보 조기 검토 | FR08 NFR05 | T10 | 처리자·국외 이전·동의·삭제 검토 및 미해결 차단 조건 기록 |
 
 ## Phase 3. Design Exploration
 
@@ -59,7 +59,7 @@
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
 | D16 | IN PROGRESS | D15 | Sticky CTA | FR03 | T03 | 가시성/open/close 조건 자동 검증 |
-| D17 | IN PROGRESS | D16 | Tally 신청 | FR04 FR05 FR09 | T04 T05 | 질문 유형·순서/제출 카피/필수값/완료/재신청/reload/실제 저장 확인 |
+| D17 | DONE | D16 | Tally 신청 | FR04 FR05 FR09 | T04 T05 | 질문 유형·순서/제출 카피/필수값/완료/재신청/reload/실제 저장 확인 |
 | D18 | DONE | D17 | Fallback | NFR04 | T13 | 실패 격리 및 직접 링크 정책/누락 표시 확인 |
 
 2026-12-03 D16 일부 선행(사용자 요청): 하단 고정 버튼과 Hero·하단 CTA 가시성에 따른 숨김을 만들었다. 폼이 열린 동안 숨기기, 닫은 뒤 복귀, T03 자동화는 남아 있다. 비활성 운영 상태의 안내 표시는 D17에서 한다.
@@ -77,7 +77,7 @@
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
 | D19 | IN PROGRESS | D22 | UTM/dual analytics | FR06 FR07 NFR05 | T06 T06.a T07 T07.a T07.b | first touch, 설정 분리, 초기화 지연, 안전한 속성, 정상 제출별 이벤트 및 중복 콜백 검증 |
-| D20 | IN PROGRESS | D19 | Sheets 정제 | FR09 FR10 NFR05 | T05 T08 T10.a | fixture 전체 통과, 기간 외 분리 및 안전한 텍스트 저장 |
+| D20 | DONE | D19 | Sheets 정제 | FR09 FR10 NFR05 | T05 T08 T10.a | fixture 전체 통과, 기간 외 분리 및 안전한 텍스트 저장 |
 | D21 | IN PROGRESS | D20 | API/dashboard | FR11 FR12 | T09 T09.a T09.b T09.c | 동일 cutoff, 고유 집계, 오류 보존, 종료 후 분리 검증 |
 
 2026-12-10 D19 증거: `src/lib/analytics`(UTM 허용 목록, First Touch, GA4·Amplitude 이중 전송, 제출 ID별 1회) 구현, 단위 테스트(T06·T06.a·T07 규칙) 통과. beta 키로 브라우저 확인: `page_view`·`cta_click`·`signup_form_view`·`signup_form_close`·`signup_success`가 두 도구에 1회씩, 허용 목록 밖 값·전화번호·`utm_term`은 보내지 않음, 재방문해도 첫 유입 유지, 한 도구가 막히거나 4초 늦어도 팝업 정상. Tally 스크립트가 랜딩 주소의 query 전체를 팝업에 넘기는 문제를 확인해 UTM을 읽은 뒤 주소에서 query를 지움. GA4 beta 속성: 이벤트 데이터 보관 14개월, `signup_success` 주요 이벤트, 새 활동 시 재설정 끔(사용자 승인). 운영 UTM 허용 목록은 비어 있음(STEP5 승인 후).
@@ -100,9 +100,55 @@
 | ID | 상태 | 선행 | 작업 범위 | 요구사항 | 테스트 | Acceptance Criteria |
 | --- | --- | --- | --- | --- | --- | --- |
 | D24 | IN PROGRESS | D23 | E2E/기기 | FR02 FR03 FR04 FR05 NFR01 NFR06 | T02 T03 T04 T05 T12 | 지정 viewport 및 실제 기기 검증 결과 기록 |
-| D25 | TODO | D24 | 접근성/성능 | NFR02 NFR03 | T12 | Emil Design으로 개선한 모션·인터랙션 확인, Web Design Guidelines 접근성·UX 검토, 실제 브라우저 및 Lighthouse 결과 기록 |
-| D26 | TODO | D25 | 데이터 통합 QA | FR07 FR08 FR09 FR10 FR11 FR12 NFR05 NFR08 | T07 T07.a T07.b T08 T09 T09.c T10 T10.a T14 | 실제 연동/PII/무료 권한/정합성 및 삭제 검증 |
+| D25 | DONE | D24 | 접근성/성능 | NFR02 NFR03 | T12 | Emil Design으로 개선한 모션·인터랙션 확인, Web Design Guidelines 접근성·UX 검토, 실제 브라우저 및 Lighthouse 결과 기록 |
+| D26 | IN PROGRESS | D25 | 데이터 통합 QA | FR07 FR08 FR09 FR10 FR11 FR12 NFR05 NFR08 | T07 T07.a T07.b T08 T09 T09.c T10 T10.a T14 | 실제 연동/PII/무료 권한/정합성 및 삭제 검증 |
 | D27 | IN PROGRESS | D26 | 배포/smoke | NFR04 NFR05 NFR06 NFR07 NFR08 | T10 T12 T13 T14 T14.a | HTTPS/운영 상태/직접 링크, 처리방침 시행일(배포일) 기재, [개인정보 차단 조건](PRIVACY_REVIEW.md#미해결-차단-조건-실제-수집-전) 해결 확인 후 실제 신청을 여는 배포 승인 및 smoke(공식 실험 집계 제외) |
+
+### 미완료 작업의 현재 상태 (2026-12-13)
+
+| ID | 확인된 내용 | 남은 확인 또는 결정 |
+| --- | --- | --- |
+| D06 | Beta API와 대시보드의 순방문자 9명 일치, 운영 API 시험 조회 성공 | 나머지 AC와 증거 대조 |
+| D16 | 고정 버튼과 팝업 열기·닫기 임시 검증 | 자동 검증 파일은 사용자 결정으로 만들지 않음. AC 처리 결정 필요 |
+| D19 | Beta 분석 이벤트 검증, 운영 사이트에서 GA 및 Amplitude 네트워크 요청 발생 확인 | 운영 이벤트의 실제 수신·대상과 새 UTM 원본 값 보존 방식 배포·검증. 요청 발생만으로 수신 성공을 뜻하지 않음 |
+| D21 | Beta 동일 cutoff 비교 및 운영 API 인증 확인 | 운영 첫날 데이터의 API·대시보드 반영 확인 |
+| D24 | 모의 viewport 점검과 Beta 폼 검증 일부 수행 | 남은 AC 대조. 실제 iPhone·Android는 사용자 결정으로 제외 |
+| D26 | Beta 삭제·집계·테스트 제외, 운영 API 인증과 가상 제출 저장 확인 | 운영 첫날 집계 확인, 남은 AC 대조 |
+| D27 | 운영 HTTPS 배포, 랜딩 Hero 팝업 및 직접 링크의 가상 제출·저장 확인 | 랜딩 팝업 제출·분석 수신 등 나머지 smoke와 AC 대조 |
+
+2026-12-13 운영 저장 검증: 가상 신청 1건(경희대학교, 테스트 전화번호 010-0000-0000)을 운영 Tally 직접 링크로 제출해 완료 화면을 확인했다. 운영 원본 시트와 `valid_signups`에서 해당 번호가 각각 1건 검색됐고, Tally 응답과 원본 행 삭제 후 정제를 다시 실행하자 `valid_signups`에서 0건이었다. Tally 목록에서도 0건이다. Tally 휴지통과 Sheets 버전 기록에는 삭제 데이터가 남을 수 있다. 랜딩 팝업을 통한 제출 자체와 제출 ID별 대조는 이 시험 범위에 포함하지 않았다.
+
+2026-12-13 운영 유입 설정 작업: 사용자가 인스타그램 광고·프로필, 당근 광고·게시물, 네이버 블로그, 에브리타임, 네이버·구글 검색 분리를 결정했다. 이어 미등록 출처의 유실을 피하도록 운영 UTM을 허용 목록이나 형식 검사 없이 그대로 보존하기로 결정했다. 값이 없을 때만 unknown이며, UTM의 개인정보도 그대로 전달될 수 있다. 검색 주소가 전달되지 않는 검색 방문은 unknown이다. 이 변경은 아직 운영에 배포되지 않았으며 실제 유입 검증도 남아 있다.
+
+2026-12-13 완료 기준 대조: D07의 조기 검토·차단 조건 기록은 [개인정보 검토](PRIVACY_REVIEW.md)에 있고, 법률 전문가 확인 없는 출시 결정과 미확인 사항을 보존해 DONE으로 갱신했다. D17의 질문·필수값·재신청·실제 저장은 위 Beta 검증과 운영 직접 링크 검증을 근거로 DONE이다. D20의 fixture·기간 분리·텍스트 안전성은 위 단위 및 Beta 검증을 근거로 DONE이다. 운영 팝업 제출과 공식 실험 집계 검증은 각각 D27과 D26·D21에 남는다.
+
+### D25 검증 기록 (2026-12-12)
+
+원격 `dev`와 동일한 `1e56759`의 로컬 프로덕션 빌드를 사용했다. 폼 ID와 분석 ID 없이 랜딩 및 `/privacy`를 확인했다. 타입 검사·빌드·lint·format 검사, Vitest 42건 및 Playwright 반응형 스모크 16건이 통과했다.
+
+- **T12 · 키보드와 대비.** 격리 headless Chromium 159 및 WebKit 27.2에서 390·1440px 랜딩의 Hero 신청 버튼에 키보드로 진입(Chromium `Tab`, WebKit `Option+Tab`)해 3px 포커스 표시, Enter로 수집 전 안내 열기, Escape로 닫기를 확인했다. 푸터 처리방침 링크의 3px 표시 및 Enter 이동도 확인했다. 너비 390px, 높이 250·320·390·568px에서 키보드로 도달한 버튼·링크의 중심이 고정 CTA에 가려지는 경우는 없었다. axe-core 4.13.0은 두 엔진·두 너비의 랜딩과 처리방침 8조합에서 위반 0건이었다. 토큰 기준 흰색 CTA 글자와 기본·hover 배경은 각각 4.55:1·5.90:1, 보조 글자와 흰색·밴드 배경은 각각 6.41:1·5.93:1이다.
+- **T12 · Emil Design.** 두 엔진에서 버튼 눌림 배율 0.97, Hero 알림 3개의 일회성 600ms 등장 및 순차 지연(400·640·880ms), 고정 CTA의 250ms 등장 및 하단 본문 CTA가 화면에 들어왔을 때 숨김을 확인했다. 코드상 고정 CTA 퇴장 200ms이고 전환 속성을 명시한다. `prefers-reduced-motion: reduce`에서 Hero 애니메이션과 신청 버튼·고정 CTA 전환이 제거되는 것을 확인했다. 버튼 눌림 배율도 코드에서 1로 지정한다.
+- **T12 · Web Design Guidelines.** 버튼·링크의 기본 요소 사용, 두 페이지의 본문 랜드마크, 이미지의 대체 텍스트 속성·크기 및 아래쪽 이미지의 지연 로딩을 검토했다. 남은 항목은 랜딩과 처리방침의 본문 건너뛰기 링크([App.tsx](../../src/App.tsx#L18), [PrivacyPage.tsx](../../src/privacy/PrivacyPage.tsx#L64)), 고정 CTA의 safe-area 하단 여백([StickyCTA.tsx](../../src/components/layout/StickyCTA.tsx#L56)), Hero 로고 요청의 높은 우선순위와 초기 HTML에서의 발견 가능성([Hero.tsx](../../src/sections/Hero.tsx#L36))이다. [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines/blob/main/command.md)
+- **T12 · Lighthouse 13.5.0.** 임시 프로필 Headless Chrome 158로 로컬 랜딩을 측정했다. 모바일 2회 모두 성능 73, 접근성 100, LCP 4.9초, FCP 3.9초, TBT 10ms, CLS 0이었다. 데스크톱 1회는 성능 98, 접근성 100, LCP 1.0초였다. 모바일 성능 90 목표 미달은 TEST_PLAN상 단독 차단 사유가 아니다. Lighthouse가 LCP 요소로 Hero 로고를 지목했고, 첫 측정에서 렌더링 차단 CSS 및 폰트 요청 14개(전송 약 300kB)를 확인했다. 운영 배포 성능은 D27에서 다시 측정한다.
+- **검증 범위.** 설치형 Safari와 화면 읽기 프로그램, 실제 Tally 내부 키보드 탐색·focus trap, 배포 환경 Lighthouse는 이번 측정 범위 밖이다. D24에서 전달받은 모의 16건과 Beta Tally 1건은 별도 결과이며 실제 iPhone·Android는 사용자 결정으로 제외했다. Sheets 대조는 아래 D26 기록을 참조한다.
+
+### D26 부분 검증 (2026-12-13)
+
+- **T05.a · Beta Tally → Sheets.** 로그인된 Chrome에서 Beta 폼의 Submissions를 열고 Integrations에 연결된 Beta 시트로 이동했다. Tally 목록의 12월 12일 16:56 가상 응답은 연결된 원본 `시트1`의 16행에 1건 있었다(`D24 QA 가상대학교` 검색 1/1). 기타 대학명, 학적, 필수 동의 두 항목, `first_utm_*` 4개 `unknown`, `cta_source=hero`를 대조했다. 제출 ID의 상세 비교 결과는 아래 기록을 참조한다.
+- **T08 · 실제 테스트 데이터 제외 수정 및 재검증.** Beta `valid_signups` 16행의 D24 가상 신청은 처음에 `is_test=false`로 분류됐다. Beta `config`의 비어 있던 `test_submission_ids`(B10)에 해당 가상 제출 ID를 등록하고 신청 정제 및 대시보드 갱신을 실행했다. 같은 행에서 `is_test=true`, `invalid_reason=test`, 유효 응답·고유 신청자·고유 대학 관심·출시 대상은 모두 false로 확인했다. 정제 전화번호는 `010` 형식이고 삭제 예정은 수집 6개월 후인 2027-06-12 16:56:41 KST다. 갱신 후 Beta 대시보드의 공식 유효 신청자는 2명(2026-12-13 00:00 KST cutoff), 기간 내 실시간 유효 신청자는 2명, 유효 응답은 2건이었다. 갱신 전 대시보드 표시 값은 미측정이다.
+- **T05.a · 국내 형식 원본 저장 관찰.** D24의 `+82` 입력은 원본에 `82`로 저장됐고 정제 결과는 `010`이었다. 기존 Beta 가상 제출에서 국내 번호의 선행 `0`이 원본 시트에서 사라진 사례를 확인했다. 사용자는 2026-12-13 원본의 선행 `0` 보존을 요구하지 않고 정제 결과의 정확성을 기준으로 결정했다.
+- **T08 · 선행 0 정제 복원.** `10`으로 시작하는 정확히 10자리 값을 `010` 형식으로 복원하도록 수정했다. 가상 데이터에서 기존 `82` 형식과 같은 번호로 중복 제거됐고, 짧거나 긴 값은 유효 전화번호로 분류되지 않았다. Vitest 44건, lint, 형식·타입 검사 통과. Beta Code.gs 저장 후 재열기에서 규칙이 남아 있고 실제 신청 정제 메뉴가 완료되는 것을 확인했다.
+- **자동 검증과 기존 실제 검증.** Vitest 42건 재실행 통과. 테스트 번호·제출 ID·유입 제외, 동의·정규화·중복·KST 경계, 보관 기한 우선순위, 분석 콜백 중복 및 실패 격리, cutoff·분모 0·종료 후 집계 규칙을 가상 데이터로 확인했다. GA4·Amplitude Beta 전송 및 Amplitude API·자동 집계의 실제 증거는 위 D19~D21 기록을, Tally와 시트 삭제 및 시트 버전 기록 잔존의 실제 증거는 [D22 개인정보 검토](PRIVACY_REVIEW.md#보관삭제)를 참조한다.
+- **T10.a · 삭제 후 집계 재현.** 가상 Tally 행 1개에 실제 `cleanSignups`와 `buildDashboard`를 실행하고 같은 조건에서 원본 행을 뺐다. 실험 도중 cutoff와 종료 cutoff 모두 정제 행·공식 유효 신청자·실시간 유효 신청자가 1→0으로 바뀌었다. 확정 전 재집계는 기대대로다. 당시 종료 cutoff만 고정하면 원본 삭제 후 대시보드가 바뀌는 문제를 발견했고 아래 확정 KPI 보존 수정으로 대응했다. 실제 클라우드 행 삭제는 이 재현에서 수행하지 않았다.
+- **T09.a · 공식 Amplitude MCP.** OAuth 연결로 Starter 조직의 `default` 프로젝트(921955)를 조회할 수 있었다. 2026-11-29~12-12 구간의 필터 없는 `page_view` 기간 전체 고유 사용자 값은 9명이었다. Beta 대시보드의 2026-12-13 00:00 KST cutoff 순방문자도 9명으로 일치했다. Beta Apps Script REST 전체 갱신을 직접 실행해 완료와 마지막 성공 시각 11:45:58 KST를 확인했다. 현재 코드의 14일 전체 갱신은 채널 2중 그룹을 포함해 20회 순차 요청을 보내므로, 이 Beta 실행에서 필요한 권한과 1회 실행량을 확인했다. 프로젝트 ID의 독립 대조 및 다른 워크로드와 합친 프로젝트별 한도는 미검증이다. [Amplitude Dashboard REST API 한도](https://www.amplitude.com/docs/apis/analytics/dashboard-rest#rate-limits)
+- **T10.a · 확정 익명 KPI 보존 수정.** Apps Script에 검토한 전체 기간의 KPI를 `final_experiment_results`에 값으로 한 번만 저장하는 메뉴를 추가했다. 종료 전, 종료 cutoff 불일치, 대시보드 오류가 있으면 확정을 거부한다. 전화번호·제출 ID·대학·유입 그룹은 포함하지 않는다. 로컬 Apps Script 모의 시트에서 확정 1명 → 신청 삭제 후 대시보드 0명 → 확정 탭 1명 유지 및 재확정 거부를 확인했다. Vitest 44건, lint, 타입 검사가 통과했다. Beta Code.gs에 적용했다. 실제 Sheets에서 날짜 자동 변환으로 첫 확정이 실패해 대시보드 cutoff 셀을 텍스트로 쓰도록 수정했다. ego lite에서 정제 갱신 후 확정 메뉴를 실행해 14:50:25 KST의 확정 탭 값(순방문자 9명, 유효 신청자 2명, 전환율 약 22.22%)을 확인했다. 실제 Beta에서 정제 재갱신 뒤 확정 탭의 모든 값이 동일했고, 재확정은 거부됐다. [확정 절차](../../apps-script/README.md#실험-kpi-확정)
+- **T05.a · 제출 ID 일치.** ego lite에서 D24 가상 응답 상세를 열자 Tally 관리자 화면이 원본 시트 A16과 같은 제출 ID로 응답 상세를 요청했다. 앞선 시각·유입값 대조에 더해 식별자 일치를 확인했다.
+- **T07.b · 로컬 SDK 요청 검사 통과.** 가상 키로 활성화한 로컬 빌드에서 실제 GA4·Amplitude SDK가 구성한 요청을 전송 직전에 가로챘다. 두 SDK 모두 `page_view`, 클릭, 폼 열기, 성공, 닫기를 1회씩 구성했고 같은 제출 콜백 2회는 성공 1회였다. 가상 전화번호, 응답 내용, 제출 ID가 URL·본문에 없었고, 별도 실행에서 referrer URL에 넣은 가상 값도 첫 4개 이벤트 요청에 없었다. Amplitude 압축 본문을 해제해 확인했다. Tally 콜백 및 수집 서버 응답은 모의이며, 이번 실행으로 실제 Beta 계정 수신이나 운영 요청의 전체 헤더를 검증한 것은 아니다.
+- **D27 선행 개인정보 전송 검사.** D27 전용 브랜치 `65ab981` 기록에 따르면 `ff7abfd` 로컬 운영·Beta 빌드와 실제 Beta 분석 키 및 가상 제출을 사용해 GA4·Amplitude·GTM·Tally 요청의 주소·헤더·본문을 검사했고 가상 개인정보가 발견되지 않았다. 이 결과는 해당 코드·Beta 설정의 증거다.
+- **운영 폼·시트 확인.** 운영 Tally 관리자에서 운영 폼이 Google Sheets에 연결된 것을 확인했고, 연결된 운영 시트 공유 버튼은 `나에게만 공개`로 표시됐다. 운영 시트에는 `시트1`만 보였고 `valid_signups`·`analytics_metrics`·`dashboard`는 확인되지 않았다. 운영 Apps Script 설치와 실제 집계 검증은 미완료다. Tally 멤버의 상세 권한 목록은 확인하지 못했다.
+- **운영 Apps Script 초기화.** 위 확인 이후 운영 시트에 연결된 빈 Apps Script에 저장소의 스크립트를 설치하고 사용자의 Google 권한 승인 후 `setupSheets`를 실행했다. `config`, `ad_spend`, `valid_signups`, `analytics_metrics`, `dashboard` 탭 생성과 운영 시트의 신청 정제 메뉴 정상 완료를 확인했다. 초기 설치는 매시간 정제와 매일 전체 갱신 트리거를 생성한다. 초기화 당시 실험 시각과 Amplitude 비밀 설정은 미설정이었고 실제 분석 집계는 미검증이었다. 이후 실험 기간 설정은 아래 기록을 따른다.
+- **공식 실험 기간 및 운영 연결.** 사용자가 2026-12-13에 다음 날 시작을 결정해 운영 시트 `config`에 2026-12-14 00:00부터 2026-12-28 00:00까지 KST로 설정하고 저장값을 확인했다. 운영 Amplitude 키는 사용자가 Apps Script에 직접 설정했고, 실제 Event Segmentation 시험 조회와 응답 해석에 성공했다. 시험 조회는 공식 집계에 쓰지 않았으며 임시 스크립트는 삭제했다. 사용자의 공개 요청으로 운영 Tally 폼을 열었고, 사용자가 Production 폼 ID를 설정한 뒤 Cloudflare 운영 `main` 160a63a를 재배포했다. 재배포 성공 후 운영 랜딩 Hero 버튼에서 운영 폼 `kbYK5R` 팝업과 입력 화면을 확인했다. 실제 제출과 첫 실험일의 대시보드 집계는 아직 확인하지 않았다.
+- **운영 폼 설정 추가 확인.** 운영 Tally 관리 화면에서 `Closed`, 언어 `Korean`, `Close form` 켜짐과 `Save answers for later` 꺼짐을 확인했다. Tally 조직 사용자 조회에는 1명만 반환됐다. 응답에 역할 필드는 없어 멤버별 상세 역할은 미확인이다.
 
 2026-12-12 D24 검증 (fetch로 확인한 `origin/dev` `1e56759` 기반):
 

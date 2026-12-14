@@ -56,6 +56,35 @@ function find(rows: unknown[][], label: string): unknown[] {
 const status = { lastSuccessKst: '2027-01-07 09:00:00', lastError: '' }
 
 describe('대시보드 (T09.c)', () => {
+  it('확정한 전체 KPI는 원본 삭제 후 생성한 대시보드와 독립적이다', () => {
+    const cutoff = '2027-01-18 00:00:00'
+    const metrics = [metric(cutoff, 'visitors', 'all', 10)]
+    const now = Date.parse('2027-01-18T09:00:00+09:00')
+    const before = gs.buildDashboard([signup({})], metrics, [], config, status)
+    const snapshot = plain(gs.buildFinalExperimentResults(before, config, now))
+    const after = plain(gs.buildDashboard([], metrics, [], config, status))
+
+    expect(find(snapshot, '유효 신청자')[1]).toBe(1)
+    expect(find(snapshot, '추정 전환율')[1]).toBe(0.1)
+    expect(find(after, '유효 신청자')[1]).toBe(0)
+    expect(JSON.stringify(snapshot)).not.toContain('경희대학교')
+    expect(JSON.stringify(snapshot)).not.toContain('instagram')
+  })
+
+  it('진행 중이거나 종료 cutoff 집계가 없으면 확정을 거부한다', () => {
+    const end = Date.parse('2027-01-18T00:00:00+09:00')
+    const interim = gs.buildDashboard(
+      [],
+      [metric('2027-01-17 00:00:00', 'visitors', 'all', 10)],
+      [],
+      config,
+      status,
+    )
+
+    expect(() => gs.buildFinalExperimentResults(interim, config, end - 1)).toThrow('실험이 끝난 뒤')
+    expect(() => gs.buildFinalExperimentResults(interim, config, end)).toThrow('전체 실험 기간')
+  })
+
   it('공식 KPI는 분석 집계의 마지막 cutoff 전 신청만 센다', () => {
     const rows = plain(
       gs.buildDashboard(
