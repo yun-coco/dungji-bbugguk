@@ -5,7 +5,7 @@
 | 순서 | 문서 | 책임 |
 | --- | --- | --- |
 | 1 | [공통 규칙](../../AGENTS.md) | 에이전트 작업 규칙 |
-| 2 | [프로젝트 README](../../README.md) | 실행 방법 |
+| 2 | [랜딩 README](../../src/README.md) | 실행 방법 |
 | 3 | [브랜드](../design/DESIGN_BRIEF.md) | 디자인 방향 |
 | 4 | [디자인 시스템](../design/DESIGN_SYSTEM.md) | 토큰 |
 | 5 | [PRD](PRD.md) | 제품 정책 및 실험 기준 |
