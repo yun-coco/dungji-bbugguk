@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>둥지뻐꾹 앱 시안 v2: 모집 상세 3안</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css"
+    />
+    <style>
+      :root {
+        --page: #ffffff;
+        --band: #f7f6f4;
+        --action: #b75e00;
+        --actionHover: #9c5000;
+        --ink: #241408;
+        --sub: #6b5c52;
+        --line: #ebe7e3;
+        --edge: #cfc6be;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          'Wanted Sans Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui,
+          sans-serif;
+        background: var(--line);
+        color: var(--ink);
+        word-break: keep-all;
+        -webkit-font-smoothing: antialiased;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      a {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+      a {
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      svg {
+        display: block;
+      }
+
+      .board {
+        display: flex;
+        gap: 32px;
+        padding: 24px 32px 40px;
+        width: max-content;
+      }
+      .frameName {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .phone {
+        position: relative;
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: var(--page);
+        border-radius: 28px;
+        box-shadow: 0 16px 32px -20px rgb(70 40 17 / 0.28);
+      }
+
+      /* 공통 상단 바 */
+      .topBar {
+        flex: none;
+        height: 67px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px 1px 16px;
+        background: var(--page);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+      }
+      .topRight {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sample {
+        font-size: 11px;
+        color: var(--sub);
+      }
+      .iconButton {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+      }
+
+      /* 상세 */
+      .detail {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding-bottom: 16px;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 44px;
+        padding: 0 16px 0 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--sub);
+      }
+      .pad {
+        padding: 0 16px;
+      }
+      .detail h1 {
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.35;
+      }
+      dl {
+        margin-top: 12px;
+      }
+      dl div {
+        display: grid;
+        grid-template-columns: 76px 1fr;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+      }
+      dt {
+        color: var(--sub);
+        font-size: 13px;
+      }
+      dd {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+      }
+      .photo {
+        height: 132px;
+        margin-top: 16px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .photo svg {
+        width: 100%;
+        height: 100%;
+      }
+      .source {
+        margin-top: 16px;
+        font-size: 13px;
+        color: var(--sub);
+        line-height: 1.6;
+      }
+      .source h2 {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .source a {
+        display: flex;
+        width: fit-content;
+        align-items: center;
+        min-height: 44px;
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .footer {
+        flex: none;
+        padding: 10px 16px 14px;
+        border-top: 1px solid var(--line);
+      }
+      .primary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--action);
+        color: var(--page);
+        font-size: 16px;
+        font-weight: 700;
+        transition:
+          background-color 150ms,
+          transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .primary:hover,
+      .primary:active {
+        background: var(--actionHover);
+      }
+      .primary:active {
+        transform: scale(0.97);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .primary {
+          transition: none;
+        }
+        .primary:active {
+          transform: none;
+        }
+      }
+      .status {
+        flex: none;
+        display: inline-block;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 6px;
+        background: var(--action);
+        color: var(--page);
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 28px;
+        white-space: nowrap;
+      }
+      .stateLine {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--sub);
+      }
+
+      /* 1 사진 먼저: 사진이 화면 위를 채우고 마감은 큰 글 한 줄 */
+      .hero {
+        position: relative;
+        height: 248px;
+      }
+      .hero > div svg {
+        width: 100%;
+        height: 100%;
+      }
+      .hero .back {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--page);
+        color: var(--ink);
+        box-shadow: 0 6px 16px -6px rgb(70 40 17 / 0.45);
+      }
+      .cover {
+        padding: 20px 20px 0;
+      }
+      .cover h1 {
+        margin-top: 12px;
+        font-size: 23px;
+      }
+      .period {
+        margin-top: 6px;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.35;
+      }
+      .cover dl {
+        margin-top: 16px;
+        border-top: 1.5px solid var(--ink);
+      }
+      .cover dl div {
+        padding: 11px 0;
+      }
+      .cover .source {
+        margin-top: 18px;
+      }
+
+      /* 2 일정 순서: 시작 → 오늘 → 마감을 위에서 아래로 */
+      .detail .pad {
+        padding: 0 20px;
+      }
+      .stateLine.under {
+        margin-top: 10px;
+      }
+      .who {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 18px;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .who dt,
+      .pair dt {
+        margin-bottom: 2px;
+      }
+      .who div,
+      .pair div {
+        display: block;
+        padding: 0;
+        border: 0;
+      }
+      .sectionTitle {
+        margin-top: 16px;
+        font-size: 15px;
+        font-weight: 800;
+      }
+      .timeline {
+        list-style: none;
+        margin-top: 12px;
+      }
+      .timeline li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 20px 1fr auto;
+        column-gap: 14px;
+        align-items: center;
+        min-height: 50px;
+      }
+      .timeline li::before {
+        content: '';
+        position: absolute;
+        left: 9px;
+        top: 0;
+        bottom: 0;
+        border-left: 2px solid var(--edge);
+      }
+      .timeline li:first-child::before {
+        top: 50%;
+      }
+      .timeline li:last-child::before {
+        bottom: 50%;
+      }
+      .timeline i {
+        position: relative;
+        justify-self: center;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--sub);
+      }
+      .timeline b {
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .timeline span {
+        font-size: 13px;
+        color: var(--sub);
+        text-align: right;
+      }
+      .timeline .now i {
+        width: 18px;
+        height: 18px;
+        background: var(--page);
+        border: 5px solid var(--ink);
+      }
+      .timeline .now span {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .timeline .last {
+        min-height: 66px;
+      }
+      .timeline .last i {
+        width: 18px;
+        height: 18px;
+        background: var(--action);
+      }
+      .timeline .last b {
+        font-size: 28px;
+        letter-spacing: -0.03em;
+      }
+      .timeline .last .status {
+        height: 34px;
+        font-size: 17px;
+        line-height: 34px;
+        color: var(--page);
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .timelinePage .photo {
+        height: 112px;
+        margin-top: 14px;
+      }
+
+      /* 3 한눈 표: 항목과 값을 두 칸으로 */
+      table {
+        width: 100%;
+        margin-top: 14px;
+        border-collapse: collapse;
+        border-top: 1.5px solid var(--ink);
+      }
+      th,
+      td {
+        height: 48px;
+        padding: 6px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: middle;
+      }
+      th {
+        width: 108px;
+        background: var(--band);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--sub);
+      }
+      td {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      td .status {
+        margin-right: 8px;
+      }
+      td a {
+        display: flex;
+        width: fit-content;
+        align-items: center;
+        min-height: 44px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+      .tablePage .photo {
+        height: 140px;
+        margin-top: 16px;
+      }
+      .tablePage table.origin {
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="menuIcon" viewBox="0 0 24 24">
+        <path
+          d="M4 7h16M4 12h16M4 17h16"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="backIcon" viewBox="0 0 16 16">
+        <path
+          d="M10 3 5 8l5 5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <!-- 직접 그린 가상 시설 사진 -->
+      <symbol id="dormPhoto" viewBox="0 0 358 160" preserveAspectRatio="xMidYMid slice">
+        <rect width="358" height="160" fill="#CFE0EA" />
+        <rect y="126" width="358" height="34" fill="#C9BFAF" />
+        <rect x="96" y="30" width="190" height="100" fill="#B9775A" />
+        <rect x="90" y="24" width="202" height="10" fill="#6E4535" />
+        <rect x="256" y="52" width="70" height="78" fill="#E7DCCB" />
+        <g fill="#F4F1EA">
+          <path
+            d="M110 46h22v18h-22zM146 46h22v18h-22zM182 46h22v18h-22zM218 46h22v18h-22zM110 76h22v18h-22zM146 76h22v18h-22zM182 76h22v18h-22zM218 76h22v18h-22zM270 66h16v16h-16zM298 66h16v16h-16zM270 94h16v16h-16zM298 94h16v16h-16z"
+          />
+        </g>
+        <rect x="162" y="104" width="30" height="26" fill="#4A3124" />
+        <g fill="#6F8F5C">
+          <circle cx="56" cy="96" r="28" />
+          <circle cx="34" cy="112" r="20" />
+          <circle cx="336" cy="116" r="18" />
+        </g>
+        <path d="M56 104v30" stroke="#5B4030" stroke-width="6" />
+      </symbol>
+    </svg>
+
+    <main class="board">
+      <section>
+        <p class="frameName">1번 · 사진 먼저</p>
+        <div class="phone">
+          <header class="topBar">
+            <span class="brand"
+              ><img src="../../../../src/assets/logo-3d.webp" alt="" />둥지뻐꾹</span
+            >
+            <span class="topRight"
+              ><span class="sample">예시 데이터</span
+              ><button class="iconButton" aria-label="메뉴 열기">
+                <svg width="24" height="24"><use href="#menuIcon" /></svg></button
+            ></span>
+          </header>
+          <article class="detail photoPage">
+            <div class="hero">
+              <div role="img" aria-label="가온대학교 기숙사 건물 예시 그림" style="height: 100%">
+                <svg aria-hidden="true"><use href="#dormPhoto" /></svg>
+              </div>
+              <button class="back" aria-label="목록으로 돌아가기">
+                <svg width="18" height="18" aria-hidden="true"><use href="#backIcon" /></svg>
+              </button>
+            </div>
+            <div class="cover">
+              <p class="stateLine"><span class="status">마감 D-3</span>접수 중</p>
+              <h1>가온대학교 기숙사 추가모집</h1>
+              <p class="period">12.24 ~ 12.31(목)</p>
+              <dl>
+                <div>
+                  <dt>대상 학교</dt>
+                  <dd>가온대학교</dd>
+                </div>
+                <div>
+                  <dt>모집 지역</dt>
+                  <dd>해당 없음</dd>
+                </div>
+                <div>
+                  <dt>비용</dt>
+                  <dd>월 28만 원</dd>
+                </div>
+                <div>
+                  <dt>위치</dt>
+                  <dd>서울 성북구</dd>
+                </div>
+              </dl>
+              <div class="source">
+                <h2>출처</h2>
+                <a href="https://dorm.example.ac.kr" rel="noopener">https://dorm.example.ac.kr</a>
+                <p>마지막 확인 12.28 09:12</p>
+              </div>
+            </div>
+          </article>
+          <div class="footer">
+            <a
+              class="primary"
+              href="https://dorm.example.ac.kr"
+              rel="noopener"
+              aria-label="공식 홈페이지에서 원문 보기"
+              >원문 보기</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="frameName">2번 · 일정 순서</p>
+        <div class="phone">
+          <header class="topBar">
+            <span class="brand"
+              ><img src="../../../../src/assets/logo-3d.webp" alt="" />둥지뻐꾹</span
+            >
+            <span class="topRight"
+              ><span class="sample">예시 데이터</span
+              ><button class="iconButton" aria-label="메뉴 열기">
+                <svg width="24" height="24"><use href="#menuIcon" /></svg></button
+            ></span>
+          </header>
+          <article class="detail timelinePage">
+            <button class="back" aria-label="목록으로 돌아가기">
+              <svg width="16" height="16" aria-hidden="true"><use href="#backIcon" /></svg>목록
+            </button>
+            <div class="pad">
+              <h1>가온대학교 기숙사 추가모집</h1>
+              <p class="stateLine under">접수 중</p>
+              <dl class="who">
+                <div>
+                  <dt>대상 학교</dt>
+                  <dd>가온대학교</dd>
+                </div>
+                <div>
+                  <dt>모집 지역</dt>
+                  <dd>해당 없음</dd>
+                </div>
+              </dl>
+              <h2 class="sectionTitle">신청 기간</h2>
+              <ol class="timeline">
+                <li><i></i><b>12.24(목)</b><span>접수 시작</span></li>
+                <li class="now" aria-current="date"><i></i><b>12.28(월)</b><span>오늘</span></li>
+                <li class="last"><i></i><b>12.31(목)</b><span class="status">마감 D-3</span></li>
+              </ol>
+              <dl class="pair">
+                <div>
+                  <dt>비용</dt>
+                  <dd>월 28만 원</dd>
+                </div>
+                <div>
+                  <dt>위치</dt>
+                  <dd>서울 성북구</dd>
+                </div>
+              </dl>
+              <div class="photo" role="img" aria-label="가온대학교 기숙사 건물 예시 그림">
+                <svg aria-hidden="true"><use href="#dormPhoto" /></svg>
+              </div>
+              <div class="source">
+                <h2>출처</h2>
+                <a href="https://dorm.example.ac.kr" rel="noopener">https://dorm.example.ac.kr</a>
+                <p>마지막 확인 12.28 09:12</p>
+              </div>
+            </div>
+          </article>
+          <div class="footer">
+            <a
+              class="primary"
+              href="https://dorm.example.ac.kr"
+              rel="noopener"
+              aria-label="공식 홈페이지에서 원문 보기"
+              >원문 보기</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="frameName">3번 · 한눈 표</p>
+        <div class="phone">
+          <header class="topBar">
+            <span class="brand"
+              ><img src="../../../../src/assets/logo-3d.webp" alt="" />둥지뻐꾹</span
+            >
+            <span class="topRight"
+              ><span class="sample">예시 데이터</span
+              ><button class="iconButton" aria-label="메뉴 열기">
+                <svg width="24" height="24"><use href="#menuIcon" /></svg></button
+            ></span>
+          </header>
+          <article class="detail tablePage">
+            <button class="back" aria-label="목록으로 돌아가기">
+              <svg width="16" height="16" aria-hidden="true"><use href="#backIcon" /></svg>목록
+            </button>
+            <div class="pad">
+              <h1>가온대학교 기숙사 추가모집</h1>
+              <table aria-label="모집 조건">
+                <tr>
+                  <th scope="row">상태</th>
+                  <td><span class="status">마감 D-3</span>접수 중</td>
+                </tr>
+                <tr>
+                  <th scope="row">대상 학교</th>
+                  <td>가온대학교</td>
+                </tr>
+                <tr>
+                  <th scope="row">모집 지역</th>
+                  <td>해당 없음</td>
+                </tr>
+                <tr>
+                  <th scope="row">신청 기간</th>
+                  <td>12.24 ~ 12.31(목)</td>
+                </tr>
+                <tr>
+                  <th scope="row">비용</th>
+                  <td>월 28만 원</td>
+                </tr>
+                <tr>
+                  <th scope="row">위치</th>
+                  <td>서울 성북구</td>
+                </tr>
+              </table>
+              <div class="photo" role="img" aria-label="가온대학교 기숙사 건물 예시 그림">
+                <svg aria-hidden="true"><use href="#dormPhoto" /></svg>
+              </div>
+              <table class="origin" aria-label="출처">
+                <tr>
+                  <th scope="row">출처 주소</th>
+                  <td>
+                    <a href="https://dorm.example.ac.kr" rel="noopener"
+                      >https://dorm.example.ac.kr</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">마지막 확인</th>
+                  <td>12.28 09:12</td>
+                </tr>
+              </table>
+            </div>
+          </article>
+          <div class="footer">
+            <a
+              class="primary"
+              href="https://dorm.example.ac.kr"
+              rel="noopener"
+              aria-label="공식 홈페이지에서 원문 보기"
+              >원문 보기</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

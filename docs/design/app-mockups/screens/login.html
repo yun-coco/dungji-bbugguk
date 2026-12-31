@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>둥지뻐꾹 앱 시안: 로그인</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css"
+    />
+    <style>
+      :root {
+        --page: #ffffff;
+        --band: #f7f6f4;
+        --ink: #241408;
+        --line: #ebe7e3;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          'Wanted Sans Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui,
+          sans-serif;
+        background: var(--line);
+        color: var(--ink);
+        word-break: keep-all;
+        -webkit-font-smoothing: antialiased;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .board {
+        padding: 24px 32px 40px;
+        width: max-content;
+      }
+      .frameName {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .phone {
+        position: relative;
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: var(--page);
+        border-radius: 28px;
+        box-shadow: 0 16px 32px -20px rgb(70 40 17 / 0.28);
+      }
+
+      /* 로고·이름과 버튼 묶음: 아래를 조금 더 비워 눈에 보이는 가운데에 둔다 */
+      .signIn {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 20px 48px;
+      }
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 44px;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand img {
+        width: 144px;
+        height: 144px;
+        object-fit: contain;
+      }
+      .signInButton {
+        height: 48px;
+        border-radius: 12px;
+        border: 1.5px solid var(--ink);
+        background: var(--page);
+        /* 두 버튼 통일: Apple 규정(글자 크기 = 버튼 높이의 43%)에 맞춘 글자, 로고 칸 20px·간격 12px */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 16px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+        font-size: 21px;
+        font-weight: 500;
+        transition:
+          background-color 150ms,
+          transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .signInButton:hover,
+      .signInButton:active {
+        background: var(--band);
+      }
+      .signInButton:active {
+        transform: scale(0.97);
+      }
+      /* Google 로그인 버튼 규정: 흰 바탕, 1px #747775 테두리, #1F1F1F 글자, G 앞 16·뒤 12·글자 뒤 16 */
+      .googleButton {
+        border: 1px solid #747775;
+        color: #1f1f1f;
+      }
+      .googleButton:hover,
+      .googleButton:active {
+        background: #ffffff;
+      }
+      /* 공식 파일(44×44 버튼)에서 테두리를 빼고 가운데 G 20×20만 크기 그대로 보여 준다 */
+      .googleLogo {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        background: url('../assets/brand/google-g-ios-light@4x.png') -12px -12px / 44px 44px
+          no-repeat;
+      }
+      /* Apple 로그인 버튼 규정: 흰 바탕·검정 글자·테두리는 Google 버튼과 같은 회색, 로고 파일 높이 = 버튼 높이, 글자 크기 = 버튼 높이의 43% */
+      .appleButton {
+        position: relative;
+        border: 0;
+        color: #000;
+      }
+      .appleButton:hover,
+      .appleButton:active {
+        background: #ffffff;
+      }
+      /* 테두리를 로고 파일의 흰 바탕 위에 그린다 */
+      .appleButton::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 1px solid #747775;
+        border-radius: inherit;
+        pointer-events: none;
+      }
+      /* 파일은 자르지 않고 그대로 두고, 그림의 가운데를 G와 같은 20px 칸 가운데에 맞춘다 */
+      .appleLogo {
+        flex: none;
+        height: 48px;
+        width: calc(48px * 31 / 44);
+        margin: 0 calc((20px - 48px * 31 / 44) / 2);
+      }
+      /* 글자 칸 너비를 같게 해서 두 버튼의 로고와 글자 시작점을 세로로 맞춘다 */
+      .signInLabel {
+        width: 168px;
+        white-space: nowrap;
+        text-align: left;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .signInButton {
+          transition: none;
+        }
+        .signInButton:active {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="board">
+      <section>
+        <p class="frameName">로그인 (iPhone)</p>
+        <div class="phone">
+          <div class="signIn">
+            <h1 class="brand"><img src="../../../../src/assets/logo-3d.webp" alt="" />둥지뻐꾹</h1>
+            <button type="button" class="signInButton googleButton">
+              <span class="googleLogo" aria-hidden="true"></span
+              ><span class="signInLabel">Google로 계속하기</span>
+            </button>
+            <!-- Apple 버튼은 iPhone에서만 보인다 -->
+            <button type="button" class="signInButton appleButton">
+              <img
+                class="appleLogo"
+                src="../assets/brand/apple/siwa-left-aligned-black-medium.svg"
+                alt=""
+              /><span class="signInLabel">Apple로 계속하기</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
