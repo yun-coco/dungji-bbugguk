@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>둥지뻐꾹 MVP 시안 비교</title>
+    <link
+      rel="stylesheet"
+      href="node_modules/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #e9e6e2;
+        color: #241408;
+        font-family: 'Wanted Sans Variable', system-ui, sans-serif;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 12px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 24px 0 8px;
+      }
+      .row {
+        max-width: 1400px;
+        overflow: hidden;
+        border-radius: 16px;
+        background: #fff;
+      }
+      iframe {
+        border: 0;
+        width: 1400px;
+        height: 980px;
+        transform-origin: 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>둥지뻐꾹 MVP 시안 3개 · 왼쪽부터 지도, 게시판, 모집 상세</h1>
+    <h2>시안 1 · 사진 중심</h2>
+    <div class="row"><iframe src="v1/index.html" title="시안 1"></iframe></div>
+    <h2>시안 2 · 마감 일정 중심</h2>
+    <div class="row"><iframe src="v2/index.html" title="시안 2"></iframe></div>
+    <h2>시안 3 · 브랜드 개성 중심</h2>
+    <div class="row"><iframe src="v3/index.html" title="시안 3"></iframe></div>
+    <script>
+      /** 창 폭에 맞춰 시안 한 줄을 줄여 보여 준다. */
+      function fitRows() {
+        document.querySelectorAll('.row').forEach((row) => {
+          const frame = row.firstElementChild
+          const scale = Math.min(1, row.clientWidth / 1400)
+          frame.style.transform = `scale(${scale})`
+          row.style.height = `${980 * scale}px`
+        })
+      }
+      addEventListener('resize', fitRows)
+      fitRows()
+    </script>
+  </body>
+</html>

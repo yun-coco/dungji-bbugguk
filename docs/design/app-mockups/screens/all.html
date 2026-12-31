@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>둥지뻐꾹 MVP 시안 · 나머지 화면</title>
+    <style>
+      body {
+        margin: 0;
+        background: #ebe7e3;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .cell {
+        overflow: hidden;
+      }
+      iframe {
+        border: 0;
+        width: 454px;
+        height: 940px;
+        transform-origin: 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <div class="cell"><iframe src="login.html" title="login" scrolling="no"></iframe></div>
+      <div class="cell"><iframe src="signup.html" title="signup" scrolling="no"></iframe></div>
+      <div class="cell"><iframe src="menu.html" title="menu" scrolling="no"></iframe></div>
+      <div class="cell"><iframe src="settings.html" title="settings" scrolling="no"></iframe></div>
+      <div class="cell"><iframe src="inquiry.html" title="inquiry" scrolling="no"></iframe></div>
+    </div>
+    <script>
+      /** 칸 폭에 맞춰 화면을 줄여 보여 준다. */
+      function fitCells() {
+        document.querySelectorAll('.cell').forEach((cell) => {
+          const scale = Math.min(1, cell.clientWidth / 454)
+          cell.firstElementChild.style.transform = `scale(${scale})`
+          cell.style.height = `${940 * scale}px`
+        })
+      }
+      addEventListener('resize', fitCells)
+      fitCells()
+    </script>
+  </body>
+</html>

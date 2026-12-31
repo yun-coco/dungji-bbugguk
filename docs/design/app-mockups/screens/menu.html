@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>둥지뻐꾹 앱 시안: 햄버거 메뉴</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css"
+    />
+    <style>
+      :root {
+        --page: #ffffff;
+        --band: #f7f6f4;
+        --action: #b75e00;
+        --actionHover: #9c5000;
+        --ink: #241408;
+        --sub: #6b5c52;
+        --line: #ebe7e3;
+        --edge: #cfc6be;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          'Wanted Sans Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui,
+          sans-serif;
+        background: var(--line);
+        color: var(--ink);
+        word-break: keep-all;
+        -webkit-font-smoothing: antialiased;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      a {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+      a {
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      svg {
+        display: block;
+      }
+
+      .board {
+        display: flex;
+        gap: 32px;
+        padding: 24px 32px 40px;
+        width: max-content;
+      }
+      .frameName {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .phone {
+        position: relative;
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: var(--page);
+        border-radius: 28px;
+        box-shadow: 0 16px 32px -20px rgb(70 40 17 / 0.28);
+      }
+
+      /* 공통 상단 바 */
+      .topBar {
+        flex: none;
+        height: 67px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7px 1px 20px;
+        background: var(--page);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+      }
+      .topRight {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sample {
+        font-size: 11px;
+        color: var(--sub);
+      }
+      .iconButton {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+      }
+
+      /* 필터와 전환: 알약 검색줄 */
+      .controls {
+        flex: none;
+        padding: 0 20px 8px;
+        display: grid;
+        grid-template-rows: 52px 44px;
+        gap: 10px;
+        background: var(--page);
+      }
+      .searchPill {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        align-items: center;
+        border-radius: 26px;
+        background: var(--page);
+        border: 1px solid var(--line);
+        box-shadow: 0 6px 16px -6px rgb(70 40 17 / 0.3);
+      }
+      .searchPill button {
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 15px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .searchPill button + button {
+        position: relative;
+      }
+      .searchPill button + button::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 13px;
+        bottom: 13px;
+        width: 1px;
+        background: var(--edge);
+      }
+      .pillRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .togglePill {
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 4px 0 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--sub);
+      }
+      .ring {
+        width: 20px;
+        height: 20px;
+        display: grid;
+        place-items: center;
+        border: 2px solid var(--sub);
+        border-radius: 50%;
+      }
+      [aria-checked='false'] .ring svg {
+        visibility: hidden;
+      }
+      .togglePill[aria-checked='true'] {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .togglePill[aria-checked='true'] .ring {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--page);
+      }
+      /* 보이는 알약은 35px(44px의 0.8배), 누르는 영역은 버튼 44px 그대로 */
+      .viewPill {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+      }
+      .viewPill::before,
+      .viewPill button::before {
+        content: '';
+        position: absolute;
+        inset: 4.4px 0;
+        z-index: -1;
+        border-radius: 999px;
+      }
+      .viewPill::before {
+        background: var(--band);
+      }
+      .viewPill button {
+        position: relative;
+        width: 78px;
+        height: 44px;
+        border-radius: 22px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--sub);
+      }
+      .viewPill button[aria-pressed='true'] {
+        color: var(--page);
+      }
+      .viewPill button[aria-pressed='true']::before {
+        background: var(--ink);
+      }
+
+      /* 지도 */
+      .mapArea {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+      }
+      .map {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 390px;
+        height: 320px;
+      }
+      .pin {
+        position: absolute;
+        transform: translate(-50%, -100%);
+        min-height: 48px;
+        padding: 5px 12px 6px;
+        border-radius: 10px;
+        background: var(--page);
+        border: 1.5px solid var(--ink);
+        text-align: left;
+        white-space: nowrap;
+        box-shadow: 0 8px 16px -8px rgb(70 40 17 / 0.5);
+      }
+      .pin::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: -6px;
+        width: 10px;
+        height: 10px;
+        background: inherit;
+        border: solid var(--ink);
+        border-width: 0 1.5px 1.5px 0;
+        transform: translateX(-50%) rotate(45deg);
+      }
+      .pin b {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .pin span {
+        display: block;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+      .pin.isMine {
+        background: var(--ink);
+        color: var(--page);
+      }
+      .schoolMark {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px 3px 4px;
+        border-radius: 16px;
+        background: var(--page);
+        border: 1.5px dashed var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .schoolMark img {
+        width: 22px;
+        height: 22px;
+      }
+
+      .sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: 256px;
+        display: flex;
+        flex-direction: column;
+        background: var(--page);
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -10px 28px -14px rgb(70 40 17 / 0.45);
+      }
+      .handle {
+        flex: none;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        width: 100%;
+      }
+      .handle i {
+        width: 40px;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--sub);
+        margin-bottom: 14px;
+      }
+      .sheetHead {
+        flex: none;
+        margin-top: -14px;
+        padding: 0 20px 4px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--sub);
+      }
+      .rows {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        list-style: none;
+      }
+      .item {
+        display: block;
+        padding: 18px 0;
+        margin: 0 20px;
+      }
+      .rows li + li .item {
+        border-top: 1px solid var(--line);
+      }
+      .item h3 {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 24px;
+      }
+      .item h3 > span:first-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      /* 상태 표시: 뜻은 글자로 전하고, 모양(채움·테두리·점선·바탕)은 거들기만 한다 */
+      .status {
+        flex: none;
+        height: 24px;
+        padding: 0 8px;
+        border: 1.5px solid transparent;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 21px;
+        white-space: nowrap;
+      }
+      .status.closing {
+        background: var(--action);
+        color: var(--page);
+      }
+      .status.soon {
+        border-color: var(--ink);
+      }
+      .status.unknown {
+        border: 1.5px dashed var(--sub);
+        color: var(--sub);
+      }
+      .status.closed {
+        background: var(--line);
+        color: var(--sub);
+      }
+      .when {
+        margin-top: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .meta {
+        display: flex;
+        gap: 12px;
+        margin-top: 4px;
+        font-size: 13px;
+        color: var(--sub);
+        line-height: 1.5;
+      }
+
+      /* 펼친 메뉴: 상단 바에 이어 붙여 내려오고, 아래 지도 화면은 어둡게 */
+      .iconButton[aria-expanded='true'] {
+        border-radius: 12px;
+        background: var(--band);
+      }
+      .scrim {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        background: rgb(36 20 8 / 0.48);
+      }
+      .menu {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 280px;
+        list-style: none;
+        padding-top: 67px;
+        background: var(--page);
+        box-shadow: -16px 0 28px -16px rgb(36 20 8 / 0.5);
+      }
+      .menuClose {
+        position: absolute;
+        z-index: 3;
+        top: 11px;
+        right: 7px;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+      }
+      .menu li {
+        margin: 0 20px;
+        border-top: 1px solid var(--line);
+      }
+      .menu button,
+      .menu a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 56px;
+        font-size: 16px;
+        font-weight: 700;
+        text-align: left;
+      }
+      .menuTitle {
+        position: absolute;
+        z-index: 3;
+        top: 0;
+        right: 0;
+        width: 280px;
+        height: 67px;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .menuClose {
+        z-index: 4;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="menuIcon" viewBox="0 0 24 24">
+        <path
+          d="M4 7h16M4 12h16M4 17h16"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="downIcon" viewBox="0 0 12 12">
+        <path
+          d="M2.5 4.5 6 8l3.5-3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="checkIcon" viewBox="0 0 16 16">
+        <path
+          d="m3 8.5 3.2 3L13 4.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+
+    <main class="board">
+      <!-- 지도 화면에서 햄버거 메뉴가 펼쳐진 상태 -->
+      <section>
+        <p class="frameName">햄버거 메뉴</p>
+        <div class="phone">
+          <header class="topBar">
+            <span class="brand"
+              ><img src="../../../../src/assets/logo-3d.webp" alt="" />둥지뻐꾹</span
+            >
+            <span class="topRight"
+              ><span class="sample">예시 데이터</span
+              ><button
+                class="iconButton"
+                aria-label="메뉴"
+                aria-expanded="true"
+                aria-controls="appMenu"
+              >
+                <svg width="24" height="24"><use href="#menuIcon" /></svg></button
+            ></span>
+          </header>
+          <nav id="appMenu" aria-label="메뉴">
+            <h2 class="menuTitle">메뉴</h2>
+            <button class="menuClose" aria-label="메뉴 닫기">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 6l12 12M18 6L6 18"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <ul class="menu">
+              <li><a href="#">알림 설정</a></li>
+              <li><button>로그아웃</button></li>
+              <li><button>탈퇴</button></li>
+              <li><a href="#">제안/문의하기</a></li>
+            </ul>
+          </nav>
+          <div class="scrim" aria-hidden="true"></div>
+          <div class="controls" inert>
+            <div class="searchPill">
+              <button aria-label="학교 필터: 가온대학교">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle
+                    cx="10.5"
+                    cy="10.5"
+                    r="6.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                  />
+                  <path
+                    d="m15.5 15.5 5 5"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  /></svg
+                >가온대학교<svg width="12" height="12" aria-hidden="true">
+                  <use href="#downIcon" />
+                </svg>
+              </button>
+              <button aria-label="지역 필터: 전체 지역">
+                전체 지역<svg width="12" height="12" aria-hidden="true">
+                  <use href="#downIcon" />
+                </svg>
+              </button>
+            </div>
+            <div class="pillRow">
+              <button class="togglePill" role="switch" aria-checked="false" aria-label="마감 포함">
+                <span class="ring"
+                  ><svg width="12" height="12" aria-hidden="true">
+                    <use href="#checkIcon" /></svg></span
+                >마감 포함
+              </button>
+              <div class="viewPill" role="group" aria-label="보기 전환">
+                <button aria-pressed="true" aria-label="지도 보기">지도</button>
+                <button aria-pressed="false" aria-label="게시판 보기">게시판</button>
+              </div>
+            </div>
+          </div>
+          <div class="mapArea" inert>
+            <svg
+              class="map"
+              viewBox="0 0 390 320"
+              role="img"
+              aria-label="서울 북동쪽을 단순하게 그린 예시 지도"
+            >
+              <rect width="390" height="320" fill="#EFEDE6" />
+              <path d="M0 0h96l-26 56-70 22zM300 150l90-24v110l-70-10z" fill="#D5E3C8" />
+              <path
+                d="M-10 262C70 232 150 268 226 236s110-10 174-38"
+                fill="none"
+                stroke="#BFD7E4"
+                stroke-width="20"
+              />
+              <g fill="none" stroke="#FFF" stroke-linecap="round">
+                <path d="M-10 120 160 96l110 40 130-20" stroke-width="12" />
+                <path d="M120-10l26 130-30 210M292-10l-34 150 38 190" stroke-width="9" />
+                <path d="M0 196l146-22 112 12 132-34M40 40l140 20 210-22" stroke-width="5" />
+              </g>
+              <g font-size="12" font-weight="600" fill="#6B5C52">
+                <text x="28" y="156">성북구</text>
+                <text x="304" y="100">동대문구</text>
+              </g>
+            </svg>
+            <span class="schoolMark" style="left: 22px; top: 178px"
+              ><img src="../../../../src/assets/fluent/school.png" alt="" />가온대학교</span
+            >
+            <button
+              class="pin isMine"
+              style="left: 118px; top: 140px"
+              aria-label="가온대학교 기숙사 추가모집, 접수 중, 마감 D-3, 내 학교"
+            >
+              <b>가온대 기숙사</b><span>마감 D-3</span>
+            </button>
+            <button
+              class="pin"
+              style="left: 282px; top: 194px"
+              aria-label="나래학사 2027년 정기모집, 접수 예정, 시작 D-8, 1월 5일"
+            >
+              <b>나래학사</b><span>시작 D-8</span>
+            </button>
+
+            <div class="sheet">
+              <button class="handle" aria-label="목록 시트 끌어올리기"><i></i></button>
+              <h2 class="sheetHead">모집 3곳</h2>
+              <ul class="rows">
+                <li>
+                  <a class="item" href="#">
+                    <h3>
+                      <span>가온대학교 기숙사 추가모집</span
+                      ><span class="status closing">마감 D-3</span>
+                    </h3>
+                    <p class="when">12.24 ~ 12.31</p>
+                    <p class="meta"><span>월 28만 원</span><span>서울 성북구</span></p>
+                  </a>
+                </li>
+                <li>
+                  <a class="item" href="#">
+                    <h3>
+                      <span>나래학사 2027년 정기모집</span><span class="status soon">시작 D-8</span>
+                    </h3>
+                    <p class="when">1.5 ~ 1.16</p>
+                    <p class="meta"><span>월 18만 원</span><span>서울 동대문구</span></p>
+                  </a>
+                </li>
+                <li>
+                  <a class="item" href="#">
+                    <h3>
+                      <span>다솜학사 수시모집</span><span class="status unknown">마감 미확인</span>
+                    </h3>
+                    <p class="when">12.20부터</p>
+                    <p class="meta"><span>가격 미확인</span><span>위치 미확인</span></p>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>둥지뻐꾹 MVP 시안 v3 - 브랜드 개성 중심</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css"
+    />
+    <style>
+      :root {
+        --page: #ffffff;
+        --band: #f7f6f4;
+        --action: #b75e00;
+        --actionHover: #9c5000;
+        --ink: #241408;
+        --sub: #6b5c52;
+        --line: #ebe7e3;
+        /* 아래 4개는 3D 로고에서 가져온 장식용 색 (시안 전용, 확정 토큰 아님) */
+        --chick: #fb8c1e;
+        --yolk: #ffe28c;
+        --nest: #d9bfa6;
+        --nestSoft: #f6eadf;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          'Wanted Sans Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: var(--nestSoft);
+        word-break: keep-all;
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage {
+        display: flex;
+        gap: 40px;
+        padding: 32px;
+        width: max-content;
+        margin: 0 auto;
+      }
+      .stage h2 {
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+      .phone {
+        width: 390px;
+        height: 844px;
+        position: relative;
+        overflow: hidden;
+        background: var(--page);
+        display: flex;
+        flex-direction: column;
+        border-radius: 36px;
+        box-shadow: 0 24px 48px -24px rgb(70 40 17 / 0.38);
+      }
+      button,
+      a {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button {
+        border: 0;
+        background: none;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      svg {
+        display: block;
+      }
+      .icon {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+
+      /* 장난감처럼 눌리는 아랫단 */
+      .toy {
+        border: 2px solid var(--ink);
+        box-shadow: 0 4px 0 var(--ink);
+        transition:
+          transform 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+          box-shadow 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .toy:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .toy {
+          transition: none;
+        }
+      }
+
+      .topBar {
+        height: 64px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px 0 16px;
+        background: var(--page);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+      }
+      .brand strong {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .topRight {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .sample {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--sub);
+        border: 1px dashed var(--sub);
+        border-radius: 99px;
+        padding: 2px 8px;
+      }
+      .iconBtn {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+      }
+
+      .controls {
+        flex: none;
+        padding: 2px 16px 14px;
+        background: var(--page);
+      }
+      .search {
+        width: 100%;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 16px 0 10px;
+        border-radius: 99px;
+        background: var(--page);
+        text-align: left;
+      }
+      .search img {
+        width: 44px;
+        height: 44px;
+      }
+      .search span {
+        flex: 1;
+        min-width: 0;
+      }
+      .search b {
+        display: block;
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+      .search small {
+        display: block;
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .switchRow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .segment {
+        display: flex;
+        padding: 3px;
+        background: var(--band);
+        border-radius: 99px;
+      }
+      .segment button {
+        height: 46px;
+        min-width: 92px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border-radius: 99px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--sub);
+      }
+      .segment button[aria-pressed='true'] {
+        background: var(--ink);
+        color: var(--page);
+      }
+      .segment .icon {
+        width: 19px;
+        height: 19px;
+      }
+      .closedToggle {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        border-radius: 99px;
+        padding: 0 4px;
+      }
+      .knob {
+        width: 62px;
+        height: 34px;
+        border-radius: 99px;
+        border: 2px solid var(--ink);
+        display: flex;
+        align-items: center;
+        padding: 0 3px;
+        font-size: 11px;
+        font-weight: 800;
+        gap: 5px;
+      }
+      .knob i {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--ink);
+        flex: none;
+      }
+      .closedToggle[aria-checked='true'] .knob {
+        background: var(--yolk);
+        flex-direction: row-reverse;
+      }
+
+      /* 상태 표시: 색과 글자를 함께 */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 99px;
+        font-size: 13px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .badge .icon {
+        width: 15px;
+        height: 15px;
+        stroke-width: 2.8;
+      }
+      .open {
+        background: var(--action);
+        color: var(--page);
+      }
+      .soon {
+        background: var(--yolk);
+        color: var(--ink);
+      }
+      .unsure {
+        background: var(--page);
+        color: var(--ink);
+        border: 2px dashed var(--sub);
+      }
+      .closed {
+        background: var(--sub);
+        color: var(--page);
+      }
+      .noPlace {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 700;
+        color: var(--ink);
+        text-decoration: underline dotted;
+        text-underline-offset: 4px;
+      }
+      .noPlace .icon {
+        width: 15px;
+        height: 15px;
+      }
+
+      /* 지도 */
+      .mapArea {
+        flex: 1;
+        position: relative;
+        min-height: 0;
+      }
+      .mapArt {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 390px;
+        height: 300px;
+      }
+      .pin {
+        position: absolute;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 14px 0 8px;
+        border-radius: 99px;
+        background: var(--page);
+        font-size: 15px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .pin::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: -10px;
+        width: 12px;
+        height: 12px;
+        margin-left: -6px;
+        background: inherit;
+        border-right: 2px solid var(--ink);
+        border-bottom: 2px solid var(--ink);
+        transform: rotate(45deg);
+      }
+      .pin {
+        min-height: 58px;
+      }
+      .pin img {
+        width: 34px;
+        height: 34px;
+      }
+      .pin small {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .pin.mine {
+        background: var(--yolk);
+        left: 18px;
+        top: 34px;
+      }
+      .pin.mine img {
+        width: 42px;
+        height: 42px;
+      }
+      .pin.other {
+        left: 232px;
+        top: 76px;
+      }
+      .schoolSpot {
+        position: absolute;
+        left: 58px;
+        top: 112px;
+        width: 74px;
+        height: 26px;
+        border-radius: 50%;
+        border: 3px solid var(--action);
+        background: rgb(251 140 30 / 0.22);
+      }
+
+      .sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 420px;
+        bottom: 0;
+        background: var(--page);
+        border-radius: 32px 32px 0 0;
+        box-shadow: 0 -12px 28px -12px rgb(70 40 17 / 0.3);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+      }
+      .handle {
+        height: 44px;
+        margin-bottom: -16px;
+        width: 120px;
+        align-self: center;
+        display: grid;
+        place-items: start center;
+        padding-top: 10px;
+      }
+      .handle i {
+        width: 48px;
+        height: 6px;
+        border-radius: 9px;
+        background: var(--nest);
+      }
+      .sheetHead {
+        padding: 0 20px 10px;
+      }
+      .sheetHead h3 {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+      }
+      .sheetHead p {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .peeker {
+        position: absolute;
+        right: 14px;
+        top: -58px;
+        width: 104px;
+        height: 104px;
+        pointer-events: none;
+      }
+      .sheetList {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 0 20px 24px;
+      }
+      .card {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border-radius: 24px;
+        margin-bottom: 18px;
+      }
+      .photo {
+        position: relative;
+        height: 190px;
+        border-radius: 24px;
+        overflow: hidden;
+      }
+      .photo > svg {
+        width: 100%;
+        height: 100%;
+      }
+      .photo .badge {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        height: 34px;
+        font-size: 15px;
+      }
+      .cardTitle {
+        display: block;
+        margin-top: 8px;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.35;
+      }
+      .cardMeta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--sub);
+        margin-top: 2px;
+      }
+      .cardMeta b {
+        font-size: 18px;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      /* 게시판 */
+      .scroll {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+      }
+      .board {
+        background: var(--band);
+        padding: 14px 14px 24px;
+        border-radius: 32px 32px 0 0;
+      }
+      .listHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6px 10px;
+      }
+      .listHead h3 {
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .listHead span {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 82px 1fr;
+        gap: 12px;
+        width: 100%;
+        text-align: left;
+        padding: 12px;
+        margin-bottom: 10px;
+        background: var(--page);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: 0 14px 28px -22px rgb(70 40 17 / 0.34);
+      }
+      .tile {
+        width: 82px;
+        height: 82px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        align-self: center;
+      }
+      .tile img {
+        width: 68px;
+        height: 68px;
+      }
+      .row h4 {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.35;
+        margin: 6px 0 2px;
+      }
+      .row p {
+        font-size: 13px;
+        color: var(--sub);
+        line-height: 1.55;
+      }
+      .row p b {
+        font-size: 16px;
+        color: var(--ink);
+        margin-right: 8px;
+      }
+      .rowTop {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--sub);
+      }
+      .row.ended {
+        background: var(--band);
+        border: 2px solid var(--nest);
+        box-shadow: none;
+      }
+      .row.ended img {
+        filter: grayscale(1);
+      }
+
+      /* 상세 */
+      .hero {
+        position: relative;
+        height: 220px;
+        flex: none;
+      }
+      .hero > svg {
+        width: 100%;
+        height: 100%;
+      }
+      .back {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--page);
+        display: grid;
+        place-items: center;
+      }
+      .body {
+        position: relative;
+        margin-top: -26px;
+        background: var(--page);
+        border-radius: 30px 30px 0 0;
+        padding: 22px 20px 28px;
+      }
+      .body h3 {
+        font-size: 25px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.3;
+        margin-top: 10px;
+        text-wrap: balance;
+      }
+      .countdown {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 24px;
+        background: var(--yolk);
+      }
+      .countdown img {
+        width: 58px;
+        height: 58px;
+        flex: none;
+      }
+      .countdown strong {
+        display: block;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .countdown span {
+        font-size: 14px;
+      }
+      .facts {
+        margin-top: 10px;
+      }
+      .facts div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+      }
+      .facts dt {
+        color: var(--sub);
+        white-space: nowrap;
+      }
+      .facts dd {
+        font-weight: 700;
+        text-align: right;
+      }
+      .sectionTitle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 19px;
+        font-weight: 800;
+        margin: 28px 0 10px;
+      }
+      .sectionTitle img {
+        width: 36px;
+        height: 36px;
+      }
+      .price {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .price small {
+        font-size: 16px;
+        font-weight: 700;
+        margin-right: 6px;
+      }
+      .miniMap {
+        height: 116px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+      .miniMap svg {
+        width: 100%;
+        height: 100%;
+      }
+      .place {
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .gallery {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+      }
+      .gallery svg {
+        width: 156px;
+        height: 108px;
+        border-radius: 18px;
+        flex: none;
+      }
+      .source {
+        margin-top: 28px;
+        padding: 16px;
+        border-radius: 20px;
+        background: var(--band);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .source h4 {
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      .source a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-weight: 700;
+        text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+      .source p {
+        color: var(--sub);
+      }
+      .actionBar {
+        flex: none;
+        padding: 12px 20px 22px;
+        background: var(--page);
+        border-top: 1px solid var(--line);
+      }
+      .original {
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 20px;
+        background: var(--action);
+        color: var(--page);
+        font-size: 18px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .original:hover,
+      .original:active {
+        background: var(--actionHover);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 공통 그림: 아이콘과 직접 그린 시설 사진 -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="iMenu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="iDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="iBack" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+      <symbol id="iMap" viewBox="0 0 24 24">
+        <path d="M3 6.5 9 4l6 2.5L21 4v13.500L15 20l-6-2.500L3 20zM9 4v13.500M15 6.500V20" />
+      </symbol>
+      <symbol id="iList" viewBox="0 0 24 24">
+        <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
+      </symbol>
+      <symbol id="iClock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.500" />
+        <path d="M12 7.500V12l3 2" />
+      </symbol>
+      <symbol id="iSoon" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></symbol>
+      <symbol id="iAsk" viewBox="0 0 24 24">
+        <path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18h.01" />
+      </symbol>
+      <symbol id="iEnd" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+      <symbol id="iPinOff" viewBox="0 0 24 24">
+        <path
+          d="M12 21s-6.500-5.800-6.500-11a6.500 6.500 0 0 1 13 0c0 5.200-6.500 11-6.500 11zM4 4l16 16"
+        />
+      </symbol>
+      <symbol id="iOut" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5" /></symbol>
+
+      <!-- 가온대학교 기숙사 -->
+      <symbol id="dormGaon" viewBox="0 0 350 200" preserveAspectRatio="xMidYMid slice">
+        <rect width="350" height="200" fill="#CFE6F5" />
+        <circle cx="300" cy="42" r="22" fill="#FFE28C" />
+        <path d="M0 160q80-34 170-10t180-8v58H0z" fill="#B9D9A0" />
+        <rect x="70" y="56" width="150" height="112" rx="10" fill="#F4A261" />
+        <rect x="62" y="46" width="166" height="18" rx="9" fill="#8A5A3B" />
+        <rect x="220" y="90" width="72" height="78" rx="8" fill="#F6EADF" />
+        <g fill="#FFF6D6" stroke="#8A5A3B" stroke-width="3">
+          <rect x="86" y="78" width="26" height="24" rx="6" />
+          <rect x="132" y="78" width="26" height="24" rx="6" />
+          <rect x="178" y="78" width="26" height="24" rx="6" />
+          <rect x="86" y="116" width="26" height="24" rx="6" />
+          <rect x="178" y="116" width="26" height="24" rx="6" />
+          <rect x="234" y="104" width="18" height="20" rx="5" />
+          <rect x="262" y="104" width="18" height="20" rx="5" />
+        </g>
+        <path d="M130 168v-42a15 15 0 0 1 30 0v42z" fill="#8A5A3B" />
+        <g fill="#6FA85A">
+          <circle cx="38" cy="132" r="26" />
+          <circle cx="318" cy="140" r="20" />
+        </g>
+        <path d="M38 150v24M318 154v20" stroke="#8A5A3B" stroke-width="7" stroke-linecap="round" />
+        <rect y="172" width="350" height="28" fill="#D9BFA6" />
+      </symbol>
+      <!-- 나래학사 -->
+      <symbol id="hallNarae" viewBox="0 0 350 200" preserveAspectRatio="xMidYMid slice">
+        <rect width="350" height="200" fill="#FDE9C8" />
+        <rect x="40" y="70" width="120" height="104" rx="10" fill="#FFF" />
+        <path d="M30 76 100 34l70 42z" fill="#C8643C" />
+        <rect x="170" y="52" width="130" height="122" rx="12" fill="#D9BFA6" />
+        <g fill="#9FC9E3">
+          <rect x="58" y="94" width="30" height="28" rx="6" />
+          <rect x="112" y="94" width="30" height="28" rx="6" />
+          <rect x="188" y="72" width="38" height="28" rx="6" />
+          <rect x="244" y="72" width="38" height="28" rx="6" />
+          <rect x="188" y="114" width="38" height="28" rx="6" />
+          <rect x="244" y="114" width="38" height="28" rx="6" />
+        </g>
+        <rect x="86" y="134" width="28" height="40" rx="8" fill="#8A5A3B" />
+        <rect y="172" width="350" height="28" fill="#A9CE8F" />
+      </symbol>
+      <!-- 내부 사진 -->
+      <symbol id="room" viewBox="0 0 156 108" preserveAspectRatio="xMidYMid slice">
+        <rect width="156" height="108" fill="#F6EADF" />
+        <rect
+          x="16"
+          y="14"
+          width="46"
+          height="36"
+          rx="6"
+          fill="#CFE6F5"
+          stroke="#8A5A3B"
+          stroke-width="3"
+        />
+        <rect x="70" y="58" width="76" height="26" rx="8" fill="#F4A261" />
+        <rect x="74" y="50" width="24" height="14" rx="6" fill="#FFF" />
+        <path
+          d="M74 84v10M142 84v10M12 68h44M18 68v28M50 68v28"
+          stroke="#8A5A3B"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+        <rect y="94" width="156" height="14" fill="#D9BFA6" />
+      </symbol>
+      <symbol id="lounge" viewBox="0 0 156 108" preserveAspectRatio="xMidYMid slice">
+        <rect width="156" height="108" fill="#E4F0DA" />
+        <rect x="34" y="50" width="88" height="30" rx="12" fill="#6FA85A" />
+        <rect x="24" y="64" width="108" height="24" rx="11" fill="#5C914A" />
+        <circle cx="136" cy="30" r="13" fill="#FFE28C" />
+        <path d="M136 42v52" stroke="#8A5A3B" stroke-width="4" />
+        <rect y="94" width="156" height="14" fill="#D9BFA6" />
+      </symbol>
+    </svg>
+
+    <main class="stage">
+      <!-- 1. 모집 지도 -->
+      <section aria-label="모집 지도">
+        <h2>모집 지도</h2>
+        <div class="phone" id="mapScreen">
+          <header class="topBar">
+            <div class="brand">
+              <img src="../../../../src/assets/logo-3d.webp" alt="" /><strong>둥지뻐꾹</strong>
+            </div>
+            <div class="topRight">
+              <span class="sample">예시 데이터</span
+              ><button class="iconBtn" aria-label="메뉴 열기">
+                <svg class="icon"><use href="#iMenu" /></svg>
+              </button>
+            </div>
+          </header>
+          <div class="controls">
+            <button class="search toy" aria-label="학교·지역 필터, 지금 가온대학교">
+              <img src="../../../../src/assets/fluent/magnifying_glass.png" alt="" />
+              <span><b>가온대학교</b><small>저장한 학교. 눌러서 학교·지역 바꾸기</small></span>
+              <svg class="icon"><use href="#iDown" /></svg>
+            </button>
+            <div class="switchRow">
+              <div class="segment" role="group" aria-label="보기 전환">
+                <button aria-pressed="true" aria-label="지도 보기">
+                  <svg class="icon"><use href="#iMap" /></svg>지도
+                </button>
+                <button aria-pressed="false" aria-label="게시판 보기">
+                  <svg class="icon"><use href="#iList" /></svg>게시판
+                </button>
+              </div>
+              <button
+                class="closedToggle"
+                role="switch"
+                aria-checked="false"
+                aria-label="마감 포함"
+              >
+                마감 포함<span class="knob"><i></i>끔</span>
+              </button>
+            </div>
+          </div>
+          <div class="mapArea">
+            <svg
+              class="mapArt"
+              viewBox="0 0 390 300"
+              role="img"
+              aria-label="가온대학교 주변 예시 지도"
+            >
+              <rect width="390" height="300" fill="#F3EDE4" />
+              <path d="M250-10h150v100q-50 24-100-6t-50-94z" fill="#CFE5B8" />
+              <path d="M-10 214q110-42 200-6t210-22v46q-120 46-210 20T-10 276z" fill="#BFDDF0" />
+              <rect x="22" y="112" width="150" height="70" rx="22" fill="#FFF0BF" />
+              <g fill="none" stroke="#FFF" stroke-linecap="round">
+                <path d="M-10 96q130 18 220-6t200 14" stroke-width="16" />
+                <path d="M190-10q-12 110 14 180t2 150" stroke-width="13" />
+                <path
+                  d="M-10 196h110q60 0 104-28t200-24M306 90l18 210M62 96l-14 100"
+                  stroke-width="8"
+                />
+              </g>
+              <g fill="#A9CE8F">
+                <circle cx="300" cy="34" r="11" />
+                <circle cx="326" cy="52" r="8" />
+                <circle cx="354" cy="28" r="13" />
+              </g>
+              <g font-size="13" font-weight="700" fill="#6B5C52">
+                <text x="218" y="176">동대문구</text>
+                <text x="112" y="62">성북구</text>
+              </g>
+            </svg>
+            <span class="schoolSpot" aria-hidden="true"></span>
+            <button
+              class="pin mine toy"
+              aria-label="내 학교 가온대학교. 기숙사 추가모집, 접수 중, 월 28만 원"
+            >
+              <img src="../../../../src/assets/fluent/school.png" alt="" />
+              <span><small>내 학교 가온대 기숙사</small>월 28만 원</span>
+            </button>
+            <button class="pin other toy" aria-label="나래학사, 접수 예정, 월 18만 원">
+              <img src="../../../../src/assets/fluent/house.png" alt="" /><span
+                ><small>나래학사</small>월 18만 원</span
+              >
+            </button>
+          </div>
+          <div class="sheet">
+            <button class="handle" aria-label="목록 끌어올리기"><i></i></button>
+            <img class="peeker" src="../../../../src/assets/logo-3d.webp" alt="" />
+            <div class="sheetHead">
+              <h3>모집 공고 3개</h3>
+              <p>지도에는 위치를 아는 2곳만 보여요</p>
+            </div>
+            <div class="sheetList">
+              <button class="card" aria-label="가온대학교 기숙사 추가모집 상세 보기">
+                <span class="photo" style="display: block; height: 184px">
+                  <svg aria-hidden="true"><use href="#dormGaon" /></svg>
+                  <span class="badge open"
+                    ><svg class="icon"><use href="#iClock" /></svg>접수 중 D-3</span
+                  >
+                </span>
+                <span class="cardTitle">가온대학교 기숙사 추가모집</span>
+                <span class="cardMeta"
+                  ><span>서울 성북구, 12.24 ~ 12.31</span><b>월 28만 원</b></span
+                >
+              </button>
+              <button class="card" aria-label="나래학사 2027년 정기모집 상세 보기">
+                <span class="photo" style="display: block">
+                  <svg aria-hidden="true"><use href="#hallNarae" /></svg>
+                  <span class="badge soon"
+                    ><svg class="icon"><use href="#iSoon" /></svg>접수 예정</span
+                  >
+                </span>
+                <span class="cardTitle">나래학사 2027년 정기모집</span>
+                <span class="cardMeta"
+                  ><span>서울 동대문구, 1.5 ~ 1.16</span><b>월 18만 원</b></span
+                >
+              </button>
+              <button class="card" aria-label="다솜학사 수시모집 상세 보기">
+                <span class="cardTitle">다솜학사 수시모집</span>
+                <span class="badge unsure"
+                  ><svg class="icon"><use href="#iAsk" /></svg>마감 미확인</span
+                >
+                <span class="cardMeta"
+                  ><span><span class="noPlace">위치 미확인</span>, 12.20 ~ 마감일 없음</span
+                  ><b>가격 미확인</b></span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 게시판 -->
+      <section aria-label="게시판">
+        <h2>게시판</h2>
+        <div class="phone" id="boardScreen">
+          <header class="topBar">
+            <div class="brand">
+              <img src="../../../../src/assets/logo-3d.webp" alt="" /><strong>둥지뻐꾹</strong>
+            </div>
+            <div class="topRight">
+              <span class="sample">예시 데이터</span
+              ><button class="iconBtn" aria-label="메뉴 열기">
+                <svg class="icon"><use href="#iMenu" /></svg>
+              </button>
+            </div>
+          </header>
+          <div class="controls">
+            <button class="search toy" aria-label="학교·지역 필터, 지금 가온대학교">
+              <img src="../../../../src/assets/fluent/magnifying_glass.png" alt="" />
+              <span><b>가온대학교</b><small>저장한 학교. 눌러서 학교·지역 바꾸기</small></span>
+              <svg class="icon"><use href="#iDown" /></svg>
+            </button>
+            <div class="switchRow">
+              <div class="segment" role="group" aria-label="보기 전환">
+                <button aria-pressed="false" aria-label="지도 보기">
+                  <svg class="icon"><use href="#iMap" /></svg>지도
+                </button>
+                <button aria-pressed="true" aria-label="게시판 보기">
+                  <svg class="icon"><use href="#iList" /></svg>게시판
+                </button>
+              </div>
+              <button class="closedToggle" role="switch" aria-checked="true" aria-label="마감 포함">
+                마감 포함<span class="knob"><i></i>켬</span>
+              </button>
+            </div>
+          </div>
+          <div class="scroll board">
+            <div class="listHead">
+              <h3>모집 공고 4개</h3>
+              <span>새로 올라온 순</span>
+            </div>
+
+            <button class="row" aria-label="가온대학교 기숙사 추가모집 상세 보기">
+              <span class="tile" style="background: var(--yolk)"
+                ><img src="../../../../src/assets/fluent/school.png" alt=""
+              /></span>
+              <div>
+                <div class="rowTop">
+                  <span class="badge open"
+                    ><svg class="icon"><use href="#iClock" /></svg>접수 중 D-3</span
+                  ><span>12.24 게시</span>
+                </div>
+                <h4>가온대학교 기숙사 추가모집</h4>
+                <p><b>월 28만 원</b>서울 성북구<br />대학 기숙사, 12.24 ~ 12.31</p>
+              </div>
+            </button>
+
+            <button class="row" aria-label="나래학사 2027년 정기모집 상세 보기">
+              <span class="tile" style="background: #ffe3c7"
+                ><img src="../../../../src/assets/fluent/house.png" alt=""
+              /></span>
+              <div>
+                <div class="rowTop">
+                  <span class="badge soon"
+                    ><svg class="icon"><use href="#iSoon" /></svg>접수 예정</span
+                  ><span>12.22 게시</span>
+                </div>
+                <h4>나래학사 2027년 정기모집</h4>
+                <p><b>월 18만 원</b>서울 동대문구<br />지역학사, 1.5 ~ 1.16</p>
+              </div>
+            </button>
+
+            <button class="row" aria-label="다솜학사 수시모집 상세 보기">
+              <span class="tile" style="background: #dcedf8"
+                ><img src="../../../../src/assets/fluent/pencil.png" alt=""
+              /></span>
+              <div>
+                <div class="rowTop">
+                  <span class="badge unsure"
+                    ><svg class="icon"><use href="#iAsk" /></svg>마감 미확인</span
+                  ><span>12.20 게시</span>
+                </div>
+                <h4>다솜학사 수시모집</h4>
+                <p>
+                  <b>가격 미확인</b
+                  ><span class="noPlace"
+                    ><svg class="icon"><use href="#iPinOff" /></svg>위치 미확인</span
+                  ><br />지역학사, 12.20 ~ 마감일 없음
+                </p>
+              </div>
+            </button>
+
+            <button class="row ended" aria-label="라온학사 정기모집, 마감. 상세 보기">
+              <span class="tile" style="background: var(--line)"
+                ><img src="../../../../src/assets/fluent/house.png" alt=""
+              /></span>
+              <div>
+                <div class="rowTop">
+                  <span class="badge closed"
+                    ><svg class="icon"><use href="#iEnd" /></svg>마감</span
+                  ><span>12.1 게시</span>
+                </div>
+                <h4>라온학사 정기모집</h4>
+                <p><b>월 22만 원</b>서울 종로구<br />지역학사, 12.1 ~ 12.12</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 모집 상세 -->
+      <section aria-label="모집 상세">
+        <h2>모집 상세</h2>
+        <div class="phone" id="detailScreen">
+          <header class="topBar">
+            <div class="brand">
+              <img src="../../../../src/assets/logo-3d.webp" alt="" /><strong>둥지뻐꾹</strong>
+            </div>
+            <div class="topRight">
+              <span class="sample">예시 데이터</span
+              ><button class="iconBtn" aria-label="메뉴 열기">
+                <svg class="icon"><use href="#iMenu" /></svg>
+              </button>
+            </div>
+          </header>
+          <div class="scroll">
+            <div class="hero">
+              <svg role="img" aria-label="가온대학교 기숙사 예시 그림">
+                <use href="#dormGaon" />
+              </svg>
+              <button class="back toy" aria-label="목록으로 돌아가기">
+                <svg class="icon"><use href="#iBack" /></svg>
+              </button>
+            </div>
+            <div class="body">
+              <span class="badge open"
+                ><svg class="icon"><use href="#iClock" /></svg>접수 중 D-3</span
+              >
+              <h3>가온대학교 기숙사 추가모집</h3>
+              <div class="countdown">
+                <img src="../../../../src/assets/fluent/calendar.png" alt="" />
+                <div><strong>마감까지 3일</strong><span>12.31에 접수가 끝나요</span></div>
+              </div>
+              <dl class="facts">
+                <div>
+                  <dt>대상 학교</dt>
+                  <dd>가온대학교</dd>
+                </div>
+                <div>
+                  <dt>모집 지역</dt>
+                  <dd>해당 없음</dd>
+                </div>
+                <div>
+                  <dt>신청 기간</dt>
+                  <dd>12.24 ~ 12.31</dd>
+                </div>
+              </dl>
+
+              <h4 class="sectionTitle">
+                <img src="../../../../src/assets/fluent/money_bag.png" alt="" />비용
+              </h4>
+              <p class="price"><small>월</small>28만 원</p>
+
+              <h4 class="sectionTitle">
+                <img src="../../../../src/assets/fluent/world_map.png" alt="" />위치
+              </h4>
+              <p class="place">서울 성북구</p>
+              <div class="miniMap">
+                <svg
+                  viewBox="0 0 350 116"
+                  preserveAspectRatio="xMidYMid slice"
+                  role="img"
+                  aria-label="서울 성북구 예시 지도"
+                >
+                  <rect width="350" height="116" fill="#F3EDE4" />
+                  <path d="M250 0h100v64q-60 14-100-64z" fill="#CFE5B8" />
+                  <path
+                    d="M0 76q120-26 200 0t150-6M120 0l30 116M0 30h110"
+                    fill="none"
+                    stroke="#FFF"
+                    stroke-width="11"
+                  />
+                  <ellipse cx="190" cy="70" rx="22" ry="8" fill="#241408" opacity=".18" />
+                  <path
+                    d="M190 70c-10-12-18-20-18-30a18 18 0 0 1 36 0c0 10-8 18-18 30z"
+                    fill="#B75E00"
+                    stroke="#241408"
+                    stroke-width="2.500"
+                  />
+                  <circle cx="190" cy="40" r="7" fill="#FFF" />
+                </svg>
+              </div>
+
+              <h4 class="sectionTitle">사진</h4>
+              <div class="gallery" tabindex="0" aria-label="시설 예시 사진">
+                <svg role="img" aria-label="방 예시 그림"><use href="#room" /></svg>
+                <svg role="img" aria-label="휴게실 예시 그림"><use href="#lounge" /></svg>
+                <svg
+                  role="img"
+                  aria-label="건물 예시 그림"
+                  viewBox="0 0 350 200"
+                  preserveAspectRatio="xMidYMid slice"
+                >
+                  <use href="#dormGaon" width="350" height="200" />
+                </svg>
+              </div>
+
+              <div class="source">
+                <h4>출처</h4>
+                <p>공식 홈페이지</p>
+                <a href="https://dorm.example.ac.kr" onclick="return false"
+                  >https://dorm.example.ac.kr</a
+                >
+                <p>마지막 확인 12.28 09:12</p>
+              </div>
+            </div>
+          </div>
+          <div class="actionBar">
+            <a
+              class="original toy"
+              href="https://dorm.example.ac.kr"
+              onclick="return false"
+              aria-label="원문 보기, 공식 홈페이지로 이동"
+              >원문 보기<svg class="icon"><use href="#iOut" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

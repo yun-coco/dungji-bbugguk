@@ -1,0 +1,2003 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>둥지뻐꾹 MVP 시안 v1: 사진 중심</title>
+    <style>
+      @import url('../node_modules/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css');
+      :root {
+        --page: #fff;
+        --band: #f7f6f4;
+        --action: #b75e00;
+        --actionHover: #9c5000;
+        --ink: #241408;
+        --sub: #6b5c52;
+        --line: #ebe7e3;
+        --float: 0 8px 24px -8px rgb(70 40 17 / 0.3);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #e9e6e2;
+        color: var(--ink);
+        font-family:
+          'Wanted Sans Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui,
+          sans-serif;
+        word-break: keep-all;
+        -webkit-font-smoothing: antialiased;
+        letter-spacing: -0.01em;
+      }
+      .board {
+        display: flex;
+        gap: 40px;
+        padding: 32px;
+        width: max-content;
+        margin: 0 auto;
+      }
+      .frame > h1 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .screen {
+        width: 390px;
+        height: 844px;
+        background: var(--page);
+        border-radius: 36px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        box-shadow:
+          0 0 0 1px #d8d3cd,
+          0 30px 60px -30px rgb(70 40 17 / 0.4);
+      }
+      .defs {
+        position: absolute;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        letter-spacing: inherit;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      h2 {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.35;
+      }
+      .topBar {
+        height: 56px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 10px 0 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--page);
+        z-index: 5;
+      }
+      .topBar strong {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .sample {
+        font-size: 11px;
+        color: var(--sub);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 2px 8px;
+      }
+      .topBar .iconButton {
+        margin-left: auto;
+      }
+      .iconButton {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .searchPill {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        height: 64px;
+        padding: 0 10px 0 18px;
+        border-radius: 99px;
+        background: var(--page);
+        border: 1px solid var(--line);
+        box-shadow: var(--float);
+        text-align: left;
+      }
+      .searchPill span {
+        display: grid;
+        flex: 1;
+        line-height: 1.3;
+      }
+      .searchPill b {
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .searchPill small {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .searchPill i {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--action);
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .filters {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .toggle,
+      .segment {
+        height: 48px;
+        background: var(--page);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        box-shadow: 0 4px 12px -6px rgb(70 40 17 / 0.28);
+      }
+      .toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 16px 0 12px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .toggle em {
+        font-style: normal;
+        font-size: 12px;
+        color: var(--sub);
+      }
+      .track {
+        width: 34px;
+        height: 20px;
+        border-radius: 99px;
+        background: #8a7d73;
+        padding: 2px;
+        display: flex;
+      }
+      .track span {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .toggle[aria-checked='true'] .track {
+        background: var(--ink);
+        justify-content: flex-end;
+      }
+      .segment {
+        display: flex;
+        padding: 1px;
+      }
+      .segment button {
+        min-width: 64px;
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 99px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .segment button[aria-pressed='true'] {
+        background: var(--ink);
+        color: #fff;
+      }
+      .mapMain {
+        position: relative;
+        flex: 1;
+        overflow: hidden;
+      }
+      .mapArt {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .mapTop {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 12px;
+        z-index: 2;
+      }
+      .mySchool {
+        position: absolute;
+        left: 38px;
+        top: 196px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px 8px 10px;
+        border-radius: 16px;
+        background: var(--ink);
+        color: #fff;
+        box-shadow:
+          0 0 0 8px rgb(36 20 8 / 0.12),
+          var(--float);
+      }
+      .mySchool span {
+        display: grid;
+        font-size: 11px;
+        line-height: 1.3;
+      }
+      .mySchool b {
+        font-size: 13px;
+      }
+      .pin {
+        position: absolute;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 14px;
+        border-radius: 99px;
+        background: var(--page);
+        font-size: 14px;
+        font-weight: 800;
+        box-shadow:
+          0 0 0 1px rgb(36 20 8 / 0.1),
+          var(--float);
+      }
+      .pin.selected {
+        background: var(--ink);
+        color: #fff;
+      }
+      .sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 420px;
+        background: var(--page);
+        border-radius: 28px 28px 0 0;
+        box-shadow: 0 -10px 30px -12px rgb(70 40 17 / 0.3);
+        display: flex;
+        flex-direction: column;
+        z-index: 3;
+        transition: height 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .sheet.isOpen {
+        height: 100%;
+      }
+      .handle {
+        height: 44px;
+        flex: none;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding-top: 10px;
+        margin-bottom: -16px;
+      }
+      .handle span {
+        width: 40px;
+        height: 5px;
+        border-radius: 99px;
+        background: #cfc8c1;
+      }
+      .sheetHead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 0 20px 12px;
+        flex: none;
+      }
+      .sheetHead h2 {
+        font-size: 18px;
+      }
+      .sheetHead p,
+      .listHead p {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .sheetList,
+      .boardList {
+        overflow-y: auto;
+        scrollbar-width: none;
+      }
+      .sheetList {
+        padding: 0 20px 24px;
+        flex: 1;
+      }
+      .card + .card {
+        margin-top: 20px;
+      }
+      .card a {
+        display: block;
+        border-radius: 20px;
+      }
+      .shot {
+        position: relative;
+        height: 224px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 12px;
+        background: var(--band);
+      }
+      .sheet .shot {
+        height: 204px;
+      }
+      .photo {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .isClosed .photo {
+        filter: grayscale(0.9) contrast(0.9);
+      }
+      .badge {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 12px;
+        border-radius: 99px;
+        background: var(--page);
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px rgb(40 20 5 / 0.2);
+      }
+      .badge b {
+        color: var(--actionHover);
+        font-weight: 800;
+        margin-left: 2px;
+      }
+      .badge.closed {
+        background: var(--ink);
+        color: #fff;
+      }
+      .badge.inline {
+        position: static;
+        box-shadow: none;
+        background: var(--band);
+      }
+      .card h3 {
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 2px;
+      }
+      .meta {
+        display: flex;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--sub);
+        line-height: 1.6;
+      }
+      .noPlace {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .price {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-top: 4px;
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .price strong {
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .price strong.missing {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--sub);
+      }
+      .boardTop {
+        padding: 12px 16px;
+        flex: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .boardList {
+        flex: 1;
+        padding: 20px 20px 32px;
+      }
+      .listHead {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 14px;
+      }
+      .boardList .card + .card {
+        margin-top: 32px;
+      }
+      .detail {
+        flex: 1;
+        overflow-y: auto;
+        scrollbar-width: none;
+        padding: 8px 20px 24px;
+      }
+      .detailHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 4px;
+      }
+      .back {
+        margin-left: -10px;
+      }
+      .detail > h2 {
+        font-size: 24px;
+        margin-bottom: 12px;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 10px;
+        padding: 14px 16px;
+        background: var(--band);
+        border-radius: 16px;
+      }
+      .facts .period {
+        grid-column: 1/-1;
+        border-top: 1px solid #ded8d2;
+        padding-top: 10px;
+      }
+      dt {
+        font-size: 12px;
+        color: var(--sub);
+      }
+      dd {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .costPlace {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 16px 16px 14px;
+      }
+      .cost span {
+        display: block;
+        font-size: 12px;
+        color: var(--sub);
+      }
+      .cost b {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+      .gallery {
+        margin: 0 -20px;
+      }
+      .slides {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 20px;
+        padding: 0 20px;
+        scrollbar-width: none;
+      }
+      .slides:focus-visible {
+        outline-offset: -3px;
+      }
+      .slides figure {
+        flex: 0 0 326px;
+        height: 250px;
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        scroll-snap-align: start;
+      }
+      .slides figcaption {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        background: rgb(36 20 8 / 0.8);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 99px;
+      }
+      .source {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+      .source h3 {
+        font-size: 17px;
+        margin-bottom: 10px;
+      }
+      .source dl {
+        display: grid;
+        gap: 10px;
+      }
+      .source dd {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .actionBar {
+        flex: none;
+        padding: 12px 20px 20px;
+        border-top: 1px solid var(--line);
+        background: var(--page);
+      }
+      .primary {
+        width: 100%;
+        height: 52px;
+        border-radius: 12px;
+        background: var(--action);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        transition:
+          background-color 0.15s,
+          transform 0.15s;
+      }
+      .primary:hover {
+        background: var(--actionHover);
+      }
+      .primary:active {
+        background: var(--actionHover);
+        transform: scale(0.97);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+        .primary:active {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8fbbe0" />
+          <stop offset="1" stop-color="#f9e3c2" />
+        </linearGradient>
+        <linearGradient id="skyCool" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a9c9e3" />
+          <stop offset="1" stop-color="#eef1ee" />
+        </linearGradient>
+        <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8f9fcb" />
+          <stop offset="1" stop-color="#f6c39a" />
+        </linearGradient>
+        <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c0704b" />
+          <stop offset="1" stop-color="#9d4f34" />
+        </linearGradient>
+        <linearGradient id="stucco" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#efd9b9" />
+          <stop offset="1" stop-color="#d5b48c" />
+        </linearGradient>
+        <linearGradient id="stuccoDeep" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e6c59c" />
+          <stop offset="1" stop-color="#c59a70" />
+        </linearGradient>
+        <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f7e8cc" />
+          <stop offset="1" stop-color="#dcc095" />
+        </linearGradient>
+        <linearGradient id="grayStone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cfc8bf" />
+          <stop offset="1" stop-color="#a69d93" />
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6f8ea4" />
+          <stop offset="1" stop-color="#34485a" />
+        </linearGradient>
+        <linearGradient id="glassLit" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe7ac" />
+          <stop offset="1" stop-color="#eda64f" />
+        </linearGradient>
+        <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#98a862" />
+          <stop offset="1" stop-color="#6d8246" />
+        </linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f6eadb" />
+          <stop offset="1" stop-color="#e8d3ba" />
+        </linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c3905f" />
+          <stop offset="1" stop-color="#a06f45" />
+        </linearGradient>
+        <linearGradient id="blanket" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d98a4e" />
+          <stop offset="1" stop-color="#b9652f" />
+        </linearGradient>
+        <radialGradient id="leaf" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#a3b866" />
+          <stop offset="1" stop-color="#4d6a34" />
+        </radialGradient>
+        <radialGradient id="leafGold" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#f0bd5c" />
+          <stop offset="1" stop-color="#b56a28" />
+        </radialGradient>
+        <pattern id="brickLines" width="16" height="8" patternUnits="userSpaceOnUse">
+          <path
+            d="M0 .5H16M0 4.5H16M4 0V4M12 4V8"
+            stroke="#f4dcc8"
+            stroke-width=".7"
+            opacity=".28"
+            fill="none"
+          />
+        </pattern>
+        <filter id="soft" x="-50%" y="-100%" width="200%" height="300%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+      </defs>
+      <symbol id="photo-gaon" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="0" width="400" height="300" rx="0" fill="url(#sky)" />
+        <ellipse cx="70" cy="52" rx="52" ry="13" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <ellipse cx="108" cy="45" rx="34" ry="15" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <ellipse cx="320" cy="34" rx="60" ry="10" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <rect x="58" y="70" width="214" height="176" rx="0" fill="url(#brick)" />
+        <rect x="58" y="70" width="214" height="176" rx="0" fill="url(#brickLines)" />
+        <rect x="272" y="92" width="74" height="154" rx="0" fill="#8d4a32" />
+        <rect x="272" y="92" width="74" height="154" rx="0" fill="url(#brickLines)" />
+        <rect x="52" y="62" width="226" height="12" rx="2" fill="#5b382a" />
+        <rect x="268" y="85" width="82" height="9" rx="2" fill="#4a2e22" />
+        <rect x="74" y="88" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="76" y="90" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="86.25" y="90" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="73" y="114" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="114" y="88" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="116" y="90" width="22" height="22" rx="1" fill="url(#glassLit)" />
+        <rect x="126.25" y="90" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="113" y="114" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="154" y="88" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="156" y="90" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="166.25" y="90" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="153" y="114" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="194" y="88" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="196" y="90" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="206.25" y="90" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="193" y="114" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="234" y="88" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="236" y="90" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="246.25" y="90" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="233" y="114" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="74" y="122" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="76" y="124" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="86.25" y="124" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="73" y="148" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="114" y="122" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="116" y="124" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="126.25" y="124" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="113" y="148" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="154" y="122" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="156" y="124" width="22" height="22" rx="1" fill="url(#glassLit)" />
+        <rect x="166.25" y="124" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="153" y="148" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="194" y="122" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="196" y="124" width="22" height="22" rx="1" fill="url(#glassLit)" />
+        <rect x="206.25" y="124" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="193" y="148" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="234" y="122" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="236" y="124" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="246.25" y="124" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="233" y="148" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="74" y="156" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="76" y="158" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="86.25" y="158" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="73" y="182" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="114" y="156" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="116" y="158" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="126.25" y="158" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="113" y="182" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="154" y="156" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="156" y="158" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="166.25" y="158" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="153" y="182" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="194" y="156" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="196" y="158" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="206.25" y="158" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="193" y="182" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="234" y="156" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="236" y="158" width="22" height="22" rx="1" fill="url(#glassLit)" />
+        <rect x="246.25" y="158" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="233" y="182" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="74" y="190" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="76" y="192" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="86.25" y="192" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="73" y="216" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="114" y="190" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="116" y="192" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="126.25" y="192" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="113" y="216" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="154" y="190" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="156" y="192" width="22" height="22" rx="1" fill="url(#glassLit)" />
+        <rect x="166.25" y="192" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="153" y="216" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="194" y="190" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="196" y="192" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="206.25" y="192" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="193" y="216" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="234" y="190" width="26" height="26" rx="2" fill="#f3e9dc" />
+        <rect x="236" y="192" width="22" height="22" rx="1" fill="url(#glass)" />
+        <rect x="246.25" y="192" width="1.5" height="22" rx="0" fill="#f3e9dc" />
+        <rect x="233" y="216" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="284" y="106" width="21" height="24" rx="2" fill="#f3e9dc" />
+        <rect x="286" y="108" width="17" height="20" rx="1" fill="url(#glass)" />
+        <rect x="293.75" y="108" width="1.5" height="20" rx="0" fill="#f3e9dc" />
+        <rect x="283" y="130" width="23" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="314" y="106" width="21" height="24" rx="2" fill="#f3e9dc" />
+        <rect x="316" y="108" width="17" height="20" rx="1" fill="url(#glass)" />
+        <rect x="323.75" y="108" width="1.5" height="20" rx="0" fill="#f3e9dc" />
+        <rect x="313" y="130" width="23" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="284" y="138" width="21" height="24" rx="2" fill="#f3e9dc" />
+        <rect x="286" y="140" width="17" height="20" rx="1" fill="url(#glassLit)" />
+        <rect x="293.75" y="140" width="1.5" height="20" rx="0" fill="#f3e9dc" />
+        <rect x="283" y="162" width="23" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="314" y="138" width="21" height="24" rx="2" fill="#f3e9dc" />
+        <rect x="316" y="140" width="17" height="20" rx="1" fill="url(#glass)" />
+        <rect x="323.75" y="140" width="1.5" height="20" rx="0" fill="#f3e9dc" />
+        <rect x="313" y="162" width="23" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="284" y="170" width="21" height="24" rx="2" fill="#f3e9dc" />
+        <rect x="286" y="172" width="17" height="20" rx="1" fill="url(#glass)" />
+        <rect x="293.75" y="172" width="1.5" height="20" rx="0" fill="#f3e9dc" />
+        <rect x="283" y="194" width="23" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="314" y="170" width="21" height="24" rx="2" fill="#f3e9dc" />
+        <rect x="316" y="172" width="17" height="20" rx="1" fill="url(#glassLit)" />
+        <rect x="323.75" y="172" width="1.5" height="20" rx="0" fill="#f3e9dc" />
+        <rect x="313" y="194" width="23" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="284" y="202" width="21" height="24" rx="2" fill="#f3e9dc" />
+        <rect x="286" y="204" width="17" height="20" rx="1" fill="url(#glass)" />
+        <rect x="293.75" y="204" width="1.5" height="20" rx="0" fill="#f3e9dc" />
+        <rect x="283" y="226" width="23" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="314" y="202" width="21" height="24" rx="2" fill="#f3e9dc" />
+        <rect x="316" y="204" width="17" height="20" rx="1" fill="url(#glass)" />
+        <rect x="323.75" y="204" width="1.5" height="20" rx="0" fill="#f3e9dc" />
+        <rect x="313" y="226" width="23" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="140" y="212" width="60" height="34" rx="2" fill="#3d2a20" />
+        <rect x="146" y="217" width="22" height="29" rx="0" fill="url(#glassLit)" />
+        <rect x="172" y="217" width="22" height="29" rx="0" fill="url(#glassLit)" />
+        <path d="M130 212 H210 L202 202 H138 Z" fill="#f3e9dc" />
+        <rect x="0" y="244" width="400" height="56" rx="0" fill="url(#lawn)" />
+        <path d="M150 300 L188 244 L214 244 L268 300 Z" fill="#d9c7ad" />
+        <path d="M0 262 Q90 250 160 268 L150 300 L0 300 Z" fill="#000" opacity=".08" />
+        <ellipse cx="72" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="98" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="122" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="222" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="248" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="300" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="328" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse
+          cx="48.900000000000006"
+          cy="252"
+          rx="45.900000000000006"
+          ry="8.100000000000001"
+          fill="#2b1a0e"
+          opacity=".22"
+        />
+        <rect
+          x="25.95"
+          y="219.6"
+          width="8.100000000000001"
+          height="32.400000000000006"
+          rx="2"
+          fill="#5d4030"
+        />
+        <circle cx="30.0" cy="189.9" r="33.75" fill="url(#leaf)" />
+        <circle cx="4.349999999999998" cy="211.5" r="27.0" fill="url(#leaf)" />
+        <circle cx="55.650000000000006" cy="210.15" r="28.35" fill="url(#leaf)" />
+        <circle cx="30.0" cy="219.6" r="32.400000000000006" fill="url(#leaf)" />
+        <circle cx="19.2" cy="173.7" r="21.6" fill="url(#leaf)" />
+        <circle cx="44.85" cy="177.75" r="20.25" fill="url(#leaf)" />
+        <ellipse
+          cx="382.1"
+          cy="256"
+          rx="39.099999999999994"
+          ry="6.8999999999999995"
+          fill="#2b1a0e"
+          opacity=".22"
+        />
+        <rect
+          x="362.55"
+          y="228.4"
+          width="6.8999999999999995"
+          height="27.599999999999998"
+          rx="2"
+          fill="#5d4030"
+        />
+        <circle cx="366.0" cy="203.1" r="28.749999999999996" fill="url(#leafGold)" />
+        <circle cx="344.15" cy="221.5" r="23.0" fill="url(#leafGold)" />
+        <circle cx="387.85" cy="220.35" r="24.15" fill="url(#leafGold)" />
+        <circle cx="366.0" cy="228.4" r="27.599999999999998" fill="url(#leafGold)" />
+        <circle cx="356.8" cy="189.3" r="18.4" fill="url(#leafGold)" />
+        <circle cx="378.65" cy="192.75" r="17.25" fill="url(#leafGold)" />
+      </symbol>
+      <symbol id="photo-narae" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="0" width="400" height="300" rx="0" fill="url(#skyCool)" />
+        <ellipse cx="70" cy="52" rx="52" ry="13" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <ellipse cx="108" cy="45" rx="34" ry="15" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <ellipse cx="320" cy="34" rx="60" ry="10" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <rect x="44" y="104" width="312" height="142" rx="0" fill="url(#stucco)" />
+        <rect x="120" y="72" width="150" height="174" rx="0" fill="url(#stuccoDeep)" />
+        <rect x="38" y="98" width="90" height="9" rx="2" fill="#7a6252" />
+        <rect x="114" y="64" width="162" height="11" rx="2" fill="#6b5244" />
+        <rect x="264" y="98" width="98" height="9" rx="2" fill="#7a6252" />
+        <rect x="58" y="122" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="60" y="124" width="18" height="24" rx="1" fill="url(#glass)" />
+        <rect x="68.25" y="124" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="57" y="150" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="88" y="122" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="90" y="124" width="18" height="24" rx="1" fill="url(#glassLit)" />
+        <rect x="98.25" y="124" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="87" y="150" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="58" y="160" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="60" y="162" width="18" height="24" rx="1" fill="url(#glass)" />
+        <rect x="68.25" y="162" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="57" y="188" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="88" y="160" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="90" y="162" width="18" height="24" rx="1" fill="url(#glass)" />
+        <rect x="98.25" y="162" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="87" y="188" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="58" y="198" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="60" y="200" width="18" height="24" rx="1" fill="url(#glassLit)" />
+        <rect x="68.25" y="200" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="57" y="226" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="88" y="198" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="90" y="200" width="18" height="24" rx="1" fill="url(#glass)" />
+        <rect x="98.25" y="200" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="87" y="226" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="134" y="90" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="136" y="92" width="22" height="28" rx="1" fill="url(#glassLit)" />
+        <rect x="146.25" y="92" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="133" y="122" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="166" y="90" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="168" y="92" width="22" height="28" rx="1" fill="url(#glass)" />
+        <rect x="178.25" y="92" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="165" y="122" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="198" y="90" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="200" y="92" width="22" height="28" rx="1" fill="url(#glass)" />
+        <rect x="210.25" y="92" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="197" y="122" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="230" y="90" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="232" y="92" width="22" height="28" rx="1" fill="url(#glass)" />
+        <rect x="242.25" y="92" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="229" y="122" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="134" y="130" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="136" y="132" width="22" height="28" rx="1" fill="url(#glass)" />
+        <rect x="146.25" y="132" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="133" y="162" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="166" y="130" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="168" y="132" width="22" height="28" rx="1" fill="url(#glass)" />
+        <rect x="178.25" y="132" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="165" y="162" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="198" y="130" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="200" y="132" width="22" height="28" rx="1" fill="url(#glassLit)" />
+        <rect x="210.25" y="132" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="197" y="162" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="230" y="130" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="232" y="132" width="22" height="28" rx="1" fill="url(#glass)" />
+        <rect x="242.25" y="132" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="229" y="162" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="134" y="170" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="136" y="172" width="22" height="28" rx="1" fill="url(#glass)" />
+        <rect x="146.25" y="172" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="133" y="202" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="166" y="170" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="168" y="172" width="22" height="28" rx="1" fill="url(#glassLit)" />
+        <rect x="178.25" y="172" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="165" y="202" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="198" y="170" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="200" y="172" width="22" height="28" rx="1" fill="url(#glass)" />
+        <rect x="210.25" y="172" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="197" y="202" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="230" y="170" width="26" height="32" rx="2" fill="#f3e9dc" />
+        <rect x="232" y="172" width="22" height="28" rx="1" fill="url(#glass)" />
+        <rect x="242.25" y="172" width="1.5" height="28" rx="0" fill="#f3e9dc" />
+        <rect x="229" y="202" width="28" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="286" y="122" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="288" y="124" width="18" height="24" rx="1" fill="url(#glassLit)" />
+        <rect x="296.25" y="124" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="285" y="150" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="318" y="122" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="320" y="124" width="18" height="24" rx="1" fill="url(#glass)" />
+        <rect x="328.25" y="124" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="317" y="150" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="286" y="160" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="288" y="162" width="18" height="24" rx="1" fill="url(#glass)" />
+        <rect x="296.25" y="162" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="285" y="188" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="318" y="160" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="320" y="162" width="18" height="24" rx="1" fill="url(#glassLit)" />
+        <rect x="328.25" y="162" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="317" y="188" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="286" y="198" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="288" y="200" width="18" height="24" rx="1" fill="url(#glass)" />
+        <rect x="296.25" y="200" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="285" y="226" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="318" y="198" width="22" height="28" rx="2" fill="#f3e9dc" />
+        <rect x="320" y="200" width="18" height="24" rx="1" fill="url(#glass)" />
+        <rect x="328.25" y="200" width="1.5" height="24" rx="0" fill="#f3e9dc" />
+        <rect x="317" y="226" width="24" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="168" y="212" width="54" height="34" rx="2" fill="#4a3428" />
+        <rect x="173" y="216" width="21" height="30" rx="0" fill="url(#glassLit)" />
+        <rect x="197" y="216" width="21" height="30" rx="0" fill="url(#glassLit)" />
+        <rect x="122" y="214" width="5" height="32" rx="0" fill="#b98a5e" />
+        <rect x="131" y="214" width="5" height="32" rx="0" fill="#b98a5e" />
+        <rect x="140" y="214" width="5" height="32" rx="0" fill="#b98a5e" />
+        <rect x="149" y="214" width="5" height="32" rx="0" fill="#b98a5e" />
+        <rect x="158" y="214" width="5" height="32" rx="0" fill="#b98a5e" />
+        <rect x="0" y="244" width="400" height="56" rx="0" fill="url(#lawn)" />
+        <path d="M150 300 L188 244 L214 244 L268 300 Z" fill="#d9c7ad" />
+        <path d="M0 262 Q90 250 160 268 L150 300 L0 300 Z" fill="#000" opacity=".08" />
+        <ellipse cx="64" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="92" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="132" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="254" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="282" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="330" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="36.7" cy="254" rx="35.7" ry="6.300000000000001" fill="#2b1a0e" opacity=".22" />
+        <rect
+          x="18.85"
+          y="228.8"
+          width="6.300000000000001"
+          height="25.200000000000003"
+          rx="2"
+          fill="#5d4030"
+        />
+        <circle cx="22.0" cy="205.7" r="26.25" fill="url(#leafGold)" />
+        <circle cx="2.0500000000000007" cy="222.5" r="21.0" fill="url(#leafGold)" />
+        <circle cx="41.95" cy="221.45" r="22.05" fill="url(#leafGold)" />
+        <circle cx="22.0" cy="228.8" r="25.200000000000003" fill="url(#leafGold)" />
+        <circle cx="13.6" cy="193.1" r="16.8" fill="url(#leafGold)" />
+        <circle cx="33.55" cy="196.25" r="15.75" fill="url(#leafGold)" />
+        <ellipse
+          cx="396.2"
+          cy="252"
+          rx="44.2"
+          ry="7.800000000000001"
+          fill="#2b1a0e"
+          opacity=".22"
+        />
+        <rect
+          x="374.1"
+          y="220.8"
+          width="7.800000000000001"
+          height="31.200000000000003"
+          rx="2"
+          fill="#5d4030"
+        />
+        <circle cx="378.0" cy="192.2" r="32.5" fill="url(#leaf)" />
+        <circle cx="353.3" cy="213.0" r="26.0" fill="url(#leaf)" />
+        <circle cx="402.7" cy="211.7" r="27.3" fill="url(#leaf)" />
+        <circle cx="378.0" cy="220.8" r="31.200000000000003" fill="url(#leaf)" />
+        <circle cx="367.6" cy="176.6" r="20.8" fill="url(#leaf)" />
+        <circle cx="392.3" cy="180.5" r="19.5" fill="url(#leaf)" />
+      </symbol>
+      <symbol id="photo-dasom" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="0" width="400" height="300" rx="0" fill="url(#skyDusk)" />
+        <ellipse cx="70" cy="52" rx="52" ry="13" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <ellipse cx="108" cy="45" rx="34" ry="15" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <ellipse cx="320" cy="34" rx="60" ry="10" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <path d="M70 126 L200 54 L330 126 Z" fill="#7d3f2c" />
+        <path d="M200 54 L330 126 L306 126 L200 68 Z" fill="#000" opacity=".18" />
+        <rect x="88" y="122" width="224" height="124" rx="0" fill="url(#cream)" />
+        <rect x="108" y="138" width="32" height="34" rx="2" fill="#f3e9dc" />
+        <rect x="110" y="140" width="28" height="30" rx="1" fill="url(#glassLit)" />
+        <rect x="123.25" y="140" width="1.5" height="30" rx="0" fill="#f3e9dc" />
+        <rect x="107" y="172" width="34" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="160" y="138" width="32" height="34" rx="2" fill="#f3e9dc" />
+        <rect x="162" y="140" width="28" height="30" rx="1" fill="url(#glass)" />
+        <rect x="175.25" y="140" width="1.5" height="30" rx="0" fill="#f3e9dc" />
+        <rect x="159" y="172" width="34" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="212" y="138" width="32" height="34" rx="2" fill="#f3e9dc" />
+        <rect x="214" y="140" width="28" height="30" rx="1" fill="url(#glassLit)" />
+        <rect x="227.25" y="140" width="1.5" height="30" rx="0" fill="#f3e9dc" />
+        <rect x="211" y="172" width="34" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="264" y="138" width="32" height="34" rx="2" fill="#f3e9dc" />
+        <rect x="266" y="140" width="28" height="30" rx="1" fill="url(#glass)" />
+        <rect x="279.25" y="140" width="1.5" height="30" rx="0" fill="#f3e9dc" />
+        <rect x="263" y="172" width="34" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="108" y="186" width="32" height="34" rx="2" fill="#f3e9dc" />
+        <rect x="110" y="188" width="28" height="30" rx="1" fill="url(#glass)" />
+        <rect x="123.25" y="188" width="1.5" height="30" rx="0" fill="#f3e9dc" />
+        <rect x="107" y="220" width="34" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="160" y="186" width="32" height="34" rx="2" fill="#f3e9dc" />
+        <rect x="162" y="188" width="28" height="30" rx="1" fill="url(#glassLit)" />
+        <rect x="175.25" y="188" width="1.5" height="30" rx="0" fill="#f3e9dc" />
+        <rect x="159" y="220" width="34" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="212" y="186" width="32" height="34" rx="2" fill="#f3e9dc" />
+        <rect x="214" y="188" width="28" height="30" rx="1" fill="url(#glass)" />
+        <rect x="227.25" y="188" width="1.5" height="30" rx="0" fill="#f3e9dc" />
+        <rect x="211" y="220" width="34" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="264" y="186" width="32" height="34" rx="2" fill="#f3e9dc" />
+        <rect x="266" y="188" width="28" height="30" rx="1" fill="url(#glassLit)" />
+        <rect x="279.25" y="188" width="1.5" height="30" rx="0" fill="#f3e9dc" />
+        <rect x="263" y="220" width="34" height="3" rx="1" fill="#6d4a38" opacity=".45" />
+        <rect x="184" y="210" width="34" height="36" rx="3" fill="#6e3f2a" />
+        <circle cx="210" cy="229" r="2.5" fill="#f4cf7a" />
+        <circle cx="200" cy="100" r="13" fill="url(#glassLit)" stroke="#f3e9dc" stroke-width="3" />
+        <rect x="0" y="244" width="400" height="56" rx="0" fill="url(#lawn)" />
+        <path d="M150 300 L188 244 L214 244 L268 300 Z" fill="#d9c7ad" />
+        <path d="M0 262 Q90 250 160 268 L150 300 L0 300 Z" fill="#000" opacity=".08" />
+        <ellipse cx="108" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="136" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="166" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="240" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="270" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="298" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse
+          cx="67.6"
+          cy="256"
+          rx="47.599999999999994"
+          ry="8.399999999999999"
+          fill="#2b1a0e"
+          opacity=".22"
+        />
+        <rect
+          x="43.8"
+          y="222.4"
+          width="8.399999999999999"
+          height="33.599999999999994"
+          rx="2"
+          fill="#5d4030"
+        />
+        <circle cx="48.0" cy="191.60000000000002" r="35.0" fill="url(#leaf)" />
+        <circle cx="21.400000000000002" cy="214.0" r="28.0" fill="url(#leaf)" />
+        <circle cx="74.6" cy="212.6" r="29.4" fill="url(#leaf)" />
+        <circle cx="48.0" cy="222.4" r="33.599999999999994" fill="url(#leaf)" />
+        <circle cx="36.8" cy="174.8" r="22.4" fill="url(#leaf)" />
+        <circle cx="63.4" cy="179.0" r="21.0" fill="url(#leaf)" />
+        <ellipse
+          cx="368.8"
+          cy="254"
+          rx="40.8"
+          ry="7.199999999999999"
+          fill="#2b1a0e"
+          opacity=".22"
+        />
+        <rect
+          x="348.4"
+          y="225.2"
+          width="7.199999999999999"
+          height="28.799999999999997"
+          rx="2"
+          fill="#5d4030"
+        />
+        <circle cx="352.0" cy="198.8" r="30.0" fill="url(#leaf)" />
+        <circle cx="329.2" cy="218.0" r="24.0" fill="url(#leaf)" />
+        <circle cx="374.8" cy="216.8" r="25.2" fill="url(#leaf)" />
+        <circle cx="352.0" cy="225.2" r="28.799999999999997" fill="url(#leaf)" />
+        <circle cx="342.4" cy="184.4" r="19.2" fill="url(#leaf)" />
+        <circle cx="365.2" cy="188.0" r="18.0" fill="url(#leaf)" />
+      </symbol>
+      <symbol id="photo-raon" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="0" width="400" height="300" rx="0" fill="url(#skyCool)" />
+        <ellipse cx="70" cy="52" rx="52" ry="13" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <ellipse cx="108" cy="45" rx="34" ry="15" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <ellipse cx="320" cy="34" rx="60" ry="10" fill="#fff" opacity=".55" filter="url(#soft)" />
+        <rect x="80" y="56" width="240" height="190" rx="0" fill="url(#grayStone)" />
+        <rect x="72" y="48" width="256" height="11" rx="2" fill="#5f5851" />
+        <rect x="96" y="76" width="208" height="22" rx="2" fill="url(#glass)" />
+        <rect x="122" y="76" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="148" y="76" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="174" y="76" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="200" y="76" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="226" y="76" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="252" y="76" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="278" y="76" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="96" y="112" width="208" height="22" rx="2" fill="url(#glass)" />
+        <rect x="122" y="112" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="148" y="112" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="174" y="112" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="200" y="112" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="226" y="112" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="252" y="112" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="278" y="112" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="96" y="148" width="208" height="22" rx="2" fill="url(#glass)" />
+        <rect x="122" y="148" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="148" y="148" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="174" y="148" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="200" y="148" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="226" y="148" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="252" y="148" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="278" y="148" width="3" height="22" rx="0" fill="#e8e2da" />
+        <rect x="150" y="196" width="100" height="50" rx="2" fill="#37302b" />
+        <rect x="158" y="202" width="40" height="44" rx="0" fill="url(#glass)" />
+        <rect x="202" y="202" width="40" height="44" rx="0" fill="url(#glass)" />
+        <rect x="0" y="244" width="400" height="56" rx="0" fill="url(#lawn)" />
+        <path d="M150 300 L188 244 L214 244 L268 300 Z" fill="#d9c7ad" />
+        <path d="M0 262 Q90 250 160 268 L150 300 L0 300 Z" fill="#000" opacity=".08" />
+        <ellipse cx="96" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="124" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="280" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="306" cy="247" rx="17" ry="10" fill="url(#leaf)" />
+        <ellipse cx="56.8" cy="254" rx="40.8" ry="7.199999999999999" fill="#2b1a0e" opacity=".22" />
+        <rect
+          x="36.4"
+          y="225.2"
+          width="7.199999999999999"
+          height="28.799999999999997"
+          rx="2"
+          fill="#5d4030"
+        />
+        <circle cx="40.0" cy="198.8" r="30.0" fill="url(#leaf)" />
+        <circle cx="17.2" cy="218.0" r="24.0" fill="url(#leaf)" />
+        <circle cx="62.8" cy="216.8" r="25.2" fill="url(#leaf)" />
+        <circle cx="40.0" cy="225.2" r="28.799999999999997" fill="url(#leaf)" />
+        <circle cx="30.4" cy="184.4" r="19.2" fill="url(#leaf)" />
+        <circle cx="53.2" cy="188.0" r="18.0" fill="url(#leaf)" />
+        <ellipse
+          cx="376.8"
+          cy="254"
+          rx="40.8"
+          ry="7.199999999999999"
+          fill="#2b1a0e"
+          opacity=".22"
+        />
+        <rect
+          x="356.4"
+          y="225.2"
+          width="7.199999999999999"
+          height="28.799999999999997"
+          rx="2"
+          fill="#5d4030"
+        />
+        <circle cx="360.0" cy="198.8" r="30.0" fill="url(#leaf)" />
+        <circle cx="337.2" cy="218.0" r="24.0" fill="url(#leaf)" />
+        <circle cx="382.8" cy="216.8" r="25.2" fill="url(#leaf)" />
+        <circle cx="360.0" cy="225.2" r="28.799999999999997" fill="url(#leaf)" />
+        <circle cx="350.4" cy="184.4" r="19.2" fill="url(#leaf)" />
+        <circle cx="373.2" cy="188.0" r="18.0" fill="url(#leaf)" />
+      </symbol>
+      <symbol id="photo-room" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="0" width="400" height="300" rx="0" fill="url(#wall)" />
+        <rect x="0" y="222" width="400" height="78" rx="0" fill="url(#wood)" />
+        <rect x="0" y="236" width="400" height="1.2" rx="0" fill="#8a5b39" opacity=".35" />
+        <rect x="0" y="251" width="400" height="1.2" rx="0" fill="#8a5b39" opacity=".35" />
+        <rect x="0" y="266" width="400" height="1.2" rx="0" fill="#8a5b39" opacity=".35" />
+        <rect x="0" y="281" width="400" height="1.2" rx="0" fill="#8a5b39" opacity=".35" />
+        <rect x="0" y="296" width="400" height="1.2" rx="0" fill="#8a5b39" opacity=".35" />
+        <rect x="132" y="40" width="136" height="120" rx="4" fill="#fbf6ee" />
+        <rect x="140" y="48" width="120" height="104" rx="2" fill="url(#sky)" />
+        <path d="M140 130 q30 -28 60 -8 t60 -14 v44 h-120z" fill="url(#leaf)" />
+        <rect x="198" y="48" width="4" height="104" rx="0" fill="#fbf6ee" />
+        <rect x="112" y="34" width="34" height="136" rx="8" fill="#d9a066" />
+        <rect x="254" y="34" width="34" height="136" rx="8" fill="#d9a066" />
+        <path d="M150 160 L96 300 L250 300 L250 160 Z" fill="#fff3d6" opacity=".25" />
+        <rect x="14" y="150" width="14" height="98" rx="4" fill="#8b5e3c" />
+        <rect x="20" y="196" width="160" height="38" rx="10" fill="#fbf8f3" />
+        <rect x="28" y="182" width="48" height="24" rx="11" fill="#fff" />
+        <rect x="78" y="194" width="108" height="44" rx="9" fill="url(#blanket)" />
+        <rect x="22" y="232" width="160" height="12" rx="3" fill="#8b5e3c" />
+        <rect x="28" y="244" width="8" height="22" rx="0" fill="#6d472c" />
+        <rect x="166" y="244" width="8" height="22" rx="0" fill="#6d472c" />
+        <rect x="266" y="186" width="124" height="10" rx="3" fill="#b98255" />
+        <rect x="272" y="196" width="7" height="70" rx="0" fill="#8b5e3c" />
+        <rect x="377" y="196" width="7" height="70" rx="0" fill="#8b5e3c" />
+        <path d="M352 186 v-34 l-18 -10" fill="none" stroke="#3b2a1e" stroke-width="4" />
+        <path d="M318 140 l22 -8 8 20 -26 6z" fill="#3b2a1e" />
+        <rect x="286" y="176" width="40" height="10" rx="2" fill="#6c8a7a" />
+        <rect x="290" y="167" width="34" height="9" rx="2" fill="#c4694b" />
+        <rect x="296" y="208" width="46" height="40" rx="10" fill="#4e6a5c" />
+        <rect x="300" y="244" width="38" height="8" rx="3" fill="#3f574b" />
+        <rect x="305" y="252" width="4" height="28" rx="0" fill="#3b2a1e" />
+        <rect x="330" y="252" width="4" height="28" rx="0" fill="#3b2a1e" />
+      </symbol>
+      <symbol id="photo-lounge" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="0" width="400" height="300" rx="0" fill="url(#wall)" />
+        <rect x="0" y="214" width="400" height="86" rx="0" fill="url(#wood)" />
+        <rect x="38" y="24" width="76" height="146" rx="3" fill="#fbf6ee" />
+        <rect x="44" y="30" width="64" height="134" rx="0" fill="url(#sky)" />
+        <rect x="124" y="24" width="76" height="146" rx="3" fill="#fbf6ee" />
+        <rect x="130" y="30" width="64" height="134" rx="0" fill="url(#sky)" />
+        <rect x="210" y="24" width="76" height="146" rx="3" fill="#fbf6ee" />
+        <rect x="216" y="30" width="64" height="134" rx="0" fill="url(#sky)" />
+        <path d="M44 164 q32 -40 64 -10 v10z" fill="url(#leaf)" />
+        <path d="M130 164 q32 -40 64 -10 v10z" fill="url(#leaf)" />
+        <path d="M216 164 q32 -40 64 -10 v10z" fill="url(#leaf)" />
+        <path d="M120 0 v54" stroke="#3b2a1e" stroke-width="2" />
+        <path d="M102 72 q18 -34 36 0z" fill="#3b2a1e" />
+        <ellipse cx="120" cy="74" rx="14" ry="4" fill="#ffd58a" />
+        <path d="M262 0 v54" stroke="#3b2a1e" stroke-width="2" />
+        <path d="M244 72 q18 -34 36 0z" fill="#3b2a1e" />
+        <ellipse cx="262" cy="74" rx="14" ry="4" fill="#ffd58a" />
+        <rect x="30" y="172" width="150" height="50" rx="16" fill="#c4694b" />
+        <rect x="22" y="204" width="168" height="36" rx="13" fill="#b15a3e" />
+        <rect x="44" y="184" width="46" height="28" rx="9" fill="#e9b96e" />
+        <ellipse cx="282" cy="224" rx="70" ry="13" fill="#a8734a" />
+        <rect x="278" y="226" width="8" height="48" rx="0" fill="#7a5034" />
+        <rect x="222" y="222" width="26" height="44" rx="8" fill="#4e6a5c" />
+        <rect x="322" y="222" width="26" height="44" rx="8" fill="#4e6a5c" />
+        <rect x="356" y="188" width="28" height="40" rx="5" fill="#8b5e3c" />
+        <ellipse
+          cx="381.2"
+          cy="190"
+          rx="27.200000000000003"
+          ry="4.800000000000001"
+          fill="#2b1a0e"
+          opacity=".22"
+        />
+        <rect
+          x="367.6"
+          y="170.8"
+          width="4.800000000000001"
+          height="19.200000000000003"
+          rx="2"
+          fill="#5d4030"
+        />
+        <circle cx="370.0" cy="153.2" r="20.0" fill="url(#leaf)" />
+        <circle cx="354.8" cy="166.0" r="16.0" fill="url(#leaf)" />
+        <circle cx="385.2" cy="165.2" r="16.8" fill="url(#leaf)" />
+        <circle cx="370.0" cy="170.8" r="19.200000000000003" fill="url(#leaf)" />
+        <circle cx="363.6" cy="143.6" r="12.8" fill="url(#leaf)" />
+        <circle cx="378.8" cy="146.0" r="12.0" fill="url(#leaf)" />
+      </symbol>
+    </svg>
+    <div class="board">
+      <section class="frame">
+        <h1>모집 지도</h1>
+        <div class="screen">
+          <header class="topBar">
+            <img src="../../../../src/assets/logo-3d.webp" alt="" width="36" height="36" />
+            <strong>둥지뻐꾹</strong>
+            <span class="sample">예시 데이터</span>
+            <button class="iconButton" type="button" aria-label="메뉴 열기">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </header>
+          <main class="mapMain">
+            <svg
+              class="mapArt"
+              viewBox="0 0 390 788"
+              preserveAspectRatio="xMidYMin slice"
+              role="img"
+              aria-label="성북구와 동대문구 주변 예시 지도"
+            >
+              <rect x="0" y="0" width="390" height="788" rx="0" fill="#f3f0ea" />
+              <rect x="-20" y="10" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="66" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="122" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="178" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="234" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="290" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="346" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="402" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="458" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="514" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="570" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="-20" y="626" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="10" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="66" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="122" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="178" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="234" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="290" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="346" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="402" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="458" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="514" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="570" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="54" y="626" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="10" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="66" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="122" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="178" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="234" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="290" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="346" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="402" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="458" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="514" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="570" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="128" y="626" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="10" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="66" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="122" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="178" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="234" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="290" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="346" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="402" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="458" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="514" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="570" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="202" y="626" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="10" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="66" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="122" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="178" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="234" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="290" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="346" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="402" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="458" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="514" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="570" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="276" y="626" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="10" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="66" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="122" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="178" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="234" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="290" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="346" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="402" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="458" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="514" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="570" width="62" height="44" rx="8" fill="#eae6e0" />
+              <rect x="350" y="626" width="62" height="44" rx="8" fill="#eae6e0" />
+              <path d="M-10 176 C60 150 96 176 92 224 C88 262 30 270 -10 258Z" fill="#cfe0bd" />
+              <path
+                d="M300 138 C350 128 400 150 400 190 L400 262 C356 276 306 244 298 200Z"
+                fill="#cfe0bd"
+              />
+              <path
+                d="M-20 420 C80 372 150 400 212 350 S330 250 410 262"
+                fill="none"
+                stroke="#b7d5e6"
+                stroke-width="22"
+              />
+              <path d="M-10 290 L400 214" fill="none" stroke="#fff" stroke-width="14" />
+              <path d="M104 0 L190 788" fill="none" stroke="#fff" stroke-width="14" />
+              <path d="M-10 205 L400 385" fill="none" stroke="#fff" stroke-width="9" />
+              <path d="M300 0 L252 788" fill="none" stroke="#fff" stroke-width="9" />
+              <path d="M-10 350 L400 338" fill="none" stroke="#fff" stroke-width="7" />
+              <g font-size="12" font-weight="600" fill="#6b5c52">
+                <text x="24" y="330">성북구</text>
+                <text x="296" y="322">동대문구</text>
+              </g>
+            </svg>
+            <div class="mapTop">
+              <button
+                class="searchPill"
+                type="button"
+                aria-label="학교·지역 필터 바꾸기, 현재 가온대학교"
+              >
+                <img src="../../../../src/assets/fluent/school.png" alt="" width="36" height="36" />
+                <span>
+                  <b>가온대학교</b>
+                  <small>학교와 지역 바꾸기</small>
+                </span>
+                <i>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="6.5" />
+                    <path d="m16 16 4.5 4.5" />
+                  </svg>
+                </i>
+              </button>
+              <div class="filters">
+                <button
+                  class="toggle"
+                  type="button"
+                  role="switch"
+                  aria-checked="false"
+                  aria-label="마감 포함"
+                >
+                  <span class="track"> <span> </span> </span>마감 포함 <em>끔</em>
+                </button>
+                <div class="segment" role="group" aria-label="보기 방식">
+                  <button type="button" aria-pressed="true" aria-label="지도 보기">지도</button>
+                  <button type="button" aria-pressed="false" aria-label="게시판 보기">
+                    게시판
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="mySchool">
+              <img src="../../../../src/assets/fluent/school.png" alt="" width="28" height="28" />
+              <span>내 학교<b>가온대학교</b> </span>
+            </div>
+            <button
+              class="pin selected"
+              type="button"
+              style="left: 200px; top: 148px"
+              aria-label="가온대학교 기숙사, 접수 중, 월 28만 원, 선택됨"
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="6" fill="currentColor" /></svg
+              >월 28만 원
+            </button>
+            <button
+              class="pin"
+              type="button"
+              style="left: 242px; top: 262px"
+              aria-label="나래학사, 접수 예정, 월 18만 원"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7.5V12l3 2" /></svg
+              >월 18만 원
+            </button>
+            <section class="sheet" aria-label="모집 목록">
+              <button class="handle" type="button" aria-label="목록 펼치기" aria-expanded="false">
+                <span> </span>
+              </button>
+              <div class="sheetHead">
+                <h2>모집 3곳</h2>
+                <p>지도에 2곳, 위치 미확인 1곳</p>
+              </div>
+              <div class="sheetList">
+                <article class="card">
+                  <a href="#" aria-label="가온대학교 기숙사 추가모집, 접수 중, 상세 보기">
+                    <div class="shot">
+                      <svg
+                        class="photo"
+                        role="img"
+                        aria-label="가온대학교 기숙사 추가모집 건물 예시 그림"
+                      >
+                        <use href="#photo-gaon" />
+                      </svg>
+                      <span class="badge open">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="6" fill="currentColor" /></svg
+                        >접수 중<b>D-3</b>
+                      </span>
+                    </div>
+                    <h3>가온대학교 기숙사 추가모집</h3>
+                    <p class="meta">
+                      <span>대학 기숙사</span>
+                      <span>서울 성북구</span>
+                    </p>
+                    <p class="meta">신청 12.24 ~ 12.31</p>
+                    <p class="price">
+                      <strong>월 28만 원</strong>
+                    </p>
+                  </a>
+                </article>
+                <article class="card">
+                  <a href="#" aria-label="나래학사 2027년 정기모집, 접수 예정, 상세 보기">
+                    <div class="shot">
+                      <svg
+                        class="photo"
+                        role="img"
+                        aria-label="나래학사 2027년 정기모집 건물 예시 그림"
+                      >
+                        <use href="#photo-narae" />
+                      </svg>
+                      <span class="badge clock">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="8.5" />
+                          <path d="M12 7.5V12l3 2" /></svg
+                        >접수 예정</span
+                      >
+                    </div>
+                    <h3>나래학사 2027년 정기모집</h3>
+                    <p class="meta">
+                      <span>지역학사</span>
+                      <span>서울 동대문구</span>
+                    </p>
+                    <p class="meta">신청 1.5 ~ 1.16</p>
+                    <p class="price">
+                      <strong>월 18만 원</strong>
+                    </p>
+                  </a>
+                </article>
+                <article class="card">
+                  <a href="#" aria-label="다솜학사 수시모집, 마감 미확인, 상세 보기">
+                    <div class="shot">
+                      <svg class="photo" role="img" aria-label="다솜학사 수시모집 건물 예시 그림">
+                        <use href="#photo-dasom" />
+                      </svg>
+                      <span class="badge unknown">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="8.5" />
+                          <path
+                            d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8M12 16.8v.2"
+                          /></svg
+                        >마감 미확인</span
+                      >
+                    </div>
+                    <h3>다솜학사 수시모집</h3>
+                    <p class="meta">
+                      <span>지역학사</span>
+                      <span class="noPlace">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"
+                          />
+                          <circle cx="12" cy="10" r="2.3" /></svg
+                        >위치 미확인</span
+                      >
+                    </p>
+                    <p class="meta">신청 12.20 ~ (마감일 없음)</p>
+                    <p class="price">
+                      <strong class="missing">가격 미확인</strong>
+                    </p>
+                  </a>
+                </article>
+              </div>
+            </section>
+          </main>
+        </div>
+      </section>
+      <section class="frame">
+        <h1>게시판</h1>
+        <div class="screen">
+          <header class="topBar">
+            <img src="../../../../src/assets/logo-3d.webp" alt="" width="36" height="36" />
+            <strong>둥지뻐꾹</strong>
+            <span class="sample">예시 데이터</span>
+            <button class="iconButton" type="button" aria-label="메뉴 열기">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </header>
+          <div class="boardTop">
+            <button
+              class="searchPill"
+              type="button"
+              aria-label="학교·지역 필터 바꾸기, 현재 가온대학교"
+            >
+              <img src="../../../../src/assets/fluent/school.png" alt="" width="36" height="36" />
+              <span>
+                <b>가온대학교</b>
+                <small>학교와 지역 바꾸기</small>
+              </span>
+              <i>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="m16 16 4.5 4.5" />
+                </svg>
+              </i>
+            </button>
+            <div class="filters">
+              <button
+                class="toggle"
+                type="button"
+                role="switch"
+                aria-checked="true"
+                aria-label="마감 포함"
+              >
+                <span class="track"> <span> </span> </span>마감 포함 <em>켬</em>
+              </button>
+              <div class="segment" role="group" aria-label="보기 방식">
+                <button type="button" aria-pressed="false" aria-label="지도 보기">지도</button>
+                <button type="button" aria-pressed="true" aria-label="게시판 보기">게시판</button>
+              </div>
+            </div>
+          </div>
+          <main class="boardList">
+            <div class="listHead">
+              <h2>모집 4건</h2>
+              <p>게시일 최신순</p>
+            </div>
+            <article class="card">
+              <a href="#" aria-label="가온대학교 기숙사 추가모집, 접수 중, 상세 보기">
+                <div class="shot">
+                  <svg
+                    class="photo"
+                    role="img"
+                    aria-label="가온대학교 기숙사 추가모집 건물 예시 그림"
+                  >
+                    <use href="#photo-gaon" />
+                  </svg>
+                  <span class="badge open">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="6" fill="currentColor" /></svg
+                    >접수 중<b>D-3</b>
+                  </span>
+                </div>
+                <h3>가온대학교 기숙사 추가모집</h3>
+                <p class="meta">
+                  <span>대학 기숙사</span>
+                  <span>서울 성북구</span>
+                </p>
+                <p class="meta">신청 12.24 ~ 12.31</p>
+                <p class="price">
+                  <strong>월 28만 원</strong>
+                  <span>12.24 게시</span>
+                </p>
+              </a>
+            </article>
+            <article class="card">
+              <a href="#" aria-label="나래학사 2027년 정기모집, 접수 예정, 상세 보기">
+                <div class="shot">
+                  <svg
+                    class="photo"
+                    role="img"
+                    aria-label="나래학사 2027년 정기모집 건물 예시 그림"
+                  >
+                    <use href="#photo-narae" />
+                  </svg>
+                  <span class="badge clock">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path d="M12 7.5V12l3 2" /></svg
+                    >접수 예정</span
+                  >
+                </div>
+                <h3>나래학사 2027년 정기모집</h3>
+                <p class="meta">
+                  <span>지역학사</span>
+                  <span>서울 동대문구</span>
+                </p>
+                <p class="meta">신청 1.5 ~ 1.16</p>
+                <p class="price">
+                  <strong>월 18만 원</strong>
+                  <span>12.22 게시</span>
+                </p>
+              </a>
+            </article>
+            <article class="card">
+              <a href="#" aria-label="다솜학사 수시모집, 마감 미확인, 상세 보기">
+                <div class="shot">
+                  <svg class="photo" role="img" aria-label="다솜학사 수시모집 건물 예시 그림">
+                    <use href="#photo-dasom" />
+                  </svg>
+                  <span class="badge unknown">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path
+                        d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8M12 16.8v.2"
+                      /></svg
+                    >마감 미확인</span
+                  >
+                </div>
+                <h3>다솜학사 수시모집</h3>
+                <p class="meta">
+                  <span>지역학사</span>
+                  <span class="noPlace">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+                      <circle cx="12" cy="10" r="2.3" /></svg
+                    >위치 미확인</span
+                  >
+                </p>
+                <p class="meta">신청 12.20 ~ (마감일 없음)</p>
+                <p class="price">
+                  <strong class="missing">가격 미확인</strong>
+                  <span>12.20 게시</span>
+                </p>
+              </a>
+            </article>
+            <article class="card isClosed">
+              <a href="#" aria-label="라온학사 정기모집, 마감, 상세 보기">
+                <div class="shot">
+                  <svg class="photo" role="img" aria-label="라온학사 정기모집 건물 예시 그림">
+                    <use href="#photo-raon" />
+                  </svg>
+                  <span class="badge closed">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="5.5" y="11" width="13" height="9" rx="2" />
+                      <path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" /></svg
+                    >마감</span
+                  >
+                </div>
+                <h3>라온학사 정기모집</h3>
+                <p class="meta">
+                  <span>지역학사</span>
+                  <span>서울 종로구</span>
+                </p>
+                <p class="meta">신청 12.1 ~ 12.12</p>
+                <p class="price">
+                  <strong>월 22만 원</strong>
+                  <span>12.1 게시</span>
+                </p>
+              </a>
+            </article>
+          </main>
+        </div>
+      </section>
+      <section class="frame">
+        <h1>모집 상세</h1>
+        <div class="screen">
+          <header class="topBar">
+            <img src="../../../../src/assets/logo-3d.webp" alt="" width="36" height="36" />
+            <strong>둥지뻐꾹</strong>
+            <span class="sample">예시 데이터</span>
+            <button class="iconButton" type="button" aria-label="메뉴 열기">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </header>
+          <main class="detail">
+            <div class="detailHead">
+              <button class="iconButton back" type="button" aria-label="목록으로 돌아가기">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 5l-7 7 7 7" />
+                </svg>
+              </button>
+              <span class="badge open inline">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="6" fill="currentColor" /></svg
+                >접수 중<b>D-3</b>
+              </span>
+            </div>
+            <h2>가온대학교 기숙사 추가모집</h2>
+            <dl class="facts">
+              <div>
+                <dt>대상 학교</dt>
+                <dd>가온대학교</dd>
+              </div>
+              <div>
+                <dt>모집 지역</dt>
+                <dd>해당 없음</dd>
+              </div>
+              <div class="period">
+                <dt>신청 기간</dt>
+                <dd>12.24 ~ 12.31</dd>
+              </div>
+            </dl>
+            <div class="costPlace">
+              <p class="cost">
+                <span>비용</span>
+                <b>월 28만 원</b>
+              </p>
+              <p class="cost">
+                <span>위치</span>
+                <b>서울 성북구</b>
+              </p>
+            </div>
+            <div class="gallery">
+              <div class="slides" tabindex="0" aria-label="시설 사진 3장, 옆으로 넘기기">
+                <figure>
+                  <svg class="photo" role="img" aria-label="건물 외관 예시 그림">
+                    <use href="#photo-gaon" />
+                  </svg>
+                  <figcaption>건물 외관 1/3</figcaption>
+                </figure>
+                <figure>
+                  <svg class="photo" role="img" aria-label="2인실 방 예시 그림">
+                    <use href="#photo-room" />
+                  </svg>
+                  <figcaption>2인실 방 2/3</figcaption>
+                </figure>
+                <figure>
+                  <svg class="photo" role="img" aria-label="공용 휴게실 예시 그림">
+                    <use href="#photo-lounge" />
+                  </svg>
+                  <figcaption>공용 휴게실 3/3</figcaption>
+                </figure>
+              </div>
+            </div>
+            <section class="source">
+              <h3>출처</h3>
+              <dl>
+                <div>
+                  <dt>공식 홈페이지</dt>
+                  <dd>https://dorm.example.ac.kr</dd>
+                </div>
+                <div>
+                  <dt>마지막 확인</dt>
+                  <dd>
+                    <time datetime="2026-12-28T09:12">12.28 09:12</time>
+                  </dd>
+                </div>
+              </dl>
+            </section>
+          </main>
+          <div class="actionBar">
+            <button class="primary" type="button" aria-label="공식 홈페이지에서 원문 보기">
+              원문 보기
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      const handleButton = document.querySelector('.handle')
+      /** 손잡이를 누르면 바텀시트를 펼치거나 접는다. */
+      function toggleSheet() {
+        const isOpen = handleButton.parentElement.classList.toggle('isOpen')
+        handleButton.setAttribute('aria-expanded', String(isOpen))
+        handleButton.setAttribute('aria-label', isOpen ? '목록 접기' : '목록 펼치기')
+      }
+      handleButton.addEventListener('click', toggleSheet)
+    </script>
+  </body>
+</html>
