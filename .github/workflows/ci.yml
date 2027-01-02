@@ -74,8 +74,8 @@ jobs:
                   backend=true
                   ;;
                 app/*) app=true ;;
-                # 수집 워커의 요청 도구는 백엔드 시험에서 함께 확인한다.
-                supabase/* | worker/*) backend=true ;;
+                # 수집 워커의 요청 도구와 발송 워커는 백엔드 시험에서 함께 확인한다.
+                supabase/* | worker/* | sender/*) backend=true ;;
                 # 포맷·단위 테스트 대상이지만 랜딩 화면은 바뀌지 않는다.
                 docs/* | apps-script/*) landing=true ;;
                 # 모두 함께 쓰는 설정
@@ -245,7 +245,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-          cache-dependency-path: supabase/pnpm-lock.yaml
+          cache-dependency-path: |
+            supabase/pnpm-lock.yaml
+            sender/pnpm-lock.yaml
 
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@v3
@@ -264,6 +266,17 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
+      - name: Unit test
+        run: pnpm test:unit
+
+      - name: Check sender
+        working-directory: sender
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm typecheck
+          pnpm lint
+          pnpm format:check
+
       # 검사 서버 안에 새 DB를 만들고 마이그레이션과 가상 데이터를 넣는다. 관리 화면은 쓰지 않아 뺀다.
       # 로컬 시험용 가상 토큰. 실제 값은 저장소에 없다.
       - name: Create function env
@@ -277,6 +290,10 @@ jobs:
 
       - name: API test
         run: pnpm test:api
+
+      - name: Sender test
+        working-directory: sender
+        run: pnpm test
 
   # dev·main의 필수 검사 이름이 Verify다. 건너뛴 검사는 통과로, 실패·취소는 실패로 모은다.
   verify:

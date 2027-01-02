@@ -7,10 +7,11 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
-  // app/과 supabase/는 각자의 설정으로 따로 검사한다.
+  // app/, supabase/, sender/는 각자의 설정으로 따로 검사한다.
   globalIgnores([
     'app/**',
     'supabase/**',
+    'sender/**',
     'dist',
     'coverage',
     'playwright-report',
