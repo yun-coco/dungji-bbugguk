@@ -12,6 +12,7 @@
   - [둥지뻐꾹](app/README.md)
   - [백엔드](supabase/README.md)
   - [수집 워커](worker/README.md)
+  - [발송 워커](sender/README.md)
 - 공통 디자인
   - [공통 디자인 방향](docs/design/DESIGN_BRIEF.md)
   - [디자인 시스템](docs/design/DESIGN_SYSTEM.md)
