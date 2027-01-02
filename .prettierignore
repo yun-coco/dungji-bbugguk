@@ -1,5 +1,6 @@
-# 앱은 app/에서 따로 검사한다. 맨 앞 /가 없으면 docs/app까지 빠진다.
+# 앱과 백엔드는 각자의 폴더에서 따로 검사한다. 맨 앞 /가 없으면 docs/app까지 빠진다.
 /app/
+/supabase/
 
 dist
 coverage

@@ -7,8 +7,16 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
-  // app/은 자기 설정(app/eslint.config.js)으로 따로 검사한다.
-  globalIgnores(['app/**', 'dist', 'coverage', 'playwright-report', 'test-results', 'blob-report']),
+  // app/과 supabase/는 각자의 설정으로 따로 검사한다.
+  globalIgnores([
+    'app/**',
+    'supabase/**',
+    'dist',
+    'coverage',
+    'playwright-report',
+    'test-results',
+    'blob-report',
+  ]),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
