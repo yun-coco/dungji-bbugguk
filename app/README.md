@@ -17,3 +17,40 @@
 | [앱 기여 안내](CONTRIBUTING.md) | 앱 폴더에 코드를 추가할 때 |
 | [저장소 기여 안내](../CONTRIBUTING.md) | 코드 작성·커밋·PR 전 |
 | [저장소 공통 안내](../README.md) | 저장소 전체 구성과 공통 규칙을 찾을 때 |
+
+## 실행 방법
+
+- 명령은 `app/` 폴더에서 실행한다.
+- 의존성은 루트(랜딩)와 따로 설치한다.
+
+### 버전
+
+| 도구 | 버전 | 고정 위치 |
+| --- | --- | --- |
+| Node.js | 26.13.1 | 루트 `.nvmrc`, `package.json` `engines.node` |
+| pnpm | 12.23.0 | `package.json` `packageManager` |
+| Expo SDK | 58 | `package.json` `expo` |
+| ESLint | 9 | `package.json` `eslint`. `eslint-config-expo` 58이 쓰는 플러그인이 10을 지원하지 않는다. |
+
+### 스크립트
+
+| 명령 | 설명 |
+| --- | --- |
+| `pnpm install` | 의존성 설치 |
+| `pnpm start` | 개발 서버 실행 |
+| `pnpm android` | 개발 서버를 켜고 Android 에뮬레이터에서 열기 |
+| `pnpm typecheck` | TypeScript 타입 검사 |
+| `pnpm lint` | ESLint 검사(경고도 실패) |
+| `pnpm format` | Prettier로 코드 정리 |
+| `pnpm format:check` | Prettier 형식 검사 |
+| `pnpm test` | Jest 단위 테스트 |
+| `pnpm build` | Android·iOS용 JavaScript 묶음 생성(`dist/`). 설치 파일은 만들지 않는다. |
+
+- 패키지 추가: `pnpm exec expo install <패키지>`로 SDK에 맞는 버전을 설치한다.
+
+### 명령 도구
+
+| 도구 | 용도 | 설치 |
+| --- | --- | --- |
+| `eas` | 앱 빌드·업데이트 | `brew install eas-cli` |
+| `supabase` | 로컬 서버·DB 마이그레이션 | `brew install supabase` |
