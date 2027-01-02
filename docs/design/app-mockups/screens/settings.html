@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>둥지뻐꾹 MVP 시안: 알림 설정</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css"
+    />
+    <style>
+      :root {
+        --page: #ffffff;
+        --band: #f7f6f4;
+        --action: #b75e00;
+        --actionHover: #9c5000;
+        --ink: #241408;
+        --sub: #6b5c52;
+        --line: #ebe7e3;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          'Wanted Sans Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui,
+          sans-serif;
+        background: var(--line);
+        color: var(--ink);
+        word-break: keep-all;
+        -webkit-font-smoothing: antialiased;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      svg {
+        display: block;
+      }
+
+      .board {
+        padding: 24px 32px 40px;
+        width: max-content;
+      }
+      .frameName {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .phone {
+        position: relative;
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: var(--page);
+        border-radius: 28px;
+        box-shadow: 0 16px 32px -20px rgb(70 40 17 / 0.28);
+      }
+
+      /* 상단 바: 가입 화면은 메뉴 없음 */
+      .topBar {
+        flex: none;
+        height: 67px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px 1px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+      }
+      .sample {
+        font-size: 11px;
+        color: var(--sub);
+      }
+
+      .form {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 12px 20px 24px;
+      }
+      .field + .field {
+        margin-top: 32px;
+      }
+      .fieldHead {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .fieldHead h2 {
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .fieldHead span {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--sub);
+      }
+
+      /* 선택란: 지도 화면의 알약 검색줄과 같은 모양 */
+      .select {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: 48px;
+        padding: 0 16px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        font-size: 15px;
+        font-weight: 700;
+        text-align: left;
+      }
+      .select.isEmpty {
+        color: var(--sub);
+        font-weight: 600;
+      }
+
+      /* 고른 연고지역: 선택란 안에 칩으로 표시 (많으면 줄바꿈) */
+      .multi {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        min-height: 48px;
+        padding: 0 0 0 8px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        height: 32px;
+        padding-left: 10px;
+        border-radius: 8px;
+        background: var(--band);
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .remove {
+        width: 32px;
+        height: 44px;
+        margin: -6px 0;
+        display: grid;
+        place-items: center;
+        color: var(--sub);
+      }
+      .opener {
+        flex: 1;
+        min-width: 44px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 16px;
+      }
+
+      .notice .fieldHead {
+        margin-bottom: 6px;
+      }
+      .noticeBody {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .noticeBody p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--sub);
+      }
+      .noticeActions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .allow {
+        height: 44px;
+        min-width: 88px;
+        padding: 0 16px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .allow {
+        border: 1.5px solid var(--ink);
+        background: var(--page);
+      }
+
+      .footer {
+        flex: none;
+        padding: 10px 20px 14px;
+        border-top: 1px solid var(--line);
+      }
+      .primary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--action);
+        color: var(--page);
+        font-size: 16px;
+        font-weight: 700;
+        transition:
+          background-color 150ms,
+          transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .primary:hover,
+      .primary:active {
+        background: var(--actionHover);
+      }
+      .primary:active {
+        transform: scale(0.97);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .primary {
+          transition: none;
+        }
+        .primary:active {
+          transform: none;
+        }
+      }
+      /* 필수·선택 태그 */
+      .fieldHead {
+        align-items: center;
+      }
+      .fieldHead .tag {
+        padding: 0 4px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--page);
+        font-size: 11px;
+        line-height: 14px;
+        font-weight: 700;
+        color: var(--sub);
+      }
+      .fieldHead span {
+        font-size: 11px;
+      }
+      .fieldHead .tag.isRequired {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--page);
+      }
+      .noticeActions .allow {
+        width: 100%;
+        height: 48px;
+        margin-top: 12px;
+        border-radius: 12px;
+        border: 1.5px solid var(--action);
+        color: var(--action);
+        font-size: 15px;
+      }
+      /* 알림을 허용한 뒤의 성공 표시 */
+      .done {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        margin-top: 6px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1.5px solid #2e7d4f;
+        background: #eef8f1;
+      }
+      .doneIcon {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #2e7d4f;
+        color: #ffffff;
+        font-size: 17px;
+        font-weight: 800;
+      }
+      .done strong {
+        display: block;
+        font-size: 15px;
+        color: #1f5e3a;
+      }
+      .noticeBody .done p {
+        font-size: 13px;
+        color: var(--ink);
+      }
+      /* 뒤로 가기가 있는 상단 바, 화면 제목 */
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 44px;
+        margin-left: -4px;
+        padding-right: 12px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      h1 {
+        margin-bottom: 24px;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .fieldHead .tag.isOff {
+        border-style: dashed;
+        border-color: var(--sub);
+      }
+      /* 이 기기 알림 스위치: 꺼짐은 빨강, 켜짐은 초록 (옅은 바탕, 진한 테두리) */
+      .switchRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 48px;
+        padding: 0 12px 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .switchState {
+        font-size: 15px;
+        font-weight: 800;
+        color: #8c1d17;
+      }
+      .switch {
+        position: relative;
+        width: 56px;
+        height: 44px;
+      }
+      .switch::before {
+        box-sizing: border-box;
+        content: '';
+        position: absolute;
+        top: 6px;
+        left: 0;
+        width: 56px;
+        height: 32px;
+        border-radius: 999px;
+        border: 1.5px solid #b3261e;
+        background: #fdf0ef;
+      }
+      .switch span {
+        position: absolute;
+        top: 10px;
+        left: 4px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #b3261e;
+      }
+      .switch[aria-checked='true']::before {
+        border-color: #2e7d4f;
+        background: #eef8f1;
+      }
+      .switch[aria-checked='true'] span {
+        left: 28px;
+        background: #2e7d4f;
+      }
+      .switchRow.isOn .switchState {
+        color: #1f5e3a;
+      }
+      .onOffHint {
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--sub);
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="downIcon" viewBox="0 0 12 12">
+        <path
+          d="M2.5 4.5 6 8l3.5-3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="removeIcon" viewBox="0 0 16 16">
+        <path
+          d="m4 4 8 8M12 4l-8 8"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+
+    <main class="board">
+      <p class="frameName">알림 설정</p>
+      <div class="phone">
+        <header class="topBar">
+          <button class="back" aria-label="뒤로 가기">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M10 3 5 8l5 5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            >알림 설정
+          </button>
+          <span class="sample">예시 데이터</span>
+        </header>
+
+        <div class="form">
+          <section class="field" aria-labelledby="schoolTitle">
+            <div class="fieldHead"><h2 id="schoolTitle">학교</h2></div>
+            <button class="select" aria-label="학교 수정: 가온대학교">
+              가온대학교<svg width="14" height="14" aria-hidden="true">
+                <use href="#downIcon" />
+              </svg>
+            </button>
+          </section>
+
+          <section class="field" aria-labelledby="regionTitle">
+            <div class="fieldHead">
+              <h2 id="regionTitle">연고지역</h2>
+              <span>복수선택 가능</span>
+            </div>
+            <div class="multi" role="group" aria-label="고른 연고지역">
+              <span class="chip"
+                >전남 여수시<button class="remove" aria-label="전남 여수시 빼기">
+                  <svg width="14" height="14" aria-hidden="true">
+                    <use href="#removeIcon" />
+                  </svg></button
+              ></span>
+              <span class="chip"
+                >전남 순천시<button class="remove" aria-label="전남 순천시 빼기">
+                  <svg width="14" height="14" aria-hidden="true">
+                    <use href="#removeIcon" />
+                  </svg></button
+              ></span>
+              <button class="opener" aria-label="연고지역 추가: 시·군·구 선택">
+                <svg width="14" height="14" aria-hidden="true"><use href="#downIcon" /></svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="field" aria-labelledby="alertTitle">
+            <div class="fieldHead"><h2 id="alertTitle">이 기기 알림</h2></div>
+            <div class="switchRow">
+              <span class="switchState">OFF</span>
+              <button
+                class="switch"
+                role="switch"
+                aria-checked="false"
+                aria-labelledby="alertTitle"
+              >
+                <span></span>
+              </button>
+            </div>
+            <p class="onOffHint">스위치를 누르면 기기 설정이 열려요.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script>
+      /** 주소 끝이 #on 이면 이 기기의 알림이 켜진 모습을 보여 준다. */
+      function showAlertOn() {
+        if (location.hash !== '#on') return
+        document.querySelector('.switchRow').classList.add('isOn')
+        document.querySelector('.switch').setAttribute('aria-checked', 'true')
+        document.querySelector('.switchState').textContent = 'ON'
+      }
+      showAlertOn()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>둥지뻐꾹 MVP 시안 · 알림 설정의 알림 상태</title>
+    <style>
+      body {
+        margin: 0;
+        background: #ebe7e3;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        font: 700 15px system-ui;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+        overflow: hidden;
+      }
+      figcaption {
+        padding: 16px 32px 0;
+      }
+      iframe {
+        border: 0;
+        width: 454px;
+        height: 940px;
+        transform-origin: 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <figure>
+      <figcaption>알림이 꺼졌을 때</figcaption>
+      <iframe src="settings.html" title="알림이 꺼졌을 때" scrolling="no"></iframe>
+    </figure>
+    <figure>
+      <figcaption>알림이 켜졌을 때</figcaption>
+      <iframe src="settings.html#on" title="알림이 켜졌을 때" scrolling="no"></iframe>
+    </figure>
+    <script>
+      /** 칸 폭에 맞춰 화면을 줄여 보여 준다. */
+      function fitFrames() {
+        document.querySelectorAll('figure iframe').forEach((frame) => {
+          const scale = Math.min(1, frame.parentElement.clientWidth / 454)
+          frame.style.transform = `scale(${scale})`
+        })
+      }
+      addEventListener('resize', fitFrames)
+      fitFrames()
+    </script>
+  </body>
+</html>

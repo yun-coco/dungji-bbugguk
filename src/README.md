@@ -48,7 +48,9 @@ pnpm exec playwright install chromium webkit   # E2E 브라우저(최초 1회)
 
 - GitHub Actions CI(`.github/workflows/ci.yml`)
   - 실행 시점: `dev`·`main` 대상 PR과 push
-  - 순서: 설치 → typecheck → lint → format:check → test → Playwright 브라우저 설치 → test:e2e → build
+  - 순서: 설치 → typecheck → lint → format:check → test → test:e2e → build
+  - Playwright 브라우저는 캐시해 두고 typecheck~test와 동시에 설치
+  - `dev` 대상에서 `docs/`, `apps-script/`, `*.md`만 바뀌면 브라우저 설치와 test:e2e를 건너뜀
 
 ### 환경변수와 테스트/운영 분리
 
@@ -61,9 +63,9 @@ pnpm exec playwright install chromium webkit   # E2E 브라우저(최초 1회)
 
 | 환경 | 값을 넣는 곳 | 사용하는 값 |
 | --- | --- | --- |
-| 로컬 개발 | `.env.local` (`.env.example`을 복사) | 테스트 Tally 폼, 분석 ID는 비워 둠(기본 비활성) |
+| 로컬 개발 | `.env.development` (`.env.example`을 복사) | 테스트 Tally 폼, 분석 ID는 비워 둠(기본 비활성) |
 | Preview (PR 미리보기) | Cloudflare Pages Preview 환경변수 | 테스트 Tally 폼·테스트 Sheets, 분석 ID는 비워 둠 |
-| Production | Cloudflare Pages Production 환경변수 | 운영 값. 실험 수집 활성화 승인 전에는 운영 폼을 비활성화하거나 등록하지 않음 |
+| Production | Cloudflare Pages Production 환경변수 | 운영 값. 개인정보 차단 조건 해결과 배포 승인 전에는 운영 폼을 비활성화하거나 등록하지 않음 |
 
 - 변수: `VITE_GA_MEASUREMENT_ID`, `VITE_TALLY_FORM_ID`, `VITE_AMPLITUDE_API_KEY`
 - 운영 정책: [PRD 실험 전후 운영 정책](../docs/landing-page/PRD.md), [TECH_SPEC](../docs/landing-page/TECH_SPEC.md)

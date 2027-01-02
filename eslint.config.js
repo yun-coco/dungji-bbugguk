@@ -22,9 +22,22 @@ export default defineConfig([
     },
   },
   {
-    files: ['*.config.ts', 'vitest.setup.ts', 'tests/**/*.ts'],
+    files: ['*.config.ts', 'vitest.setup.ts', 'tests/**/*.ts', 'apps-script/tests/**/*.ts'],
     languageOptions: {
       globals: globals.node,
+    },
+  },
+  {
+    // Apps Script: 모든 파일이 한 전역 공간을 같이 쓰므로 파일 사이의 함수·변수는 전역으로 본다.
+    files: ['apps-script/*.js'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      ecmaVersion: 2020,
+      sourceType: 'script',
+    },
+    rules: {
+      'no-unused-vars': ['error', { vars: 'local' }],
+      'no-undef': 'off',
     },
   },
   eslintConfigPrettier,
