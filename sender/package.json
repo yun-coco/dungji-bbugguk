@@ -1,0 +1,25 @@
+{
+  "name": "dungji-bbugguk-sender",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=26.13.1 <27",
+    "pnpm": ">=12.23.0 <13"
+  },
+  "scripts": {
+    "start": "deno run --env-file=.env --allow-net --allow-env --allow-sys=hostname src/main.ts",
+    "typecheck": "deno check src tests",
+    "lint": "deno lint src tests",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "deno test --allow-net --allow-env --allow-run=supabase --allow-sys=hostname tests"
+  },
+  "dependencies": {
+    "deno": "2.9.10"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
