@@ -11,7 +11,8 @@ async function readLocalKeys(): Promise<LocalKeys> {
 }
 
 const localKeys = await readLocalKeys()
-const { API_URL: apiUrl, PUBLISHABLE_KEY: publishableKey } = localKeys
+export const apiUrl = localKeys.API_URL
+const publishableKey = localKeys.PUBLISHABLE_KEY
 export const secretKey = localKeys.SECRET_KEY
 export const crawlUrl = `${apiUrl}/functions/v1/crawl`
 

@@ -20,7 +20,7 @@
 | `seed.sql` | 로컬과 beta에 넣는 가상 데이터 |
 | `reference_data.sql` | 운영에만 넣는 실제 학교·시설·게시판 값 |
 | `tests/unit/` | 수집 검사 규칙 시험 |
-| `tests/database/` | DB 시험(권한, 보관 기간, 중복 방지, 탈퇴, 수집과 장애) |
+| `tests/database/` | DB 시험(권한, 보관 기간, 중복 방지, 탈퇴, 수집과 장애, 알림) |
 | `tests/api/` | 서버 기능에 실제로 요청하는 시험 |
 | `config.jsonc` | 로컬 서버 설정 |
 
@@ -112,3 +112,19 @@
 | 확인할 글 보기 | `select id, url, analysis from source_post where review_status = 'needs_review';` |
 | 값 고치기 | 원문과 다르면 그 줄의 `analysis`에서 `values`를 고친다. |
 | 게시하기 | `select approve_post('<원문 id>');` |
+
+## 알림 예약과 발송 함수
+
+- 규칙: [알림 정책](../docs/app/MVP/6.%20NOTIFICATIONS.md)
+- 예약
+  - 공고가 바뀔 때: `notice_event`에 줄이 들어오면 같은 트랜잭션에서 예약을 만들고 취소한다.
+  - 학생이 가입하거나 조건을 바꿀 때: `save_member`가 예약을 새 조건에 맞춘다.
+- 발송: [발송 워커](../sender/README.md)가 서버 비밀 키로 아래 함수를 부른다.
+
+| 함수 | 하는 일 |
+| --- | --- |
+| `prepare_notifications` | 일괄 발송을 열고, 지금 보낼 알림을 정해 기기별 발송 기록을 만든다. |
+| `claim_deliveries` | 보내기 직전 조건을 확인하고 시도를 기록한 뒤 보낼 내용을 준다. |
+| `record_deliveries` | 기기별 결과를 남긴다. |
+| `check_daily_run` | 일괄 발송 10분 뒤 하루 한 번 점검해 경보 메일을 예약한다. |
+| `list_admin_emails`, `record_admin_email` | 보낼 관리자 메일을 주고 결과를 남긴다. |

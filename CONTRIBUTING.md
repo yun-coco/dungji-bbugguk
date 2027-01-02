@@ -11,6 +11,7 @@
 | `app/` | 둥지뻐꾹 앱 |
 | `supabase/` | 백엔드 |
 | `worker/` | 수집 워커 |
+| `sender/` | 발송 워커 |
 
 - 저장소 하나를 쓰고, 각 영역은 따로 배포한다.
 
@@ -54,8 +55,8 @@
 
 | 검사 | 실행 조건 |
 | --- | --- |
-| `Landing` | `app/`, `supabase/`, `worker/`, `*.md`를 뺀 파일이 바뀔 때 |
+| `Landing` | `app/`, `supabase/`, `worker/`, `sender/`, `*.md`를 뺀 파일이 바뀔 때 |
 | `App` | `app/`의 `*.md`가 아닌 파일이 바뀔 때 |
-| `Backend` | `supabase/`와 `worker/`의 `*.md`가 아닌 파일이나 앱의 서버 응답 타입(`app/src/shared/api/types.ts`)이 바뀔 때 |
+| `Backend` | `supabase/`, `worker/`, `sender/`의 `*.md`가 아닌 파일이나 앱의 서버 응답 타입(`app/src/shared/api/types.ts`)이 바뀔 때 |
 | 모두 | 공용 설정(CI, `.nvmrc`, `.prettierrc.json`)이 바뀌거나 `main` 대상일 때 |
 | `Verify` | 항상. 위 결과를 모으며 합치기에 필요한 검사다. |
