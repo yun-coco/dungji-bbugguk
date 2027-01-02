@@ -1,0 +1,45 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // 로컬 설정. 여기 없는 항목은 CLI 기본값을 쓴다.
+  // https://supabase.com/docs/guides/local-development/cli/config
+  "project_id": "dungji-bbugguk",
+
+  "api": {
+    "enabled": true,
+    "port": 54321,
+    "schemas": ["public"],
+    "max_rows": 1000,
+    // 새 표를 앱에 저절로 열지 않는다. 권한은 마이그레이션에서 서버에만 준다.
+    "auto_expose_new_tables": false,
+  },
+
+  "db": {
+    "port": 54322,
+    "major_version": 17,
+    // 로컬과 beta에만 넣는 가상 데이터
+    "seed": { "enabled": true, "sql_paths": ["./seed.sql"] },
+  },
+
+  "auth": {
+    "enabled": true,
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    // Google·Apple로만 로그인한다. 두 로그인의 설정값은 계정을 만든 뒤 환경변수로 넣는다.
+    "email": { "enabled": false },
+    "sms": { "enabled": false },
+  },
+
+  "functions": {
+    "api": {
+      // 로그인 확인은 기능 안에서 한다. 기본 검사는 새 형식의 키를 지원하지 않는다.
+      // https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys
+      "verify_jwt": false,
+    },
+  },
+
+  // 쓰지 않는 기능
+  "realtime": { "enabled": false },
+  "storage": { "enabled": false },
+  "analytics": { "enabled": false },
+  "local_smtp": { "enabled": false },
+}

@@ -1,0 +1,6 @@
+.branches
+.temp
+pnpm-lock.yaml
+
+# 문서는 사람이 작성한 서식을 유지한다.
+*.md
