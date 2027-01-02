@@ -74,7 +74,8 @@ jobs:
                   backend=true
                   ;;
                 app/*) app=true ;;
-                supabase/*) backend=true ;;
+                # 수집 워커의 요청 도구는 백엔드 시험에서 함께 확인한다.
+                supabase/* | worker/*) backend=true ;;
                 # 포맷·단위 테스트 대상이지만 랜딩 화면은 바뀌지 않는다.
                 docs/* | apps-script/*) landing=true ;;
                 # 모두 함께 쓰는 설정
@@ -264,6 +265,10 @@ jobs:
         run: pnpm format:check
 
       # 검사 서버 안에 새 DB를 만들고 마이그레이션과 가상 데이터를 넣는다. 관리 화면은 쓰지 않아 뺀다.
+      # 로컬 시험용 가상 토큰. 실제 값은 저장소에 없다.
+      - name: Create function env
+        run: cp functions/.env.example functions/.env
+
       - name: Start local Supabase
         run: supabase start --exclude studio,postgres-meta
 

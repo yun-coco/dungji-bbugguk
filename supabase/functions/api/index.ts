@@ -1,13 +1,13 @@
 import { createSupabaseContext, type SupabaseContext } from '@supabase/server'
 
-import { ApiError, failure, success, toApiError } from './responses.ts'
+import { ApiError, failure, success, toApiError } from '../_shared/responses.ts'
+import { readBody } from '../_shared/requests.ts'
 import {
   parseConditions,
   parseDevice,
   parseInquiry,
   parseLogout,
   parseNoticeId,
-  readBody,
 } from './requests.ts'
 
 type AdminClient = SupabaseContext['supabaseAdmin']

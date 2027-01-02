@@ -124,6 +124,11 @@ select lives_ok(
 
 -- 보관 기간 ----------------------------------------------------------------
 
+-- 켜 둔 로컬 서버에는 수집이 시작되지 않았다는 장애가 쌓여 있을 수 있어 먼저 비운다.
+delete from public.incident;
+delete from public.crawl_attempt;
+delete from public.daily_run;
+
 insert into public.daily_run (run_date)
 select (now() at time zone 'Asia/Seoul')::date - days from unnest(array[91, 90]) as days;
 insert into public.crawl_attempt (run_date, board_id, attempt_no, status)

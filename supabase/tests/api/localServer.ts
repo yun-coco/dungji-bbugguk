@@ -10,21 +10,21 @@ async function readLocalKeys(): Promise<LocalKeys> {
   return JSON.parse(new TextDecoder().decode(stdout))
 }
 
-const {
-  API_URL: apiUrl,
-  PUBLISHABLE_KEY: publishableKey,
-  SECRET_KEY: secretKey,
-} = await readLocalKeys()
+const localKeys = await readLocalKeys()
+const { API_URL: apiUrl, PUBLISHABLE_KEY: publishableKey } = localKeys
+export const secretKey = localKeys.SECRET_KEY
+export const crawlUrl = `${apiUrl}/functions/v1/crawl`
 
 export type Answer<T = unknown> = {
   status: number
   data?: T
-  error?: { code: string; message: string }
+  error?: { code: string; message: string; detail?: string }
 }
 
 export type Student = {
   userId: string
   email: string
+  accessToken: string
   /** 로그인 정보로 서버 기능에 요청한다. */
   request: <T>(method: string, path: string, body?: unknown) => Promise<Answer<T>>
   /** 같은 로그인 정보로 서버 기능을 거치지 않고 표에 바로 요청한다. */
@@ -53,6 +53,24 @@ export async function requestApi<T>(
   if (token) headers.authorization = `Bearer ${token}`
   const answer = await send(`${apiUrl}/functions/v1/api${path}`, method, headers, body)
   return { status: answer.status, ...answer.body }
+}
+
+/** 수집용 서버 기능에 요청한다. token을 안 넣으면 functions/.env의 수집 토큰을 쓴다. */
+export async function requestCrawl<T>(
+  method: string,
+  path: string,
+  body?: unknown,
+  token: string | null = Deno.env.get('CRAWL_TOKEN') ?? null,
+): Promise<Answer<T>> {
+  const headers: Record<string, string> = token === null ? {} : { authorization: `Bearer ${token}` }
+  const answer = await send(`${crawlUrl}${path}`, method, headers, body)
+  return { status: answer.status, ...answer.body }
+}
+
+/** 로그인 정보나 토큰으로 서버 기능을 거치지 않고 표에 바로 요청한다. */
+export async function requestTable(token: string, method: string, path: string, body?: unknown) {
+  const headers = { apikey: publishableKey, authorization: `Bearer ${token}` }
+  return (await send(`${apiUrl}/rest/v1/${path}`, method, headers, body)).status
 }
 
 /** 서버 키로 인증 서비스나 표를 직접 다룬다. 준비와 확인에만 쓴다. */
@@ -95,11 +113,9 @@ export async function withStudent(run: (student: Student) => Promise<void>) {
     await run({
       userId: user.id,
       email,
+      accessToken: token,
       request: (method, path, body) => requestApi(method, path, body, token),
-      requestTable: async (method, path, body) => {
-        const headers = { apikey: publishableKey, authorization: `Bearer ${token}` }
-        return (await send(`${apiUrl}/rest/v1/${path}`, method, headers, body)).status
-      },
+      requestTable: (method, path, body) => requestTable(token, method, path, body),
     })
   } finally {
     // 시험에서 이미 탈퇴한 학생이면 지울 계정이 없다.

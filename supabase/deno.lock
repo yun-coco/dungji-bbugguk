@@ -104,6 +104,11 @@
         "dependencies": [
           "npm:@supabase/server@1.10.0"
         ]
+      },
+      "functions/crawl": {
+        "dependencies": [
+          "npm:@supabase/server@1.10.0"
+        ]
       }
     }
   }

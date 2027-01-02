@@ -1,8 +1,9 @@
 @import 'tailwindcss';
 
-/* 앱과 백엔드 코드의 글자가 랜딩 CSS에 섞이지 않게 뺀다. */
+/* 앱, 백엔드, 수집 워커의 글자가 랜딩 CSS에 섞이지 않게 뺀다. */
 @source not '../../app';
 @source not '../../supabase';
+@source not '../../worker';
 
 /* 색·글꼴·그림자 토큰. 원본은 docs/design/DESIGN_SYSTEM.md이며 바꾸려면 원본을 먼저 승인받는다. */
 @theme {
