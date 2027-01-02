@@ -10,6 +10,7 @@
 - 영역별 안내(실행 방법과 폴더별 문서)
   - [랜딩 페이지](src/README.md)
   - [둥지뻐꾹](app/README.md)
+  - [백엔드](supabase/README.md)
 - 공통 디자인
   - [공통 디자인 방향](docs/design/DESIGN_BRIEF.md)
   - [디자인 시스템](docs/design/DESIGN_SYSTEM.md)
