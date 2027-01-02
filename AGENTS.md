@@ -32,7 +32,7 @@
   - 검증: TEST_PLAN
   - 작업 상태: TASKS
   - 공통 브랜드/토큰: docs/design
-  - 실행 방법: 각 폴더의 README([랜딩](src/README.md), [앱](app/README.md))
+  - 실행 방법: 각 폴더의 README([랜딩](src/README.md), [앱](app/README.md), [백엔드](supabase/README.md))
 - 참조와 충돌
   - 다른 문서에서는 링크와 ID로 참조한다.
   - 충돌 시 임의 우선순위로 해결하지 말고 사용자 승인 후 원본 및 참조를 함께 수정한다.

@@ -1,0 +1,6 @@
+# 공통 항목(node_modules, .env* 등)은 루트 .gitignore를 따른다.
+
+# Supabase CLI가 만드는 파일
+.branches
+.temp
+signing_keys.json

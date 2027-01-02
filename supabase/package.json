@@ -1,0 +1,27 @@
+{
+  "name": "dungji-bbugguk-supabase",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=26.13.1 <27",
+    "pnpm": ">=12.23.0 <13"
+  },
+  "scripts": {
+    "start": "supabase start",
+    "stop": "supabase stop",
+    "reset": "supabase db reset",
+    "typecheck": "deno check functions tests",
+    "lint": "deno lint functions tests",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm test:db && pnpm test:api",
+    "test:db": "supabase test db tests/database",
+    "test:api": "deno test --allow-net --allow-run=supabase --allow-env --allow-read tests/api"
+  },
+  "devDependencies": {
+    "deno": "2.9.10",
+    "prettier": "^3.10.3"
+  }
+}

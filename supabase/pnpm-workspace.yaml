@@ -1,0 +1,5 @@
+# 이 파일이 있어 supabase/는 루트(랜딩)와 따로 설치된다.
+packages: []
+# deno는 설치 스크립트가 실행 파일을 준비한다.
+allowBuilds:
+  deno: true

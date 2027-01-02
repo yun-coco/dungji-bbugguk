@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # 바뀐 파일을 보고 랜딩·앱 중 어느 검사를 돌릴지 정한다.
+  # 바뀐 파일을 보고 랜딩·앱·백엔드 중 어느 검사를 돌릴지 정한다.
   changes:
     name: Detect changes
     runs-on: ubuntu-latest
@@ -22,6 +22,7 @@ jobs:
     outputs:
       landing: ${{ steps.detect.outputs.landing }}
       app: ${{ steps.detect.outputs.app }}
+      backend: ${{ steps.detect.outputs.backend }}
       e2e: ${{ steps.detect.outputs.e2e }}
     steps:
       - name: Checkout
@@ -56,22 +57,31 @@ jobs:
 
           landing=true
           app=true
+          backend=true
           e2e=true
           if [ -n "$files" ]; then
             landing=false
             app=false
+            backend=false
             e2e=false
             while IFS= read -r file; do
               case "$file" in
                 # 문서만 바뀌면 검사할 코드가 없다.
                 *.md) ;;
+                # 서버 응답의 모양. 백엔드 시험도 이 파일과 맞춰 본다.
+                app/src/shared/api/types.ts)
+                  app=true
+                  backend=true
+                  ;;
                 app/*) app=true ;;
+                supabase/*) backend=true ;;
                 # 포맷·단위 테스트 대상이지만 랜딩 화면은 바뀌지 않는다.
                 docs/* | apps-script/*) landing=true ;;
-                # 랜딩과 앱이 함께 쓰는 설정
+                # 모두 함께 쓰는 설정
                 .github/workflows/* | .nvmrc | .prettierrc.json)
                   landing=true
                   app=true
+                  backend=true
                   e2e=true
                   ;;
                 *)
@@ -84,6 +94,7 @@ jobs:
           {
             echo "landing=$landing"
             echo "app=$app"
+            echo "backend=$backend"
             echo "e2e=$e2e"
           } | tee -a "$GITHUB_OUTPUT"
 
@@ -210,10 +221,62 @@ jobs:
       - name: Build
         run: pnpm build
 
+  backend:
+    name: Backend
+    needs: changes
+    if: ${{ needs.changes.outputs.backend == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: supabase
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm (supabase/package.json packageManager 버전 사용)
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: supabase/package.json
+
+      - name: Setup Node (.nvmrc 버전 사용)
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: supabase/pnpm-lock.yaml
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.8.0
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format check
+        run: pnpm format:check
+
+      # 검사 서버 안에 새 DB를 만들고 마이그레이션과 가상 데이터를 넣는다. 관리 화면은 쓰지 않아 뺀다.
+      - name: Start local Supabase
+        run: supabase start --exclude studio,postgres-meta
+
+      - name: Database test
+        run: pnpm test:db
+
+      - name: API test
+        run: pnpm test:api
+
   # dev·main의 필수 검사 이름이 Verify다. 건너뛴 검사는 통과로, 실패·취소는 실패로 모은다.
   verify:
     name: Verify
-    needs: [changes, landing, app]
+    needs: [changes, landing, app, backend]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -223,10 +286,11 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           LANDING: ${{ needs.landing.result }}
           APP: ${{ needs.app.result }}
+          BACKEND: ${{ needs.backend.result }}
         run: |
-          echo "changes=$CHANGES landing=$LANDING app=$APP"
+          echo "changes=$CHANGES landing=$LANDING app=$APP backend=$BACKEND"
           [ "$CHANGES" = "success" ] || exit 1
-          for result in "$LANDING" "$APP"; do
+          for result in "$LANDING" "$APP" "$BACKEND"; do
             case "$result" in
               success | skipped) ;;
               *) exit 1 ;;

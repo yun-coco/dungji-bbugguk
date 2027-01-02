@@ -15,6 +15,7 @@
 | [검증 사례](../docs/app/MVP/9.%20TEST_PLAN.md) | 테스트를 작성하거나 기능 완료를 확인할 때 |
 | [분석 이벤트](../docs/app/MVP/10.%20ANALYTICS.md) | 화면에 행동 기록을 넣거나 지표를 확인할 때 |
 | [작업 규칙](AGENTS.md) | 앱·관리자·수집 작업이나 `docs/app` 문서를 고치기 전 |
+| [백엔드 안내](../supabase/README.md) | DB나 서버 기능을 고치거나 로컬 서버를 켤 때 |
 | [앱 기여 안내](CONTRIBUTING.md) | 앱 폴더에 코드를 추가할 때 |
 | [저장소 기여 안내](../CONTRIBUTING.md) | 코드 작성·커밋·PR 전 |
 | [저장소 공통 안내](../README.md) | 저장소 전체 구성과 공통 규칙을 찾을 때 |
