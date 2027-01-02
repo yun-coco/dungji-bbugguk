@@ -1,3 +1,6 @@
+# 앱은 app/에서 따로 검사한다. 맨 앞 /가 없으면 docs/app까지 빠진다.
+/app/
+
 dist
 coverage
 playwright-report

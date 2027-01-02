@@ -1,0 +1,17 @@
+# 공통 항목(node_modules, dist, .env* 등)은 루트 .gitignore를 따른다.
+
+# Expo가 만드는 파일
+.expo
+expo-env.d.ts
+
+# 네이티브 빌드 폴더(app.json으로 다시 만든다)
+/android
+/ios
+
+# 서명·인증 키
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
