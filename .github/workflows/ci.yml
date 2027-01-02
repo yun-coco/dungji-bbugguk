@@ -1,8 +1,8 @@
 name: CI
 
+# PR은 대상 브랜치와 관계없이 검사한다(앞 단계 브랜치 위에 쌓은 PR 포함).
 on:
   pull_request:
-    branches: [dev, main]
   push:
     branches: [dev, main]
 
@@ -14,10 +14,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Verify
+  # 바뀐 파일을 보고 랜딩·앱 중 어느 검사를 돌릴지 정한다.
+  changes:
+    name: Detect changes
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
+    outputs:
+      landing: ${{ steps.detect.outputs.landing }}
+      app: ${{ steps.detect.outputs.app }}
+      e2e: ${{ steps.detect.outputs.e2e }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -25,16 +30,16 @@ jobs:
           # 바뀐 파일을 비교하려면 직전 커밋까지 필요하다.
           fetch-depth: 2
 
-      # docs/, apps-script/, *.md만 바뀌면 화면 테스트를 건너뛴다. main 대상이거나 바뀐 파일을 알 수 없으면 실행한다.
+      # main 대상이거나 바뀐 파일을 알 수 없으면 모두 실행한다.
       - name: Detect changed files
-        id: changes
+        id: detect
         env:
           EVENT_NAME: ${{ github.event_name }}
           TARGET_BRANCH: ${{ github.base_ref || github.ref_name }}
           BEFORE_SHA: ${{ github.event.before }}
         run: |
           base=""
-          if [ "$TARGET_BRANCH" = "dev" ]; then
+          if [ "$TARGET_BRANCH" != "main" ]; then
             if [ "$EVENT_NAME" = "pull_request" ]; then
               # PR의 HEAD는 합친 결과 커밋이고, 첫 번째 부모가 대상 브랜치다.
               base="HEAD^1"
@@ -49,17 +54,48 @@ jobs:
             files=$(git -c core.quotePath=false diff --name-only --no-renames "$base" HEAD) || files=""
           fi
 
-          runE2e=true
+          landing=true
+          app=true
+          e2e=true
           if [ -n "$files" ]; then
-            runE2e=false
+            landing=false
+            app=false
+            e2e=false
             while IFS= read -r file; do
               case "$file" in
-                docs/* | apps-script/* | *.md) ;;
-                *) runE2e=true ;;
+                # 문서만 바뀌면 검사할 코드가 없다.
+                *.md) ;;
+                app/*) app=true ;;
+                # 포맷·단위 테스트 대상이지만 랜딩 화면은 바뀌지 않는다.
+                docs/* | apps-script/*) landing=true ;;
+                # 랜딩과 앱이 함께 쓰는 설정
+                .github/workflows/* | .nvmrc | .prettierrc.json)
+                  landing=true
+                  app=true
+                  e2e=true
+                  ;;
+                *)
+                  landing=true
+                  e2e=true
+                  ;;
               esac
             done <<< "$files"
           fi
-          echo "run-e2e=$runE2e" | tee -a "$GITHUB_OUTPUT"
+          {
+            echo "landing=$landing"
+            echo "app=$app"
+            echo "e2e=$e2e"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  landing:
+    name: Landing
+    needs: changes
+    if: ${{ needs.changes.outputs.landing == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
 
       - name: Setup pnpm (package.json packageManager 버전 사용)
         uses: pnpm/action-setup@v6
@@ -76,12 +112,12 @@ jobs:
       # 브라우저는 Ubuntu 버전과 Playwright 버전마다 다르므로 둘 다 캐시 키에 넣는다.
       - name: Read Playwright cache key
         id: playwright
-        if: ${{ steps.changes.outputs.run-e2e == 'true' }}
+        if: ${{ needs.changes.outputs.e2e == 'true' }}
         run: echo "key=playwright-${ImageOS}-$(pnpm exec playwright --version | awk '{print $2}')-chromium-webkit" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
         id: browser-cache
-        if: ${{ steps.changes.outputs.run-e2e == 'true' }}
+        if: ${{ needs.changes.outputs.e2e == 'true' }}
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
@@ -90,7 +126,7 @@ jobs:
       # 아래 검사들과 동시에 설치하고, E2E 직전에 끝나기를 기다린다.
       - name: Install Playwright browsers
         id: playwright-install
-        if: ${{ steps.changes.outputs.run-e2e == 'true' }}
+        if: ${{ needs.changes.outputs.e2e == 'true' }}
         background: true
         env:
           CACHE_HIT: ${{ steps.browser-cache.outputs.cache-hit }}
@@ -117,7 +153,7 @@ jobs:
         wait: playwright-install
 
       - name: E2E test
-        if: ${{ steps.changes.outputs.run-e2e == 'true' }}
+        if: ${{ needs.changes.outputs.e2e == 'true' }}
         run: pnpm test:e2e
 
       - name: Upload Playwright report
@@ -130,3 +166,69 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  app:
+    name: App
+    needs: changes
+    if: ${{ needs.changes.outputs.app == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm (app/package.json packageManager 버전 사용)
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: app/package.json
+
+      - name: Setup Node (.nvmrc 버전 사용)
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Unit test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  # dev·main의 필수 검사 이름이 Verify다. 건너뛴 검사는 통과로, 실패·취소는 실패로 모은다.
+  verify:
+    name: Verify
+    needs: [changes, landing, app]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check results
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          LANDING: ${{ needs.landing.result }}
+          APP: ${{ needs.app.result }}
+        run: |
+          echo "changes=$CHANGES landing=$LANDING app=$APP"
+          [ "$CHANGES" = "success" ] || exit 1
+          for result in "$LANDING" "$APP"; do
+            case "$result" in
+              success | skipped) ;;
+              *) exit 1 ;;
+            esac
+          done

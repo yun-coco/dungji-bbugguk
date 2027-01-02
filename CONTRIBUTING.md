@@ -49,4 +49,12 @@
 - 범위
   - 바뀐 폴더의 것만 실행한다.
   - 공용 코드가 바뀌면 전체를 실행한다.
-- 현재 CI는 랜딩 기준이며, 영역별 분리는 [할 일](docs/app/MVP/2.%20TASKS.md)에 있다.
+- [CI](.github/workflows/ci.yml) 구성
+  - 실행 시점: 모든 PR, `dev`·`main` push
+
+| 검사 | 실행 조건 |
+| --- | --- |
+| `Landing` | `app/`과 `*.md`를 뺀 파일이 바뀔 때 |
+| `App` | `app/`의 `*.md`가 아닌 파일이 바뀔 때 |
+| 둘 다 | 공용 설정(CI, `.nvmrc`, `.prettierrc.json`)이 바뀌거나 `main` 대상일 때 |
+| `Verify` | 항상. 위 결과를 모으며 합치기에 필요한 검사다. |

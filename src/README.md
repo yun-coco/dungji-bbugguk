@@ -47,10 +47,10 @@ pnpm exec playwright install chromium webkit   # E2E 브라우저(최초 1회)
 | `pnpm test:e2e` | Playwright E2E (Chromium·WebKit, production 빌드를 preview로 실행) |
 
 - GitHub Actions CI(`.github/workflows/ci.yml`)
-  - 실행 시점: `dev`·`main` 대상 PR과 push
+  - 실행 시점: [저장소 자동 검사](../CONTRIBUTING.md#자동-검사)의 `Landing` 조건
   - 순서: 설치 → typecheck → lint → format:check → test → test:e2e → build
   - Playwright 브라우저는 캐시해 두고 typecheck~test와 동시에 설치
-  - `dev` 대상에서 `docs/`, `apps-script/`, `*.md`만 바뀌면 브라우저 설치와 test:e2e를 건너뜀
+  - `docs/`, `apps-script/`만 바뀌면 브라우저 설치와 test:e2e를 건너뜀(`main` 대상은 항상 실행)
 
 ### 환경변수와 테스트/운영 분리
 
