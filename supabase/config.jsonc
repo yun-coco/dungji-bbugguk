@@ -35,6 +35,10 @@
       // https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys
       "verify_jwt": false,
     },
+    "crawl": {
+      // 학생 로그인 대신 수집 전용 토큰을 기능 안에서 확인한다.
+      "verify_jwt": false,
+    },
   },
 
   // 쓰지 않는 기능

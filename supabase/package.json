@@ -16,9 +16,10 @@
     "lint": "deno lint functions tests",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "pnpm test:db && pnpm test:api",
+    "test": "pnpm test:unit && pnpm test:db && pnpm test:api",
+    "test:unit": "deno test tests/unit",
     "test:db": "supabase test db tests/database",
-    "test:api": "deno test --allow-net --allow-run=supabase --allow-env --allow-read tests/api"
+    "test:api": "deno test --env-file=functions/.env --allow-net --allow-run=supabase,../worker/request.sh --allow-env --allow-read tests/api"
   },
   "devDependencies": {
     "deno": "2.9.10",

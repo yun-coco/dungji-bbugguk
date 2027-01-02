@@ -1,25 +1,9 @@
-import { ApiError } from './responses.ts'
+import { type Body, isUuid, requireOnly } from '../_shared/requests.ts'
+import { ApiError } from '../_shared/responses.ts'
 
-const uuidPattern = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const regionCodePattern = /^\d{10}$/
 const maxInquiryLength = 1000
 const maxTokenLength = 200
-
-type Body = Record<string, unknown>
-
-/** 본문을 읽는다. JSON 객체가 아니면 거절한다. */
-export async function readBody(request: Request): Promise<Body> {
-  const body = await request.json().catch(() => null)
-  if (typeof body !== 'object' || body === null || Array.isArray(body)) {
-    throw new ApiError('invalid_request')
-  }
-  return body
-}
-
-/** 정해진 항목만 있는지 확인한다. 다른 계정의 ID 같은 값이 끼어 있으면 거절한다. */
-function requireOnly(body: Body, keys: readonly string[]) {
-  if (Object.keys(body).some((key) => !keys.includes(key))) throw new ApiError('invalid_request')
-}
 
 /** 비어 있지 않고 너무 길지 않은 글자인지 확인한다. */
 function isToken(value: unknown): value is string {
@@ -27,7 +11,7 @@ function isToken(value: unknown): value is string {
 }
 
 export function parseNoticeId(id: string) {
-  if (!uuidPattern.test(id)) throw new ApiError('invalid_request')
+  if (!isUuid(id)) throw new ApiError('invalid_request')
   return id
 }
 
@@ -35,7 +19,7 @@ export function parseNoticeId(id: string) {
 export function parseConditions(body: Body) {
   requireOnly(body, ['schoolId', 'regionCodes'])
   const { schoolId, regionCodes } = body
-  if (typeof schoolId !== 'string' || !uuidPattern.test(schoolId)) {
+  if (!isUuid(schoolId)) {
     throw new ApiError('unknown_school')
   }
   if (
