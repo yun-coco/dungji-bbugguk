@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "scheme": "dungji-bbugguk",
     "platforms": ["ios", "android"],
-    "plugins": ["expo-router", "expo-status-bar"],
+    "plugins": ["expo-router", "expo-status-bar", "expo-font", "expo-splash-screen"],
     "experiments": {
       "typedRoutes": true
     }
